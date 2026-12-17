@@ -1,0 +1,66 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-test-verify:
+    name: Build, Test, Lint & Privacy Verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests, Android Lint, and debug APK build
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon
+
+      - name: Privacy & Bundled Model Verification
+        run: |
+          MANIFEST="app/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml"
+          if [ ! -f "$MANIFEST" ]; then
+            echo "ERROR: Merged manifest not found at $MANIFEST"
+            exit 1
+          fi
+
+          if grep -Eq 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' "$MANIFEST"; then
+            echo "ERROR: Forbidden network permission found in merged AndroidManifest.xml!"
+            grep -En 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' "$MANIFEST"
+            exit 1
+          fi
+          echo "PASS: Zero network permissions in merged AndroidManifest.xml."
+
+          MODEL="app/src/main/assets/pose_landmarker_lite.task"
+          if [ ! -f "$MODEL" ]; then
+            echo "ERROR: Bundled MediaPipe pose model missing at $MODEL"
+            exit 1
+          fi
+
+          MODEL_BYTES=$(stat -c %s "$MODEL")
+          if [ "$MODEL_BYTES" -le 5000000 ]; then
+            echo "ERROR: Bundled pose model too small ($MODEL_BYTES bytes; expected > 5000000 bytes)"
+            exit 1
+          fi
+          echo "PASS: Bundled MediaPipe pose model verified ($MODEL_BYTES bytes)."
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yoga-coach-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
