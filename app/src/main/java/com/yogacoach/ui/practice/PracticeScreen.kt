@@ -63,6 +63,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -121,6 +122,14 @@ fun PracticeScreen(
     val context = LocalContext.current
     val currentOnSessionComplete by rememberUpdatedState(onSessionComplete)
 
+    var hasCameraPermission by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                PackageManager.PERMISSION_GRANTED,
+        )
+    }
+    var permissionRequested by remember { mutableStateOf(false) }
+
     val viewModelKey = remember(routineId, singlePoseId, overrideCameraCoach, simulatedPoseEnabled) {
         "practice_${routineId.orEmpty()}_${singlePoseId.orEmpty()}_${overrideCameraCoach}_$simulatedPoseEnabled"
     }
@@ -132,26 +141,32 @@ fun PracticeScreen(
             overrideCameraCoach = overrideCameraCoach,
             repository = repository,
             simulatedPoseEnabled = simulatedPoseEnabled,
+            initialHasCameraPermission = hasCameraPermission,
+            deferTickerUntilFirstFrame = true,
         ),
     )
 
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val preferencesLoaded by viewModel.preferencesLoaded.collectAsStateWithLifecycle()
+    val awaitingCameraPermission by viewModel.awaitingCameraPermission.collectAsStateWithLifecycle()
     val useFrontCamera by viewModel.useFrontCamera.collectAsStateWithLifecycle()
     val cameraError by viewModel.cameraError.collectAsStateWithLifecycle()
-
-    var hasCameraPermission by remember {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED,
-        )
-    }
-    var permissionRequested by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         hasCameraPermission = granted
         permissionRequested = true
+        viewModel.onCameraPermissionStateChanged(granted)
+    }
+
+    LaunchedEffect(viewModel) {
+        withFrameNanos { }
+        viewModel.onFirstFrameRendered()
+    }
+
+    LaunchedEffect(hasCameraPermission) {
+        viewModel.onCameraPermissionStateChanged(hasCameraPermission)
     }
 
     val voiceCoach = remember(context) {
@@ -168,13 +183,20 @@ fun PracticeScreen(
     }
 
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
-        viewModel.pauseForInterruption()
         voiceCoach.stop()
+        if (preferencesLoaded && !awaitingCameraPermission) {
+            viewModel.pauseForInterruption()
+        }
     }
 
-    // Request camera permission ONLY when camera coach is enabled and permission is missing
-    LaunchedEffect(state.cameraCoachEnabled, hasCameraPermission, simulatedPoseEnabled) {
-        if (state.cameraCoachEnabled && !hasCameraPermission && !permissionRequested && !simulatedPoseEnabled) {
+    // Request camera permission ONLY after saved preferences load and ONLY when camera coach is enabled
+    LaunchedEffect(preferencesLoaded, state.cameraCoachEnabled, hasCameraPermission, simulatedPoseEnabled) {
+        if (preferencesLoaded &&
+            state.cameraCoachEnabled &&
+            !hasCameraPermission &&
+            !permissionRequested &&
+            !simulatedPoseEnabled
+        ) {
             permissionRequested = true
             runCatching {
                 permissionLauncher.launch(Manifest.permission.CAMERA)
@@ -182,9 +204,10 @@ fun PracticeScreen(
         }
     }
 
-    // Speak coaching cues cleanly when emitted by PracticeSessionEngine
-    LaunchedEffect(state.lastSpeechEventId, state.voiceEnabled) {
-        if (!state.voiceEnabled) {
+    // Speak coaching cues only after preferences load and while not blocked on camera permission
+    val audioActive = preferencesLoaded && !awaitingCameraPermission
+    LaunchedEffect(audioActive, state.lastSpeechEventId, state.voiceEnabled) {
+        if (!audioActive || !state.voiceEnabled) {
             voiceCoach.stop()
         } else if (state.lastSpeechEventId > 0L) {
             val cue = state.activeSpokenCue
@@ -195,8 +218,8 @@ fun PracticeScreen(
     }
 
     // Subtle confirmation chime on alignment entry
-    LaunchedEffect(state.playAlignedChimeEventId, state.voiceEnabled) {
-        if (state.voiceEnabled && state.playAlignedChimeEventId > 0L) {
+    LaunchedEffect(audioActive, state.playAlignedChimeEventId, state.voiceEnabled) {
+        if (audioActive && state.voiceEnabled && state.playAlignedChimeEventId > 0L) {
             voiceCoach.playAlignedChime()
         }
     }
@@ -215,6 +238,15 @@ fun PracticeScreen(
         val palette = YogaTheme.palette
         Box(modifier = modifier.fillMaxSize()) {
             when {
+                !preferencesLoaded -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(palette.canvas)
+                            .testTag("practice_loading"),
+                    )
+                }
+
                 !state.cameraCoachEnabled -> {
                     AudioFallbackPracticeContent(
                         state = state,

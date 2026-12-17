@@ -532,7 +532,8 @@ class PracticeSessionEngine(
                 if (phaseBeforePause == SessionPhase.FRAMING_CHECK ||
                     phaseBeforePause == SessionPhase.ALIGNING
                 ) {
-                    phaseBeforePause = SessionPhase.HOLDING
+                    phase = SessionPhase.HOLDING
+                    phaseBeforePause = null
                 }
             } else if (phase == SessionPhase.FRAMING_CHECK || phase == SessionPhase.ALIGNING) {
                 phase = SessionPhase.HOLDING

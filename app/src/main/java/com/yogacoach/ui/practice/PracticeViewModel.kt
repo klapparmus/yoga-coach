@@ -24,7 +24,8 @@ import kotlinx.coroutines.launch
 
 /**
  * Coordinates [PracticeSessionEngine], [PoseDiffEvaluator], 100ms session ticks,
- * optional [SimulatedPoseFeed] QA injection, and one-time session persistence via [PracticeDataSource].
+ * camera permission wait-gating, async preference loading, optional [SimulatedPoseFeed]
+ * QA injection, and one-time session persistence via [PracticeDataSource].
  */
 class PracticeViewModel(
     private val routineId: String?,
@@ -34,10 +35,13 @@ class PracticeViewModel(
     simulatedPoseEnabled: Boolean = false,
     private val clockMs: () -> Long = { System.currentTimeMillis() },
     autoStartTicker: Boolean = true,
+    initialHasCameraPermission: Boolean = true,
+    deferTickerUntilFirstFrame: Boolean = false,
 ) : ViewModel() {
 
     private val posesById = YogaCatalog.allPoses.associateBy { it.id }
     private val evaluator = PoseDiffEvaluator()
+    private val isSimulatedPose: Boolean = simulatedPoseEnabled
 
     private var engine: PracticeSessionEngine = buildEngine(
         preferences = PracticePreferences(
@@ -45,8 +49,21 @@ class PracticeViewModel(
         ),
     )
 
+    // Tracks explicit user-initiated actions only (never system lifecycle pauses).
     private var hasUserInteracted: Boolean = false
+    private var pausedBySystemInterruption: Boolean = false
+    private var hasCameraPermission: Boolean = initialHasCameraPermission
     private var sessionSaved: Boolean = false
+
+    private val _preferencesLoaded = MutableStateFlow(false)
+    val preferencesLoaded: StateFlow<Boolean> = _preferencesLoaded.asStateFlow()
+
+    private val _firstFrameRendered = MutableStateFlow(!deferTickerUntilFirstFrame)
+
+    private val _awaitingCameraPermission = MutableStateFlow(
+        computeAwaitingCameraPermission(engine.currentState.cameraCoachEnabled),
+    )
+    val awaitingCameraPermission: StateFlow<Boolean> = _awaitingCameraPermission.asStateFlow()
 
     private val _uiState = MutableStateFlow(engine.currentState)
     val uiState: StateFlow<PracticeSessionUiState> = _uiState.asStateFlow()
@@ -71,17 +88,26 @@ class PracticeViewModel(
             } else {
                 savedPrefs
             }
-            if (!hasUserInteracted) {
+            if (!hasUserInteracted && engine.currentState.phase != SessionPhase.COMPLETED) {
                 engine = buildEngine(effectivePrefs)
                 evaluator.reset()
+                pausedBySystemInterruption = false
+                updateAwaitingCameraPermission()
                 syncState(engine.currentState)
+            } else {
+                updateAwaitingCameraPermission()
             }
+            _preferencesLoaded.value = true
         }
 
         if (autoStartTicker) {
             viewModelScope.launch {
+                _firstFrameRendered.first { it }
                 while (isActive) {
                     delay(TICK_INTERVAL_MS)
+                    if (!_preferencesLoaded.value || _awaitingCameraPermission.value) {
+                        continue
+                    }
                     val current = engine.currentState
                     if (current.phase != SessionPhase.PAUSED &&
                         current.phase != SessionPhase.COMPLETED
@@ -129,7 +155,41 @@ class PracticeViewModel(
         )
     }
 
+    private fun computeAwaitingCameraPermission(cameraCoachEnabled: Boolean): Boolean =
+        cameraCoachEnabled && !hasCameraPermission && !isSimulatedPose
+
+    private fun updateAwaitingCameraPermission() {
+        _awaitingCameraPermission.value = computeAwaitingCameraPermission(
+            engine.currentState.cameraCoachEnabled,
+        )
+    }
+
+    fun onFirstFrameRendered() {
+        _firstFrameRendered.value = true
+    }
+
+    /**
+     * Synchronizes runtime CAMERA permission state from the UI host.
+     * While permission is missing in Camera Coach mode, the ticker and pose frames stay gated.
+     * When permission is granted after a system permission-dialog interruption, automatically
+     * resumes out of system-paused state so live frames process immediately.
+     */
+    fun onCameraPermissionStateChanged(hasPermission: Boolean) {
+        hasCameraPermission = hasPermission
+        updateAwaitingCameraPermission()
+        if (hasPermission &&
+            engine.currentState.phase == SessionPhase.PAUSED &&
+            pausedBySystemInterruption
+        ) {
+            pausedBySystemInterruption = false
+            syncState(engine.togglePause())
+        }
+    }
+
     fun onPoseFrame(frame: PoseFrame) {
+        if (_awaitingCameraPermission.value) {
+            return
+        }
         val current = engine.currentState
         if (!current.cameraCoachEnabled ||
             current.phase == SessionPhase.PAUSED ||
@@ -157,12 +217,21 @@ class PracticeViewModel(
 
     fun togglePause() {
         hasUserInteracted = true
+        pausedBySystemInterruption = false
         syncState(engine.togglePause())
     }
 
+    /**
+     * System lifecycle / audio focus interruption pause.
+     * Intentionally does NOT mark [hasUserInteracted] so async DataStore preferences
+     * loading on session entry are never discarded by an early system ON_PAUSE.
+     */
     fun pauseForInterruption() {
-        hasUserInteracted = true
-        syncState(engine.pauseForInterruption())
+        val currentPhase = engine.currentState.phase
+        if (currentPhase != SessionPhase.PAUSED && currentPhase != SessionPhase.COMPLETED) {
+            pausedBySystemInterruption = true
+            syncState(engine.pauseForInterruption())
+        }
     }
 
     fun nextStep() {
@@ -198,7 +267,15 @@ class PracticeViewModel(
             _cameraError.value = null
         }
         evaluator.reset()
-        syncState(engine.setCameraCoachEnabled(enabled, clockMs()))
+        var updated = engine.setCameraCoachEnabled(enabled, clockMs())
+        if (!enabled && updated.phase == SessionPhase.PAUSED && pausedBySystemInterruption) {
+            pausedBySystemInterruption = false
+            updated = engine.togglePause()
+        } else if (!enabled && updated.phase != SessionPhase.PAUSED) {
+            pausedBySystemInterruption = false
+        }
+        updateAwaitingCameraPermission()
+        syncState(updated)
     }
 
     fun toggleCameraLens() {
@@ -246,6 +323,8 @@ class PracticeViewModel(
         private val overrideCameraCoach: Boolean? = null,
         private val repository: PracticeDataSource,
         private val simulatedPoseEnabled: Boolean = false,
+        private val initialHasCameraPermission: Boolean = true,
+        private val deferTickerUntilFirstFrame: Boolean = false,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -258,6 +337,8 @@ class PracticeViewModel(
                 overrideCameraCoach = overrideCameraCoach,
                 repository = repository,
                 simulatedPoseEnabled = simulatedPoseEnabled,
+                initialHasCameraPermission = initialHasCameraPermission,
+                deferTickerUntilFirstFrame = deferTickerUntilFirstFrame,
             ) as T
         }
     }

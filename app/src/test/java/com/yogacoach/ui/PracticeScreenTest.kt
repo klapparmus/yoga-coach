@@ -8,12 +8,21 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.yogacoach.catalog.YogaCatalog
 import com.yogacoach.model.BodySide
+import com.yogacoach.model.PracticePreferences
 import com.yogacoach.model.PracticeSessionRecord
 import com.yogacoach.poseengine.PoseDiffEvaluator
+import com.yogacoach.session.SessionPhase
 import com.yogacoach.storage.InMemoryPracticeDataSource
+import com.yogacoach.storage.PracticeDataSource
+import com.yogacoach.storage.PracticeStats
 import com.yogacoach.ui.practice.PracticeScreen
+import com.yogacoach.ui.practice.PracticeViewModel
 import com.yogacoach.vision.SimulatedPoseFeed
 import com.yogacoach.vision.SimulatedPoseMode
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -27,7 +36,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
 class PracticeScreenTest {
 
     @get:Rule
@@ -94,6 +103,84 @@ class PracticeScreenTest {
         composeRule.onNodeWithTag("practice_btn_audio_only").assertIsDisplayed()
 
         composeRule.onNodeWithTag("practice_btn_audio_only").performClick()
+
+        composeRule.onNodeWithTag("practice_audio_fallback").assertIsDisplayed()
+        composeRule.onNodeWithTag("practice_permission_card").assertDoesNotExist()
+    }
+
+    @Test
+    fun grantingCameraPermissionAfterSystemPauseResumesCameraCoachingAndProcessesFrames() {
+        val repository = InMemoryPracticeDataSource()
+        var nowMs = 1_000L
+        val vm = PracticeViewModel(
+            routineId = null,
+            singlePoseId = "warrior_2",
+            overrideCameraCoach = true,
+            repository = repository,
+            simulatedPoseEnabled = false,
+            clockMs = { nowMs },
+            autoStartTicker = false,
+            initialHasCameraPermission = false,
+        )
+
+        assertTrue(vm.awaitingCameraPermission.value)
+        vm.pauseForInterruption()
+        assertEquals(SessionPhase.PAUSED, vm.uiState.value.phase)
+
+        // User grants CAMERA permission -> resumes out of system pause into FRAMING_CHECK
+        vm.onCameraPermissionStateChanged(hasPermission = true)
+        assertFalse(vm.awaitingCameraPermission.value)
+        assertEquals(SessionPhase.FRAMING_CHECK, vm.uiState.value.phase)
+
+        // Incoming camera frames are immediately processed
+        val warrior2 = requireNotNull(YogaCatalog.poseById("warrior_2"))
+        vm.onPoseFrame(SimulatedPoseFeed.generateFrame(warrior2, BodySide.RIGHT, SimulatedPoseMode.ALIGNED, nowMs))
+        nowMs += 700L
+        vm.onPoseFrame(SimulatedPoseFeed.generateFrame(warrior2, BodySide.RIGHT, SimulatedPoseMode.ALIGNED, nowMs))
+        assertEquals(SessionPhase.ALIGNING, vm.uiState.value.phase)
+    }
+
+    @Test
+    fun delayedSavedAudioOnlyPreferencesWaitForLoadAndNeverShowPermissionCard() {
+        val prefsGate = CompletableDeferred<PracticePreferences>()
+        val delayedRepo = object : PracticeDataSource {
+            override val sessionsFlow: Flow<List<PracticeSessionRecord>> = flowOf(emptyList())
+            override val statsFlow: Flow<PracticeStats> = flowOf(PracticeStats(0, 0, 0, null))
+            override val preferencesFlow: Flow<PracticePreferences> = flow { emit(prefsGate.await()) }
+            override suspend fun recordSession(session: PracticeSessionRecord): Long = 1L
+            override suspend fun getAllSessionsOnce(): List<PracticeSessionRecord> = emptyList()
+            override suspend fun clearHistory() = Unit
+            override suspend fun setCameraCoachEnabled(enabled: Boolean) = Unit
+            override suspend fun setWaitUntilAligned(enabled: Boolean) = Unit
+            override suspend fun setSecondsPerBreath(seconds: Int) = Unit
+            override suspend fun setVoiceEnabled(enabled: Boolean) = Unit
+            override suspend fun setShowDiffOverlay(enabled: Boolean) = Unit
+        }
+
+        composeRule.setContent {
+            PracticeScreen(
+                routineId = "morning_sun_salutation_a",
+                singlePoseId = null,
+                overrideCameraCoach = null,
+                repository = delayedRepo,
+                onClose = {},
+                onSessionComplete = {},
+                simulatedPoseEnabled = false,
+            )
+        }
+
+        // Before preferences emit: calm loading canvas shown, zero camera permission card!
+        composeRule.onNodeWithTag("practice_loading").assertIsDisplayed()
+        composeRule.onNodeWithTag("practice_permission_card").assertDoesNotExist()
+
+        prefsGate.complete(
+            PracticePreferences(
+                cameraCoachEnabled = false,
+                waitUntilAligned = false,
+                secondsPerBreath = 6,
+            ),
+        )
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("practice_audio_fallback").assertIsDisplayed()
         composeRule.onNodeWithTag("practice_permission_card").assertDoesNotExist()
