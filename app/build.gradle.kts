@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -5,12 +7,33 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties().apply {
+    if (keystorePropsFile.exists()) {
+        keystorePropsFile.inputStream().use { load(it) }
+    }
+}
+
+fun signingProp(envKey: String, propKey: String): String? =
+    System.getenv(envKey)?.takeIf { it.isNotBlank() }
+        ?: keystoreProps.getProperty(propKey)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFilePath = signingProp("YOGA_RELEASE_STORE_FILE", "storeFile")
+val releaseStorePassword = signingProp("YOGA_RELEASE_STORE_PASSWORD", "storePassword")
+val releaseKeyAlias = signingProp("YOGA_RELEASE_KEY_ALIAS", "keyAlias")
+val releaseKeyPassword = signingProp("YOGA_RELEASE_KEY_PASSWORD", "keyPassword")
+val hasReleaseSigning = !releaseStoreFilePath.isNullOrBlank() &&
+    !releaseStorePassword.isNullOrBlank() &&
+    !releaseKeyAlias.isNullOrBlank() &&
+    !releaseKeyPassword.isNullOrBlank() &&
+    file(releaseStoreFilePath).exists()
+
 android {
     namespace = "com.yogacoach"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.yogacoach"
+        applicationId = "com.klapparmus.yogacoach"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -22,9 +45,23 @@ android {
         }
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFilePath!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
