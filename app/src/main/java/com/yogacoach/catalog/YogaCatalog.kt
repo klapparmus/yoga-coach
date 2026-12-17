@@ -2083,7 +2083,7 @@ object YogaCatalog {
         YogaPose(
             id = "three_legged_downward_dog",
             englishName = "Three-Legged Downward-Facing Dog",
-            sanskritName = "Tri Pada Adho Mukha Svanasana",
+            sanskritName = "Eka Pada Adho Mukha Svanasana",
             chapter = Chapter.DETOX,
             defaultBreaths = 4,
             holdDurationLabel = "4 breaths / side",
@@ -2931,6 +2931,10 @@ object YogaCatalog {
     fun posesForChapter(chapter: Chapter): List<YogaPose> =
         allPoses.filter { it.chapter == chapter }
 
+    private val sanskritSearchAliases: Map<String, List<String>> = mapOf(
+        "three_legged_downward_dog" to listOf("Tri Pada Adho Mukha Svanasana"),
+    )
+
     fun searchPoses(query: String, chapterFilter: Chapter? = null): List<YogaPose> {
         val base = if (chapterFilter != null) posesForChapter(chapterFilter) else allPoses
         val trimmed = query.trim()
@@ -2939,7 +2943,10 @@ object YogaCatalog {
             pose.englishName.contains(trimmed, ignoreCase = true) ||
                 pose.sanskritName.contains(trimmed, ignoreCase = true) ||
                 pose.id.contains(trimmed, ignoreCase = true) ||
-                pose.chapter.displayName.contains(trimmed, ignoreCase = true)
+                pose.chapter.displayName.contains(trimmed, ignoreCase = true) ||
+                sanskritSearchAliases[pose.id].orEmpty().any { alias ->
+                    alias.contains(trimmed, ignoreCase = true)
+                }
         }
     }
 }
