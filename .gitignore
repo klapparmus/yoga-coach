@@ -12,3 +12,7 @@ captures/
 *.keystore
 keystore.properties
 *.aab
+web/node_modules/
+web/dist/
+web/public/mediapipe/
+

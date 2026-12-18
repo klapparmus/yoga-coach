@@ -1,0 +1,6420 @@
+{
+  "poses": [
+    {
+      "id": "mountain",
+      "englishName": "Mountain Pose",
+      "sanskritName": "Tadasana",
+      "chapter": "MORNING",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Stand with feet hip-width apart and spread all ten toes evenly into the mat.",
+          "silhouettePoseKey": "mountain"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Draw your kneecaps gently upward, lengthen your tailbone, and broaden your collarbones.",
+          "silhouettePoseKey": "mountain"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Relax your arms beside your thighs with palms facing forward and crown reaching tall.",
+          "silhouettePoseKey": "mountain"
+        }
+      ],
+      "alignmentTips": [
+        "Balance weight evenly across both heels and the balls of both feet.",
+        "Stack ears directly over shoulders and shoulders over hips.",
+        "Keep your jaw and shoulders soft as you breathe steadily."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.0,
+          "y": -1.32,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": -0.24,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.24,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.3,
+          "y": -0.48,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.3,
+          "y": -0.48,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.33,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.33,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.16,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.16,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.16,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.16,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.16,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.16,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.18,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.18,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.22,
+          "y": 1.76,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.22,
+          "y": 1.76,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "mountain_spine_upright",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 0.0,
+          "maxDegrees": 18.0,
+          "priority": 1,
+          "tooSmallCue": "Maintain your tall, stacked posture.",
+          "tooLargeCue": "Stack your shoulders gently over your hips.",
+          "tooSmallLabel": "Hold tall",
+          "tooLargeLabel": "Stack torso",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "mountain_right_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 160.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Lengthen through your standing legs without locking.",
+          "tooLargeCue": "Keep a gentle micro-softness in your knees.",
+          "tooSmallLabel": "Lengthen legs",
+          "tooLargeLabel": "Soften knees",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "mountain_left_knee",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 160.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Stand tall through your left leg.",
+          "tooLargeCue": "Keep your left knee soft and steady.",
+          "tooSmallLabel": "Lengthen leg",
+          "tooLargeLabel": "Soften knee",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "upward_salute",
+      "englishName": "Upward Salute",
+      "sanskritName": "Urdhva Hastasana",
+      "chapter": "MORNING",
+      "defaultBreaths": 3,
+      "holdDurationLabel": "3 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Begin in Mountain Pose with feet grounded and ribs softly knit inward.",
+          "silhouettePoseKey": "mountain"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale and sweep both arms wide and overhead until biceps frame your ears.",
+          "silhouettePoseKey": "upward_salute"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Turn palms toward each other, lengthen your side waist, and keep your gaze soft.",
+          "silhouettePoseKey": "upward_salute"
+        }
+      ],
+      "alignmentTips": [
+        "Drop your shoulder blades down away from your ears as you reach up.",
+        "Avoid flaring the lower ribs forward; keep your core lightly engaged.",
+        "Press down through your heels to grow taller through the fingertips."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.0,
+          "y": -1.32,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": -0.24,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.24,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.24,
+          "y": -1.52,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.24,
+          "y": -1.52,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.2,
+          "y": -2.02,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.2,
+          "y": -2.02,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.16,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.16,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.16,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.16,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.16,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.16,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.18,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.18,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.22,
+          "y": 1.76,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.22,
+          "y": 1.76,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "upward_salute_torso",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 0.0,
+          "maxDegrees": 18.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your spine stacked cleanly over your heels.",
+          "tooLargeCue": "Bring your torso upright without leaning back.",
+          "tooSmallLabel": "Hold tall",
+          "tooLargeLabel": "Stack torso",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "upward_salute_right_arm",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_SHOULDER",
+          "jointB": "RIGHT_ELBOW",
+          "minDegrees": 150.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Reach your right arm smoothly overhead.",
+          "tooLargeCue": "Soften your right shoulder down from your ear.",
+          "tooSmallLabel": "Reach higher",
+          "tooLargeLabel": "Soften shoulder",
+          "arrowJoint": "RIGHT_WRIST",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "upward_salute_left_arm",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_SHOULDER",
+          "jointB": "LEFT_ELBOW",
+          "minDegrees": 150.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Lift your left arm evenly beside your ear.",
+          "tooLargeCue": "Soften your left shoulder down.",
+          "tooSmallLabel": "Lift arm",
+          "tooLargeLabel": "Soften shoulder",
+          "arrowJoint": "LEFT_WRIST",
+          "segmentStart": "LEFT_SHOULDER",
+          "segmentEnd": "LEFT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "forward_fold",
+      "englishName": "Standing Forward Fold",
+      "sanskritName": "Uttanasana",
+      "chapter": "MORNING",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Start standing tall with a gentle softness behind both knees.",
+          "silhouettePoseKey": "mountain"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Exhale and hinge forward from your hip creases, keeping your spine long.",
+          "silhouettePoseKey": "halfway_lift"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Let your crown release heavy toward the mat and rest fingertips near your feet or shins.",
+          "silhouettePoseKey": "forward_fold"
+        }
+      ],
+      "alignmentTips": [
+        "Bend your knees generously if your lower back feels tight.",
+        "Shift weight slightly forward toward the balls of your feet so hips stack over ankles.",
+        "Release tension in your neck by letting your head hang naturally."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.42,
+          "y": 1.04,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.32,
+          "y": 0.9,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.4,
+          "y": 0.96,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.3,
+          "y": 1.32,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.38,
+          "y": 1.36,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.24,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.3,
+          "y": 1.68,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.02,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.06,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.06,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.02,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.14,
+          "y": 1.7,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.06,
+          "y": 1.7,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.14,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.22,
+          "y": 1.72,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "forward_fold_hip_hinge",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 10.0,
+          "maxDegrees": 65.0,
+          "priority": 2,
+          "tooSmallCue": "Create gentle space between chest and thighs.",
+          "tooLargeCue": "Hinge smoothly from your hips to deepen the fold.",
+          "tooSmallLabel": "Ease depth",
+          "tooLargeLabel": "Fold deeper",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "forward_fold_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 145.0,
+          "maxDegrees": 180.0,
+          "priority": 1,
+          "tooSmallCue": "Press gently through your heels to lengthen the backs of your legs.",
+          "tooLargeCue": "Keep a micro-bend in your knees to protect your hamstrings.",
+          "tooSmallLabel": "Lengthen legs",
+          "tooLargeLabel": "Soften knees",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "halfway_lift",
+      "englishName": "Halfway Lift",
+      "sanskritName": "Ardha Uttanasana",
+      "chapter": "MORNING",
+      "defaultBreaths": 2,
+      "holdDurationLabel": "2 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "From a standing forward fold, slide your palms up to your shins or thighs.",
+          "silhouettePoseKey": "forward_fold"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale and lengthen your spine parallel to the mat, drawing shoulder blades gently back.",
+          "silhouettePoseKey": "halfway_lift"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Keep your gaze down toward the floor so the back of your neck stays long.",
+          "silhouettePoseKey": "halfway_lift"
+        }
+      ],
+      "alignmentTips": [
+        "Aim for a flat tabletop back rather than touching the floor.",
+        "Engage your lower belly to support your lumbar spine.",
+        "Keep ears aligned with your shoulders instead of craning your chin up."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.3,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.96,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 1.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.64,
+          "y": 0.42,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.7,
+          "y": 0.46,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.24,
+          "y": 0.9,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.3,
+          "y": 0.94,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.02,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.06,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.06,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.02,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.14,
+          "y": 1.7,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.06,
+          "y": 1.7,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.14,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.22,
+          "y": 1.72,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "halfway_lift_hip",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 72.0,
+          "maxDegrees": 115.0,
+          "priority": 1,
+          "tooSmallCue": "Lift your chest slightly until your back is flat.",
+          "tooLargeCue": "Hinge slightly forward to parallel your spine with the mat.",
+          "tooSmallLabel": "Lift chest",
+          "tooLargeLabel": "Flatten back",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "halfway_lift_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 150.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Lengthen gently through your legs.",
+          "tooLargeCue": "Keep a tiny micro-bend behind your knees.",
+          "tooSmallLabel": "Lengthen legs",
+          "tooLargeLabel": "Soften knees",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "plank",
+      "englishName": "Plank Pose",
+      "sanskritName": "Phalakasana",
+      "chapter": "MORNING",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Plant palms shoulder-width apart with fingers spread wide and step both feet back.",
+          "silhouettePoseKey": "plank"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Stack shoulders directly over wrists and press heels back to engage your thighs.",
+          "silhouettePoseKey": "plank"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Draw your navel toward your spine so head, hips, and heels form one steady line.",
+          "silhouettePoseKey": "plank"
+        }
+      ],
+      "alignmentTips": [
+        "Avoid letting your hips sag toward the mat; lift gently through your core.",
+        "Push the floor away so your upper back stays broad rather than collapsing.",
+        "Gaze slightly ahead of your fingertips to keep your neck neutral."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.26,
+          "y": -0.34,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.92,
+          "y": -0.34,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.98,
+          "y": -0.28,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.92,
+          "y": 0.16,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.98,
+          "y": 0.22,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.92,
+          "y": 0.66,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.98,
+          "y": 0.72,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.86,
+          "y": 0.26,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.78,
+          "y": 0.3,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.66,
+          "y": 0.54,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -1.58,
+          "y": 0.58,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.74,
+          "y": 0.48,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.66,
+          "y": 0.52,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.6,
+          "y": 0.72,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.52,
+          "y": 0.74,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "plank_hip_line",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 158.0,
+          "maxDegrees": 180.0,
+          "priority": 1,
+          "tooSmallCue": "Align your hips smoothly between your shoulders and heels.",
+          "tooLargeCue": "Hold your core steady in one clean line.",
+          "tooSmallLabel": "Align hips",
+          "tooLargeLabel": "Hold line",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "plank_arm_straight",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 158.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Press firmly through your palms to lengthen your arms.",
+          "tooLargeCue": "Keep elbows strong without hyperextending.",
+          "tooSmallLabel": "Extend arms",
+          "tooLargeLabel": "Soften elbows",
+          "arrowJoint": "RIGHT_ELBOW",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "plank_knee_straight",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 158.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Engage your thighs and reach back through your heels.",
+          "tooLargeCue": "Keep your legs active and steady.",
+          "tooSmallLabel": "Engage legs",
+          "tooLargeLabel": "Hold steady",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "low_push_up",
+      "englishName": "Low Push-Up",
+      "sanskritName": "Chaturanga Dandasana",
+      "chapter": "MORNING",
+      "defaultBreaths": 2,
+      "holdDurationLabel": "2 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "From Plank Pose, shift your shoulders slightly forward past your fingertips.",
+          "silhouettePoseKey": "plank"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Exhale and bend your elbows close beside your ribs to about ninety degrees.",
+          "silhouettePoseKey": "low_push_up"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Keep your chest open and body parallel to the mat, lowering knees anytime for support.",
+          "silhouettePoseKey": "low_push_up"
+        }
+      ],
+      "alignmentTips": [
+        "Stop lowering once your shoulders reach elbow height to protect the shoulder joints.",
+        "Hug your elbows inward toward your side ribs rather than flaring out.",
+        "Keep your core firm so your hips stay level with your shoulders."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.32,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.96,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 1.02,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.56,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.62,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.58,
+          "y": 0.44,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.64,
+          "y": 0.46,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.88,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.8,
+          "y": 0.18,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.7,
+          "y": 0.3,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -1.62,
+          "y": 0.34,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.78,
+          "y": 0.24,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.7,
+          "y": 0.28,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.64,
+          "y": 0.46,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.56,
+          "y": 0.48,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "chaturanga_elbow_bend",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 72.0,
+          "maxDegrees": 112.0,
+          "priority": 1,
+          "tooSmallCue": "Lift slightly so shoulders stay level with elbows.",
+          "tooLargeCue": "Bend your elbows closer to ninety degrees beside your ribs.",
+          "tooSmallLabel": "Lift chest",
+          "tooLargeLabel": "Bend elbows",
+          "arrowJoint": "RIGHT_ELBOW",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "chaturanga_body_line",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 152.0,
+          "maxDegrees": 180.0,
+          "priority": 1,
+          "tooSmallCue": "Engage your belly to keep your hips in line with your shoulders.",
+          "tooLargeCue": "Hold your strong low plank line.",
+          "tooSmallLabel": "Level hips",
+          "tooLargeLabel": "Hold steady",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "chaturanga_legs",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Press back through your heels to keep legs active.",
+          "tooLargeCue": "Keep legs steady and long.",
+          "tooSmallLabel": "Extend legs",
+          "tooLargeLabel": "Hold legs",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "upward_facing_dog",
+      "englishName": "Upward-Facing Dog",
+      "sanskritName": "Urdhva Mukha Svanasana",
+      "chapter": "MORNING",
+      "defaultBreaths": 3,
+      "holdDurationLabel": "3 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "From Low Push-Up, roll over your toes so the tops of both feet rest on the mat.",
+          "silhouettePoseKey": "low_push_up"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale, straighten your arms, and draw your chest forward between your upper arms.",
+          "silhouettePoseKey": "upward_facing_dog"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Press firmly through palms and feet to float your thighs and knees clear of the floor.",
+          "silhouettePoseKey": "upward_facing_dog"
+        }
+      ],
+      "alignmentTips": [
+        "Pull your shoulders back and down away from your ears.",
+        "Engage your thighs and glutes lightly to support your lower back.",
+        "Keep your gaze forward rather than dropping your head far back."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.84,
+          "y": -1.04,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.56,
+          "y": -0.82,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.64,
+          "y": -0.78,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.58,
+          "y": -0.32,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.66,
+          "y": -0.28,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.6,
+          "y": 0.2,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.68,
+          "y": 0.24,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.84,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.76,
+          "y": 0.18,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.64,
+          "y": 0.24,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -1.56,
+          "y": 0.26,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.7,
+          "y": 0.16,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.62,
+          "y": 0.18,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.86,
+          "y": 0.26,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.78,
+          "y": 0.28,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "updog_arms",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 158.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Press through your palms to lengthen both arms.",
+          "tooLargeCue": "Keep your elbows strong without locking.",
+          "tooSmallLabel": "Extend arms",
+          "tooLargeLabel": "Soften elbows",
+          "arrowJoint": "RIGHT_ELBOW",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "updog_backbend",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 105.0,
+          "maxDegrees": 155.0,
+          "priority": 1,
+          "tooSmallCue": "Soften your chest forward to ease lower back compression.",
+          "tooLargeCue": "Draw your chest forward and lift gently through your heart.",
+          "tooSmallLabel": "Ease arch",
+          "tooLargeLabel": "Open chest",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "updog_legs",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Firm your thighs to lift your knees off the mat.",
+          "tooLargeCue": "Keep your legs long and active.",
+          "tooSmallLabel": "Lift thighs",
+          "tooLargeLabel": "Hold legs",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "downward_facing_dog",
+      "englishName": "Downward-Facing Dog",
+      "sanskritName": "Adho Mukha Svanasana",
+      "chapter": "MORNING",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Start in Plank Pose or on hands and knees with fingers spread wide.",
+          "silhouettePoseKey": "plank"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Exhale and lift your hips up and back into a long inverted V shape.",
+          "silhouettePoseKey": "downward_facing_dog"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Press firmly through your palms, relax your head between your arms, and soften your heels toward the mat.",
+          "silhouettePoseKey": "downward_facing_dog"
+        }
+      ],
+      "alignmentTips": [
+        "Prioritize a long spine over flat heels; bend your knees slightly whenever needed.",
+        "Press through the base of your index fingers and thumbs evenly.",
+        "Wrap your outer upper arms slightly back to create space around your neck."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.98,
+          "y": 0.86,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.74,
+          "y": 0.6,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.82,
+          "y": 0.64,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 1.08,
+          "y": 0.94,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 1.16,
+          "y": 0.98,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 1.4,
+          "y": 1.28,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 1.46,
+          "y": 1.3,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.54,
+          "y": 0.64,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.46,
+          "y": 0.68,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.04,
+          "y": 1.26,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -0.96,
+          "y": 1.28,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.12,
+          "y": 1.28,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.04,
+          "y": 1.3,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.84,
+          "y": 1.32,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -0.76,
+          "y": 1.32,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "downdog_hip_pike",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 68.0,
+          "maxDegrees": 112.0,
+          "priority": 2,
+          "tooSmallCue": "Step your feet back slightly to lengthen your stance.",
+          "tooLargeCue": "Press your hips higher and back toward the ceiling.",
+          "tooSmallLabel": "Lengthen stance",
+          "tooLargeLabel": "Lift hips",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_HIP",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "downdog_arms",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Press evenly through both palms to straighten your arms.",
+          "tooLargeCue": "Keep elbows steady and soft.",
+          "tooSmallLabel": "Extend arms",
+          "tooLargeLabel": "Soften elbows",
+          "arrowJoint": "RIGHT_ELBOW",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "downdog_legs",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 148.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Lengthen gently down through your calves.",
+          "tooLargeCue": "Keep a gentle micro-bend if hamstrings feel tight.",
+          "tooSmallLabel": "Lengthen legs",
+          "tooLargeLabel": "Soften knees",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "standing_side_bend",
+      "englishName": "Standing Side Bend",
+      "sanskritName": "Parsva Urdhva Hastasana",
+      "chapter": "AFTERNOON",
+      "defaultBreaths": 4,
+      "holdDurationLabel": "4 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Stand tall in Mountain Pose and reach both arms overhead, clasping one wrist.",
+          "silhouettePoseKey": "upward_salute"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale to lengthen upward through both side waists before bending.",
+          "silhouettePoseKey": "upward_salute"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Exhale and arc smoothly to one side while keeping both heels firmly rooted.",
+          "silhouettePoseKey": "standing_side_bend"
+        }
+      ],
+      "alignmentTips": [
+        "Keep your chest facing forward rather than collapsing toward the floor.",
+        "Press evenly into the opposite foot to deepen the side-body stretch.",
+        "Keep both shoulders relaxed away from your ears."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.56,
+          "y": -1.16,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.18,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.6,
+          "y": -0.82,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.56,
+          "y": -1.36,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.96,
+          "y": -1.14,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.98,
+          "y": -1.56,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 1.18,
+          "y": -1.44,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.16,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.16,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.16,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.16,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.16,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.16,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.18,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.18,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.22,
+          "y": 1.76,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.22,
+          "y": 1.76,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "side_bend_torso_arc",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 14.0,
+          "maxDegrees": 44.0,
+          "priority": 1,
+          "tooSmallCue": "Arc gently further to the side to open your ribs.",
+          "tooLargeCue": "Lift slightly out of the bend to keep both sides long.",
+          "tooSmallLabel": "Arc deeper",
+          "tooLargeLabel": "Ease bend",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "side_bend_legs",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 160.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Root firmly down through both straight legs.",
+          "tooLargeCue": "Keep your standing knees soft and steady.",
+          "tooSmallLabel": "Ground legs",
+          "tooLargeLabel": "Soften knees",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "side_bend_top_arm",
+          "jointA": "LEFT_SHOULDER",
+          "vertex": "LEFT_ELBOW",
+          "jointB": "LEFT_WRIST",
+          "minDegrees": 140.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Lengthen smoothly through your top arm.",
+          "tooLargeCue": "Keep your top shoulder relaxed.",
+          "tooSmallLabel": "Extend arm",
+          "tooLargeLabel": "Relax arm",
+          "arrowJoint": "LEFT_WRIST",
+          "segmentStart": "LEFT_SHOULDER",
+          "segmentEnd": "LEFT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "warrior_2",
+      "englishName": "Warrior II",
+      "sanskritName": "Virabhadrasana II",
+      "chapter": "AFTERNOON",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Step your feet wide apart, turn your front toes straight out, and angle your back foot slightly inward.",
+          "silhouettePoseKey": "mountain"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Exhale and bend your front knee directly over your ankle while keeping your back leg long.",
+          "silhouettePoseKey": "warrior_2"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Float both arms parallel to the floor and gaze steadily over your front fingertips.",
+          "silhouettePoseKey": "warrior_2"
+        }
+      ],
+      "alignmentTips": [
+        "Track your front knee toward your second and third toes instead of letting it roll inward.",
+        "Keep your torso stacked vertically over your hips rather than leaning forward.",
+        "Press firmly into the outer edge of your back foot for stability."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.06,
+          "y": -1.3,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": -0.26,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.26,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.8,
+          "y": -0.98,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.8,
+          "y": -0.98,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -1.32,
+          "y": -0.96,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 1.32,
+          "y": -0.96,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.18,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.18,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.62,
+          "y": 0.7,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.88,
+          "y": 0.42,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.06,
+          "y": 1.38,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.92,
+          "y": 1.38,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.14,
+          "y": 1.42,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.84,
+          "y": 1.42,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.92,
+          "y": 1.44,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 1.16,
+          "y": 1.44,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "warrior2_front_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 88.0,
+          "maxDegrees": 135.0,
+          "priority": 1,
+          "tooSmallCue": "Ease your front knee back so it stays stacked above your ankle.",
+          "tooLargeCue": "Bend your front knee smoothly toward ninety degrees.",
+          "tooSmallLabel": "Ease knee",
+          "tooLargeLabel": "Bend knee",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "warrior2_torso_upright",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 0.0,
+          "maxDegrees": 20.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your spine stacked cleanly over your pelvis.",
+          "tooLargeCue": "Draw your torso upright over your hips.",
+          "tooSmallLabel": "Hold tall",
+          "tooLargeLabel": "Stack torso",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "warrior2_back_leg",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Press into your back heel to straighten your back leg.",
+          "tooLargeCue": "Keep your back leg long and rooted.",
+          "tooSmallLabel": "Extend leg",
+          "tooLargeLabel": "Hold leg",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "warrior2_front_arm",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_SHOULDER",
+          "jointB": "RIGHT_ELBOW",
+          "minDegrees": 72.0,
+          "maxDegrees": 112.0,
+          "priority": 3,
+          "tooSmallCue": "Lift your front arm level with your shoulder.",
+          "tooLargeCue": "Lower your front arm level with your shoulder.",
+          "tooSmallLabel": "Lift arm",
+          "tooLargeLabel": "Lower arm",
+          "arrowJoint": "RIGHT_WRIST",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "wide_legged_forward_fold",
+      "englishName": "Wide-Legged Forward Fold",
+      "sanskritName": "Prasarita Padottanasana",
+      "chapter": "AFTERNOON",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Step your feet wide apart with toes slightly pigeon-toed and outer edges parallel.",
+          "silhouettePoseKey": "mountain"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Hands on hips, inhale to lift your chest, then exhale to hinge forward from your hip creases.",
+          "silhouettePoseKey": "wide_legged_forward_fold"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Place hands beneath shoulders on the mat and let the crown of your head soften down.",
+          "silhouettePoseKey": "wide_legged_forward_fold"
+        }
+      ],
+      "alignmentTips": [
+        "Engage your thighs gently to keep your arches lifted.",
+        "Bend your knees slightly if you feel pulling behind your knees.",
+        "Walk hands back slightly as your spine lengthens naturally."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.0,
+          "y": 1.24,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": -0.24,
+          "y": 1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.24,
+          "y": 1.0,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.34,
+          "y": 1.26,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.34,
+          "y": 1.26,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.3,
+          "y": 1.48,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.3,
+          "y": 1.48,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.18,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.18,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.56,
+          "y": 0.74,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.56,
+          "y": 0.74,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.94,
+          "y": 1.46,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.94,
+          "y": 1.46,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.0,
+          "y": 1.5,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 1.0,
+          "y": 1.5,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.84,
+          "y": 1.52,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.84,
+          "y": 1.52,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "wide_fold_right_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Press evenly through your right foot to lengthen your leg.",
+          "tooLargeCue": "Keep a slight softness in your right knee.",
+          "tooSmallLabel": "Lengthen leg",
+          "tooLargeLabel": "Soften knee",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "wide_fold_left_knee",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Lengthen evenly through your left leg.",
+          "tooLargeCue": "Keep your left knee softly unlocked.",
+          "tooSmallLabel": "Lengthen leg",
+          "tooLargeLabel": "Soften knee",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "wide_fold_hip_depth",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 10.0,
+          "maxDegrees": 55.0,
+          "priority": 1,
+          "tooSmallCue": "Keep space across your front hips as you fold.",
+          "tooLargeCue": "Hinge deeper from your hips and let your torso drape down.",
+          "tooSmallLabel": "Ease depth",
+          "tooLargeLabel": "Fold deeper",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "side_angle",
+      "englishName": "Extended Side Angle",
+      "sanskritName": "Utthita Parsvakonasana",
+      "chapter": "AFTERNOON",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Begin in Warrior II with your front knee bent cleanly over your ankle.",
+          "silhouettePoseKey": "warrior_2"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Rest your front forearm lightly on your front thigh or place fingertips on a block beside your foot.",
+          "silhouettePoseKey": "side_angle"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Sweep your top arm diagonally over your ear to form one continuous line from back heel to fingertips.",
+          "silhouettePoseKey": "side_angle"
+        }
+      ],
+      "alignmentTips": [
+        "Keep your bottom side waist long rather than collapsing into the front shoulder.",
+        "Spiral your chest gently upward toward the ceiling.",
+        "Anchor your back heel firmly to fuel the overhead reach."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.84,
+          "y": -0.96,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.5,
+          "y": -0.92,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.76,
+          "y": -0.58,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.94,
+          "y": -1.26,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.84,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 1.36,
+          "y": -1.58,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.88,
+          "y": 0.42,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.14,
+          "y": -0.08,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.14,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.6,
+          "y": 0.64,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.86,
+          "y": 0.44,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.04,
+          "y": 1.36,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.92,
+          "y": 1.38,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.12,
+          "y": 1.4,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.84,
+          "y": 1.42,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.9,
+          "y": 1.42,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 1.16,
+          "y": 1.44,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "side_angle_front_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 88.0,
+          "maxDegrees": 135.0,
+          "priority": 1,
+          "tooSmallCue": "Ease your front knee back directly above your ankle.",
+          "tooLargeCue": "Deepen the bend in your front knee cleanly.",
+          "tooSmallLabel": "Ease knee",
+          "tooLargeLabel": "Bend knee",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "side_angle_back_leg",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Straighten and anchor through your back leg.",
+          "tooLargeCue": "Keep your back leg steady and engaged.",
+          "tooSmallLabel": "Extend leg",
+          "tooLargeLabel": "Hold leg",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "side_angle_top_arm",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_SHOULDER",
+          "jointB": "LEFT_ELBOW",
+          "minDegrees": 142.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Sweep your top arm smoothly past your ear.",
+          "tooLargeCue": "Soften your top shoulder away from your ear.",
+          "tooSmallLabel": "Reach over",
+          "tooLargeLabel": "Soften shoulder",
+          "arrowJoint": "LEFT_WRIST",
+          "segmentStart": "LEFT_SHOULDER",
+          "segmentEnd": "LEFT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "englishName": "Tree Pose",
+      "sanskritName": "Vrksasana",
+      "chapter": "AFTERNOON",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Shift your weight smoothly into your standing foot and find a calm focal point ahead.",
+          "silhouettePoseKey": "mountain"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Place the sole of your lifted foot against your inner calf or upper inner thigh, avoiding the knee joint.",
+          "silhouettePoseKey": "tree"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Press foot and leg gently together and raise your hands to heart center or overhead like branches.",
+          "silhouettePoseKey": "tree"
+        }
+      ],
+      "alignmentTips": [
+        "Never press your lifted foot directly against the side of your standing knee.",
+        "Keep your standing hip hugged gently inward rather than jutting out.",
+        "Soften your gaze on a still spot at eye level to steady your balance."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.0,
+          "y": -1.32,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": -0.24,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.24,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.46,
+          "y": -1.46,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.46,
+          "y": -1.46,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.18,
+          "y": -1.88,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.18,
+          "y": -1.88,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.16,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.16,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.16,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.76,
+          "y": 0.44,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.16,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.02,
+          "y": 0.8,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.18,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.02,
+          "y": 0.76,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.22,
+          "y": 1.76,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -0.02,
+          "y": 0.94,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "tree_torso_upright",
+          "jointA": "LEFT_SHOULDER",
+          "vertex": "LEFT_HIP",
+          "jointB": "LEFT_KNEE",
+          "minDegrees": 0.0,
+          "maxDegrees": 18.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your spine stacked calmly over your standing foot.",
+          "tooLargeCue": "Center your torso tall above your standing leg.",
+          "tooSmallLabel": "Hold tall",
+          "tooLargeLabel": "Center torso",
+          "arrowJoint": "LEFT_SHOULDER",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "tree_standing_leg",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 160.0,
+          "maxDegrees": 180.0,
+          "priority": 1,
+          "tooSmallCue": "Root tall through your standing leg.",
+          "tooLargeCue": "Keep a gentle softness in your standing knee.",
+          "tooSmallLabel": "Lengthen leg",
+          "tooLargeLabel": "Soften knee",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "tree_bent_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 35.0,
+          "maxDegrees": 95.0,
+          "priority": 2,
+          "tooSmallCue": "Let your lifted foot rest comfortably against your calf or thigh.",
+          "tooLargeCue": "Open your bent knee gently out to the side.",
+          "tooSmallLabel": "Ease foot",
+          "tooLargeLabel": "Open hip",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_KNEE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "lord_of_the_dance",
+      "englishName": "Lord of the Dance",
+      "sanskritName": "Natarajasana",
+      "chapter": "AFTERNOON",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Stand grounded on your left leg, bend your right knee, and catch the inner edge of your right foot.",
+          "silhouettePoseKey": "mountain"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Extend your left arm forward and slightly upward to balance your chest.",
+          "silhouettePoseKey": "lord_of_the_dance"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Kick your back foot firmly into your hand to lift your thigh and blossom your chest forward.",
+          "silhouettePoseKey": "lord_of_the_dance"
+        }
+      ],
+      "alignmentTips": [
+        "Keep both hip points facing mostly forward as you lift your back leg.",
+        "Kick back into your hand rather than pulling solely with your arm.",
+        "Stay steady on a soft focal point and breathe smoothly."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.84,
+          "y": -1.04,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.54,
+          "y": -0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.46,
+          "y": -0.8,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 1.02,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": -0.04,
+          "y": -0.78,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 1.48,
+          "y": -1.16,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": -0.56,
+          "y": -0.78,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.02,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.8,
+          "y": -0.18,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.04,
+          "y": 1.66,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -0.62,
+          "y": -0.82,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.12,
+          "y": 1.7,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.54,
+          "y": -0.86,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.14,
+          "y": 1.72,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -0.74,
+          "y": -0.96,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "dancer_standing_leg",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 1,
+          "tooSmallCue": "Press down firmly through your standing leg.",
+          "tooLargeCue": "Keep your standing knee slightly soft for balance.",
+          "tooSmallLabel": "Lengthen leg",
+          "tooLargeLabel": "Soften knee",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "dancer_back_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 50.0,
+          "maxDegrees": 120.0,
+          "priority": 2,
+          "tooSmallCue": "Kick your back foot smoothly away from your hip.",
+          "tooLargeCue": "Keep a graceful arc in your lifted back leg.",
+          "tooSmallLabel": "Kick back",
+          "tooLargeLabel": "Bend back",
+          "arrowJoint": "RIGHT_ANKLE",
+          "segmentStart": "RIGHT_KNEE",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "dancer_front_arm",
+          "jointA": "LEFT_SHOULDER",
+          "vertex": "LEFT_ELBOW",
+          "jointB": "LEFT_WRIST",
+          "minDegrees": 148.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Reach your front arm steadily ahead.",
+          "tooLargeCue": "Relax your front shoulder softly down.",
+          "tooSmallLabel": "Reach ahead",
+          "tooLargeLabel": "Relax arm",
+          "arrowJoint": "LEFT_WRIST",
+          "segmentStart": "LEFT_SHOULDER",
+          "segmentEnd": "LEFT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "cat_cow",
+      "englishName": "Cat-Cow",
+      "sanskritName": "Marjaryasana-Bitilasana",
+      "chapter": "EVENING",
+      "defaultBreaths": 6,
+      "holdDurationLabel": "6 slow breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Come to tabletop with wrists stacked under shoulders and knees directly beneath hips.",
+          "silhouettePoseKey": "cat_cow"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale into Cow: soften your belly downward, broaden your chest, and lift your gaze gently.",
+          "silhouettePoseKey": "cat_cow"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Exhale into Cat: press through your palms, round your upper back toward the ceiling, and tuck your chin.",
+          "silhouettePoseKey": "cat_cow"
+        }
+      ],
+      "alignmentTips": [
+        "Move slowly with the pace of your own breath rather than rushing.",
+        "Spread your fingers wide to cushion your wrists.",
+        "Let the wave of movement begin from your tailbone and travel up to your neck."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.3,
+          "y": -0.34,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.96,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 1.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.96,
+          "y": 0.44,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 1.04,
+          "y": 0.48,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.96,
+          "y": 0.94,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 1.04,
+          "y": 0.96,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.04,
+          "y": 0.88,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.04,
+          "y": 0.92,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.84,
+          "y": 0.92,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -0.76,
+          "y": 0.94,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.9,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.82,
+          "y": 0.86,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.04,
+          "y": 0.96,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -0.96,
+          "y": 0.96,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "cat_cow_arms",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Press gently into your palms with long arms.",
+          "tooLargeCue": "Keep your elbows softly unlocked.",
+          "tooSmallLabel": "Extend arms",
+          "tooLargeLabel": "Soften elbows",
+          "arrowJoint": "RIGHT_ELBOW",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "cat_cow_hip_stack",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 72.0,
+          "maxDegrees": 115.0,
+          "priority": 1,
+          "tooSmallCue": "Shift your hips forward directly over your knees.",
+          "tooLargeCue": "Draw your hips gently back above your knees.",
+          "tooSmallLabel": "Shift forward",
+          "tooLargeLabel": "Stack hips",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_KNEE",
+          "segmentEnd": "RIGHT_HIP",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "cat_cow_knee_tabletop",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 72.0,
+          "maxDegrees": 115.0,
+          "priority": 2,
+          "tooSmallCue": "Keep knees stacked comfortably under your hips.",
+          "tooLargeCue": "Rest your shins smoothly along the mat.",
+          "tooSmallLabel": "Open angle",
+          "tooLargeLabel": "Stack knees",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_KNEE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "low_lunge",
+      "englishName": "Low Lunge",
+      "sanskritName": "Anjaneyasana",
+      "chapter": "EVENING",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "From Downward-Facing Dog, step your right foot between your hands and lower your back knee gently.",
+          "silhouettePoseKey": "downward_facing_dog"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Pad your back knee if needed, untuck your back toes, and stack your front knee above your ankle.",
+          "silhouettePoseKey": "low_lunge"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Inhale to sweep both arms overhead while letting your front hip soften gently forward.",
+          "silhouettePoseKey": "low_lunge"
+        }
+      ],
+      "alignmentTips": [
+        "Draw your lower belly gently upward to protect your lower back.",
+        "Keep your front heel heavy and knee pointing straight ahead.",
+        "Place a folded towel beneath your back knee for extra comfort."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.12,
+          "y": -1.3,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": -0.04,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.04,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.04,
+          "y": -1.52,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.04,
+          "y": -1.52,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.02,
+          "y": -2.0,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.06,
+          "y": -2.0,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.6,
+          "y": 0.72,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.76,
+          "y": 0.04,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.38,
+          "y": 0.76,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.8,
+          "y": 0.78,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.42,
+          "y": 0.68,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.72,
+          "y": 0.8,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.58,
+          "y": 0.8,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 1.04,
+          "y": 0.82,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "low_lunge_front_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 78.0,
+          "maxDegrees": 125.0,
+          "priority": 1,
+          "tooSmallCue": "Walk your front foot slightly ahead so your knee stays over your ankle.",
+          "tooLargeCue": "Allow your hips to glide gently forward into the lunge.",
+          "tooSmallLabel": "Ease knee",
+          "tooLargeLabel": "Deepen lunge",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "low_lunge_torso",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 0.0,
+          "maxDegrees": 24.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your spine lifting tall from your pelvis.",
+          "tooLargeCue": "Lift your chest upright above your hips.",
+          "tooSmallLabel": "Hold tall",
+          "tooLargeLabel": "Lift torso",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "low_lunge_arms",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_SHOULDER",
+          "jointB": "RIGHT_ELBOW",
+          "minDegrees": 140.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Sweep your arms softly overhead.",
+          "tooLargeCue": "Relax your shoulders away from your ears.",
+          "tooSmallLabel": "Reach higher",
+          "tooLargeLabel": "Soften shoulders",
+          "arrowJoint": "RIGHT_WRIST",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "pigeon",
+      "englishName": "Pigeon Pose",
+      "sanskritName": "Eka Pada Rajakapotasana",
+      "chapter": "EVENING",
+      "defaultBreaths": 8,
+      "holdDurationLabel": "8 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "From Downward-Facing Dog or tabletop, bring your right knee behind your right wrist.",
+          "silhouettePoseKey": "downward_facing_dog"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Extend your left leg straight back along the mat with the top of your foot grounded.",
+          "silhouettePoseKey": "pigeon"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Keep your hips level, support under your front hip with a cushion if helpful, and breathe deeply.",
+          "silhouettePoseKey": "pigeon"
+        }
+      ],
+      "alignmentTips": [
+        "Flex your front ankle slightly if you feel any pressure in your front knee.",
+        "Stay upright on fingertips or fold onto forearms as your outer hip softens.",
+        "Switch smoothly to Eye of the Needle on your back if knees feel sensitive."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.32,
+          "y": -1.24,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.1,
+          "y": -0.98,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.18,
+          "y": -0.96,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.28,
+          "y": -0.46,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.36,
+          "y": -0.44,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.42,
+          "y": 0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.48,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.84,
+          "y": 0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.68,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.66,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.2,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.72,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.14,
+          "y": 0.12,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.86,
+          "y": 0.12,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.28,
+          "y": 0.22,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "pigeon_torso",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 0.0,
+          "maxDegrees": 32.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your spine lengthened and steady.",
+          "tooLargeCue": "Lift gently through your chest to keep hips square.",
+          "tooSmallLabel": "Hold tall",
+          "tooLargeLabel": "Lift chest",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "pigeon_back_leg",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 150.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Lengthen your back leg straight behind your hip.",
+          "tooLargeCue": "Keep your back leg relaxed and long.",
+          "tooSmallLabel": "Extend leg",
+          "tooLargeLabel": "Hold leg",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "seated_spinal_twist",
+      "englishName": "Seated Spinal Twist",
+      "sanskritName": "Ardha Matsyendrasana",
+      "chapter": "EVENING",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Sit tall with both sit bones grounded, bend your right knee, and plant your foot outside your left thigh.",
+          "silhouettePoseKey": "seated_spinal_twist"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale to lengthen upward through the crown of your head and place your right fingertips behind your hip.",
+          "silhouettePoseKey": "seated_spinal_twist"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Exhale and gently rotate your rib cage toward your upright knee, hugging it softly with your opposite arm.",
+          "silhouettePoseKey": "seated_spinal_twist"
+        }
+      ],
+      "alignmentTips": [
+        "Lengthen your spine on every inhale before deepening the twist on the exhale.",
+        "Keep both sit bones evenly rooted; extend your bottom leg straight if a hip lifts.",
+        "Let your neck follow comfortably without forcing your chin far behind you."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.14,
+          "y": -1.3,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.14,
+          "y": -0.98,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": -0.14,
+          "y": -0.98,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.46,
+          "y": -0.58,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": -0.34,
+          "y": -0.48,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.56,
+          "y": -0.26,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": -0.48,
+          "y": 0.04,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.06,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.06,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": 0.56,
+          "y": 0.04,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.6,
+          "y": -0.48,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.08,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.76,
+          "y": 0.06,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.14,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.68,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.18,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.96,
+          "y": 0.08,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "seated_twist_spine",
+          "jointA": "LEFT_SHOULDER",
+          "vertex": "LEFT_HIP",
+          "jointB": "LEFT_KNEE",
+          "minDegrees": 0.0,
+          "maxDegrees": 22.0,
+          "priority": 1,
+          "tooSmallCue": "Stay tall through your seated spine.",
+          "tooLargeCue": "Sit taller over your sit bones before twisting.",
+          "tooSmallLabel": "Hold tall",
+          "tooLargeLabel": "Sit taller",
+          "arrowJoint": "LEFT_SHOULDER",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "seated_twist_front_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 42.0,
+          "maxDegrees": 98.0,
+          "priority": 2,
+          "tooSmallCue": "Give your front foot a bit more breathing room.",
+          "tooLargeCue": "Draw your planted foot comfortably closer to your hip.",
+          "tooSmallLabel": "Ease foot",
+          "tooLargeLabel": "Plant foot",
+          "arrowJoint": "RIGHT_ANKLE",
+          "segmentStart": "RIGHT_KNEE",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "seated_twist_support_arm",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 140.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Press gently into your back fingertips to stay tall.",
+          "tooLargeCue": "Keep your back shoulder relaxed.",
+          "tooSmallLabel": "Support tall",
+          "tooLargeLabel": "Relax arm",
+          "arrowJoint": "RIGHT_ELBOW",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "englishName": "Bridge Pose",
+      "sanskritName": "Setu Bandha Sarvangasana",
+      "chapter": "EVENING",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Lie on your back with knees bent, feet hip-width apart, and heels close to your sit bones.",
+          "silhouettePoseKey": "bridge"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Press down evenly through both heels and upper arms to lift your hips and chest smoothly upward.",
+          "silhouettePoseKey": "bridge"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Keep your knees tracking parallel ahead and gaze straight up toward the ceiling.",
+          "silhouettePoseKey": "bridge"
+        }
+      ],
+      "alignmentTips": [
+        "Avoid turning your head side to side while your hips are lifted.",
+        "Keep thighs parallel as if gently holding a cushion between them.",
+        "Lower down one vertebra at a time on an unhurried exhale."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.22,
+          "y": 0.42,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.84,
+          "y": 0.46,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.9,
+          "y": 0.5,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.36,
+          "y": 0.48,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.42,
+          "y": 0.52,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.12,
+          "y": 0.5,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": -0.06,
+          "y": 0.54,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.84,
+          "y": -0.18,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.76,
+          "y": -0.14,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.92,
+          "y": 0.5,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -0.84,
+          "y": 0.52,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.84,
+          "y": 0.54,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.76,
+          "y": 0.56,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.12,
+          "y": 0.56,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.04,
+          "y": 0.56,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "bridge_knee_stack",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 68.0,
+          "maxDegrees": 115.0,
+          "priority": 1,
+          "tooSmallCue": "Step your feet slightly forward to stack ankles below knees.",
+          "tooLargeCue": "Walk your heels slightly closer under your knees.",
+          "tooSmallLabel": "Walk feet",
+          "tooLargeLabel": "Stack ankles",
+          "arrowJoint": "RIGHT_ANKLE",
+          "segmentStart": "RIGHT_KNEE",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "bridge_hip_lift",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 122.0,
+          "maxDegrees": 172.0,
+          "priority": 2,
+          "tooSmallCue": "Press through your heels to lift your hips higher.",
+          "tooLargeCue": "Keep your lower ribs soft so your lower back stays comfortable.",
+          "tooSmallLabel": "Lift hips",
+          "tooLargeLabel": "Soften ribs",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_KNEE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "eye_of_the_needle",
+      "englishName": "Eye of the Needle",
+      "sanskritName": "Sucirandhrasana",
+      "chapter": "EVENING",
+      "defaultBreaths": 6,
+      "holdDurationLabel": "6 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Lie comfortably on your back with both knees bent and feet resting flat on the floor.",
+          "silhouettePoseKey": "eye_of_the_needle"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Cross your right outer ankle over your left thigh near the knee and flex your right foot.",
+          "silhouettePoseKey": "eye_of_the_needle"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Draw your left thigh gently toward your chest, interlacing hands behind the thigh while keeping your head grounded.",
+          "silhouettePoseKey": "eye_of_the_needle"
+        }
+      ],
+      "alignmentTips": [
+        "Keep your shoulders and the back of your head resting heavy on the mat.",
+        "Flex the crossed foot lightly to keep your knee aligned and comfortable.",
+        "Breathe slowly into the outer hip stretch without forcing depth."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.3,
+          "y": -0.1,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.96,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 1.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.46,
+          "y": -0.26,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.52,
+          "y": -0.22,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.02,
+          "y": -0.44,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.06,
+          "y": -0.4,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.26,
+          "y": -0.78,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.4,
+          "y": -0.62,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.02,
+          "y": -0.74,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -0.24,
+          "y": -0.74,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.08,
+          "y": -0.68,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.2,
+          "y": -0.7,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.14,
+          "y": -0.92,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -0.26,
+          "y": -0.9,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "needle_hip_draw",
+          "jointA": "LEFT_SHOULDER",
+          "vertex": "LEFT_HIP",
+          "jointB": "LEFT_KNEE",
+          "minDegrees": 62.0,
+          "maxDegrees": 120.0,
+          "priority": 2,
+          "tooSmallCue": "Give your hips a little room so your lower back stays flat.",
+          "tooLargeCue": "Hug your thigh gently closer toward your chest.",
+          "tooSmallLabel": "Ease pull",
+          "tooLargeLabel": "Hug closer",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_KNEE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "needle_knee_angle",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 68.0,
+          "maxDegrees": 122.0,
+          "priority": 2,
+          "tooSmallCue": "Lift your shin slightly toward parallel with the floor.",
+          "tooLargeCue": "Soften your knee closer to ninety degrees.",
+          "tooSmallLabel": "Lift shin",
+          "tooLargeLabel": "Bend knee",
+          "arrowJoint": "LEFT_ANKLE",
+          "segmentStart": "LEFT_KNEE",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "happy_baby",
+      "englishName": "Happy Baby",
+      "sanskritName": "Ananda Balasana",
+      "chapter": "EVENING",
+      "defaultBreaths": 6,
+      "holdDurationLabel": "6 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Lie on your back and draw both knees wide toward your outer ribs.",
+          "silhouettePoseKey": "happy_baby"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Stack your ankles directly over your knees with soles facing the ceiling.",
+          "silhouettePoseKey": "happy_baby"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Hold the outer edges of your feet, shins, or behind your thighs and let your lower back melt downward.",
+          "silhouettePoseKey": "happy_baby"
+        }
+      ],
+      "alignmentTips": [
+        "Keep your tailbone and shoulder blades resting comfortably toward the floor.",
+        "Hold your ankles or backs of your thighs if grabbing your feet lifts your shoulders.",
+        "A gentle side-to-side rock massages the lower back."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.3,
+          "y": -0.08,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.96,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 1.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.76,
+          "y": -0.48,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.84,
+          "y": -0.44,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.52,
+          "y": -0.96,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.6,
+          "y": -0.92,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": 0.5,
+          "y": -0.26,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.58,
+          "y": -0.22,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": 0.5,
+          "y": -0.98,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.58,
+          "y": -0.94,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": 0.42,
+          "y": -1.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.5,
+          "y": -0.98,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.68,
+          "y": -1.02,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.76,
+          "y": -0.98,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "happy_baby_hip",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 10.0,
+          "maxDegrees": 65.0,
+          "priority": 2,
+          "tooSmallCue": "Soften your tailbone downward onto the mat.",
+          "tooLargeCue": "Draw your knees gently toward your outer ribs.",
+          "tooSmallLabel": "Ground sacrum",
+          "tooLargeLabel": "Draw knees",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_KNEE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "happy_baby_shin",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 75.0,
+          "maxDegrees": 135.0,
+          "priority": 2,
+          "tooSmallCue": "Stack your ankles smoothly above your knees.",
+          "tooLargeCue": "Draw your knees softly toward your outer ribs.",
+          "tooSmallLabel": "Stack ankles",
+          "tooLargeLabel": "Bend knees",
+          "arrowJoint": "RIGHT_ANKLE",
+          "segmentStart": "RIGHT_KNEE",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "chair",
+      "englishName": "Chair Pose",
+      "sanskritName": "Utkatasana",
+      "chapter": "DETOX",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Stand with feet hip-width or big toes together and sweep your arms overhead.",
+          "silhouettePoseKey": "upward_salute"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Exhale and sit your hips back and down as though resting into a low seat.",
+          "silhouettePoseKey": "chair"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Shift weight into your heels, lift your chest open, and draw your lower belly gently inward.",
+          "silhouettePoseKey": "chair"
+        }
+      ],
+      "alignmentTips": [
+        "Glance down to confirm you can still see the tips of your toes past your knees.",
+        "Keep your lower back long instead of overly arching your tailbone.",
+        "Lower arms to heart center anytime if your shoulders feel fatigued."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.68,
+          "y": -1.16,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.46,
+          "y": -0.88,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.54,
+          "y": -0.86,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.76,
+          "y": -1.3,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.84,
+          "y": -1.28,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 1.04,
+          "y": -1.72,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 1.12,
+          "y": -1.7,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": 0.52,
+          "y": 0.62,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.6,
+          "y": 0.64,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": 0.28,
+          "y": 1.4,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.36,
+          "y": 1.42,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": 0.2,
+          "y": 1.44,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.28,
+          "y": 1.46,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.48,
+          "y": 1.46,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.56,
+          "y": 1.48,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "chair_knee_bend",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 88.0,
+          "maxDegrees": 140.0,
+          "priority": 1,
+          "tooSmallCue": "Lift slightly and shift your hips back over your heels.",
+          "tooLargeCue": "Sit a little deeper back into your imaginary chair.",
+          "tooSmallLabel": "Shift back",
+          "tooLargeLabel": "Sit deeper",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "chair_hip_hinge",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 68.0,
+          "maxDegrees": 122.0,
+          "priority": 2,
+          "tooSmallCue": "Lift your chest slightly to keep your spine long.",
+          "tooLargeCue": "Sit back through your hips with a steady core.",
+          "tooSmallLabel": "Lift chest",
+          "tooLargeLabel": "Sit back",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_HIP",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "chair_arm_reach",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_SHOULDER",
+          "jointB": "RIGHT_ELBOW",
+          "minDegrees": 142.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Lift your arms smoothly in line with your ears.",
+          "tooLargeCue": "Soften your shoulders down away from your ears.",
+          "tooSmallLabel": "Lift arms",
+          "tooLargeLabel": "Soften shoulders",
+          "arrowJoint": "RIGHT_WRIST",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "revolved_chair",
+      "englishName": "Revolved Chair",
+      "sanskritName": "Parivrtta Utkatasana",
+      "chapter": "DETOX",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Settle into Chair Pose with palms pressed gently together at heart center.",
+          "silhouettePoseKey": "chair"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale to lengthen your spine forward, keeping both knees even side by side.",
+          "silhouettePoseKey": "chair"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Exhale and rotate your rib cage to hook your outer elbow lightly near your opposite thigh.",
+          "silhouettePoseKey": "revolved_chair"
+        }
+      ],
+      "alignmentTips": [
+        "Check that one knee does not slide ahead of the other; draw both hips evenly back.",
+        "Keep your heart higher than your hips as you rotate.",
+        "Breathe smoothly into your side ribs rather than holding your breath."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.96,
+          "y": -0.58,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.76,
+          "y": -0.34,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.68,
+          "y": -0.68,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.58,
+          "y": 0.24,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.84,
+          "y": -0.22,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.76,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.8,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": 0.54,
+          "y": 0.6,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.62,
+          "y": 0.62,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": 0.28,
+          "y": 1.4,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.36,
+          "y": 1.42,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": 0.2,
+          "y": 1.44,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.28,
+          "y": 1.46,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.48,
+          "y": 1.46,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.56,
+          "y": 1.48,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "revolved_chair_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 88.0,
+          "maxDegrees": 140.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your weight grounded in your heels and knees aligned.",
+          "tooLargeCue": "Bend both knees evenly into your seated stance.",
+          "tooSmallLabel": "Shift back",
+          "tooLargeLabel": "Bend knees",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "revolved_chair_hip_hinge",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 55.0,
+          "maxDegrees": 115.0,
+          "priority": 2,
+          "tooSmallCue": "Lift your heart slightly so your spine stays spacious.",
+          "tooLargeCue": "Hinge gently from your hips as you rotate.",
+          "tooSmallLabel": "Lift chest",
+          "tooLargeLabel": "Deepen fold",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "high_crescent_lunge",
+      "englishName": "High Crescent Lunge",
+      "sanskritName": "Ashta Chandrasana",
+      "chapter": "DETOX",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Step one foot long behind you with your back heel lifted directly over the ball of your foot.",
+          "silhouettePoseKey": "mountain"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Bend your front knee over your front ankle while keeping your back leg strong and energized.",
+          "silhouettePoseKey": "high_crescent_lunge"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Draw your hips square to the front and lift both arms tall overhead.",
+          "silhouettePoseKey": "high_crescent_lunge"
+        }
+      ],
+      "alignmentTips": [
+        "Step feet hip-width apart laterally like train tracks for smoother balance.",
+        "Soften your back knee slightly if your lower back arches too deeply.",
+        "Relax your shoulders down even as your fingertips reach skyward."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.12,
+          "y": -1.3,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": -0.04,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.04,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.04,
+          "y": -1.52,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.04,
+          "y": -1.52,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.02,
+          "y": -2.0,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.06,
+          "y": -2.0,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.62,
+          "y": 0.54,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.76,
+          "y": 0.24,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.24,
+          "y": 1.06,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.8,
+          "y": 1.1,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.3,
+          "y": 0.98,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.72,
+          "y": 1.14,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.14,
+          "y": 1.16,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 1.04,
+          "y": 1.16,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "high_lunge_front_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 82.0,
+          "maxDegrees": 132.0,
+          "priority": 1,
+          "tooSmallCue": "Slide your front foot forward so your knee stays above your ankle.",
+          "tooLargeCue": "Bend your front knee deeper into the lunge.",
+          "tooSmallLabel": "Ease knee",
+          "tooLargeLabel": "Bend knee",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "high_lunge_torso",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 0.0,
+          "maxDegrees": 22.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your spine stacked cleanly above your hips.",
+          "tooLargeCue": "Lift your torso upright over your pelvis.",
+          "tooSmallLabel": "Hold tall",
+          "tooLargeLabel": "Stack torso",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "high_lunge_back_leg",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 148.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Lift the back of your back knee strongly toward the ceiling.",
+          "tooLargeCue": "Keep a gentle buoyancy in your back leg.",
+          "tooSmallLabel": "Extend back",
+          "tooLargeLabel": "Hold leg",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "high_lunge_arms",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_SHOULDER",
+          "jointB": "RIGHT_ELBOW",
+          "minDegrees": 142.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Reach both arms smoothly overhead.",
+          "tooLargeCue": "Drop your shoulder blades softly down.",
+          "tooSmallLabel": "Reach higher",
+          "tooLargeLabel": "Soften shoulders",
+          "arrowJoint": "RIGHT_WRIST",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "revolved_lunge",
+      "englishName": "Revolved Lunge",
+      "sanskritName": "Parivrtta Anjaneyasana",
+      "chapter": "DETOX",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Begin in High Crescent Lunge with a strong back leg and steady breath.",
+          "silhouettePoseKey": "high_crescent_lunge"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Hinge your torso smoothly forward over your front thigh while keeping your back heel high.",
+          "silhouettePoseKey": "revolved_lunge"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Plant your opposite hand inside your front foot or hook your elbow, opening your top arm toward the sky.",
+          "silhouettePoseKey": "revolved_lunge"
+        }
+      ],
+      "alignmentTips": [
+        "Lower your back knee to the mat anytime for a grounded variation.",
+        "Press back firmly through your lifted heel to lengthen your spine.",
+        "Stack your top shoulder directly over your bottom shoulder as you open."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.06,
+          "y": -0.44,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.84,
+          "y": -0.3,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.8,
+          "y": -0.68,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.84,
+          "y": 0.24,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.8,
+          "y": -1.2,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.84,
+          "y": 0.76,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.8,
+          "y": -1.68,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.62,
+          "y": 0.48,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.76,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.24,
+          "y": 0.96,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.8,
+          "y": 0.98,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.3,
+          "y": 0.88,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.72,
+          "y": 1.02,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.14,
+          "y": 1.06,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 1.04,
+          "y": 1.04,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "revolved_lunge_front_knee",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 78.0,
+          "maxDegrees": 128.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your front knee stacked directly over your ankle.",
+          "tooLargeCue": "Bend your front knee cleanly into your lunge.",
+          "tooSmallLabel": "Ease knee",
+          "tooLargeLabel": "Bend knee",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "revolved_lunge_back_leg",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 148.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Energize and straighten your back leg.",
+          "tooLargeCue": "Hold your back leg steady and strong.",
+          "tooSmallLabel": "Extend leg",
+          "tooLargeLabel": "Hold leg",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "revolved_lunge_top_arm",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 145.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Reach your top fingertips tall toward the ceiling.",
+          "tooLargeCue": "Keep your top shoulder broad and open.",
+          "tooSmallLabel": "Reach tall",
+          "tooLargeLabel": "Open chest",
+          "arrowJoint": "RIGHT_WRIST",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "three_legged_downward_dog",
+      "englishName": "Three-Legged Downward-Facing Dog",
+      "sanskritName": "Eka Pada Adho Mukha Svanasana",
+      "chapter": "DETOX",
+      "defaultBreaths": 4,
+      "holdDurationLabel": "4 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Find a steady Downward-Facing Dog with weight balanced evenly across both palms.",
+          "silhouettePoseKey": "downward_facing_dog"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale and float one leg long behind you without dumping weight into one shoulder.",
+          "silhouettePoseKey": "three_legged_downward_dog"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Reach through your lifted heel and keep your neck relaxed between your arms.",
+          "silhouettePoseKey": "three_legged_downward_dog"
+        }
+      ],
+      "alignmentTips": [
+        "Keep both shoulders square to the front edge of your mat.",
+        "Point the toes of your lifted foot downward to keep hips level.",
+        "Press evenly through both hands to avoid collapsing into one wrist."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.98,
+          "y": 0.86,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.74,
+          "y": 0.6,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.82,
+          "y": 0.64,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 1.08,
+          "y": 0.94,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 1.16,
+          "y": 0.98,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 1.4,
+          "y": 1.28,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 1.46,
+          "y": 1.3,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.54,
+          "y": 0.64,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.66,
+          "y": -0.52,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.04,
+          "y": 1.26,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -1.3,
+          "y": -1.04,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.12,
+          "y": 1.28,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.36,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.84,
+          "y": 1.32,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.38,
+          "y": -1.2,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "three_leg_dog_lifted_leg",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 152.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Reach smoothly out through your lifted heel.",
+          "tooLargeCue": "Keep your lifted leg long and controlled.",
+          "tooSmallLabel": "Extend leg",
+          "tooLargeLabel": "Hold long",
+          "arrowJoint": "RIGHT_ANKLE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "three_leg_dog_arms",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Press evenly through both palms with straight arms.",
+          "tooLargeCue": "Keep your elbows strong and steady.",
+          "tooSmallLabel": "Extend arms",
+          "tooLargeLabel": "Soften elbows",
+          "arrowJoint": "RIGHT_ELBOW",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "three_leg_dog_standing_leg",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 148.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Ground gently down toward your standing heel.",
+          "tooLargeCue": "Keep a slight softness in your standing knee.",
+          "tooSmallLabel": "Lengthen leg",
+          "tooLargeLabel": "Soften knee",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "eagle",
+      "englishName": "Eagle Pose",
+      "sanskritName": "Garudasana",
+      "chapter": "DETOX",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths / side",
+      "isBilateral": true,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Bend both knees softly, lift your right leg, and cross your right thigh snugly over your left.",
+          "silhouettePoseKey": "chair"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Rest your right toes beside your standing ankle as a kickstand or tuck them behind your calf.",
+          "silhouettePoseKey": "eagle"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Wrap your right arm beneath your left at shoulder height, lifting your elbows gently forward.",
+          "silhouettePoseKey": "eagle"
+        }
+      ],
+      "alignmentTips": [
+        "Keep your spine tall over your hips rather than folding forward.",
+        "Use your top toes lightly on the floor as a kickstand anytime for balance.",
+        "Draw your elbows away from your chest to widen the space between your shoulder blades."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.02,
+          "y": -1.3,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": -0.22,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.22,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.04,
+          "y": -0.78,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.06,
+          "y": -0.74,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.04,
+          "y": -1.16,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": -0.02,
+          "y": -1.14,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.15,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.15,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.06,
+          "y": 0.74,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.14,
+          "y": 0.66,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.14,
+          "y": 1.48,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.04,
+          "y": 1.32,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.18,
+          "y": 1.54,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": 0.08,
+          "y": 1.34,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.22,
+          "y": 1.56,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.02,
+          "y": 1.44,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "eagle_torso_upright",
+          "jointA": "LEFT_SHOULDER",
+          "vertex": "LEFT_HIP",
+          "jointB": "LEFT_KNEE",
+          "minDegrees": 0.0,
+          "maxDegrees": 20.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your chest lifted cleanly over your hips.",
+          "tooLargeCue": "Bring your torso upright rather than leaning forward.",
+          "tooSmallLabel": "Hold tall",
+          "tooLargeLabel": "Stack torso",
+          "arrowJoint": "LEFT_SHOULDER",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_SHOULDER",
+          "isSafetyCritical": false,
+          "verticalReference": true
+        },
+        {
+          "id": "eagle_standing_knee",
+          "jointA": "LEFT_HIP",
+          "vertex": "LEFT_KNEE",
+          "jointB": "LEFT_ANKLE",
+          "minDegrees": 115.0,
+          "maxDegrees": 175.0,
+          "priority": 2,
+          "tooSmallCue": "Lift slightly to keep your balance light.",
+          "tooLargeCue": "Sink your hips slightly lower into your standing leg.",
+          "tooSmallLabel": "Ease depth",
+          "tooLargeLabel": "Bend knee",
+          "arrowJoint": "LEFT_KNEE",
+          "segmentStart": "LEFT_HIP",
+          "segmentEnd": "LEFT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "bow",
+      "englishName": "Bow Pose",
+      "sanskritName": "Dhanurasana",
+      "chapter": "DETOX",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Lie on your belly, bend both knees, and reach back to clasp your outer ankles.",
+          "silhouettePoseKey": "prone_corpse"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale, press your ankles gently back into your hands, and lift your chest and thighs off the mat.",
+          "silhouettePoseKey": "bow"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Keep knees hip-width apart and gaze softly forward as your front body opens.",
+          "silhouettePoseKey": "bow"
+        }
+      ],
+      "alignmentTips": [
+        "Avoid letting your knees splay wider than hip distance.",
+        "Let the kick of your legs lift your chest rather than straining your neck.",
+        "Rest into Prone Corpse immediately afterward to let your spine settle."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 0.84,
+          "y": -0.96,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.54,
+          "y": -0.78,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.62,
+          "y": -0.74,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.02,
+          "y": -0.8,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.06,
+          "y": -0.76,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.56,
+          "y": -0.8,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": -0.48,
+          "y": -0.76,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.82,
+          "y": -0.24,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.74,
+          "y": -0.2,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.56,
+          "y": -0.82,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -0.48,
+          "y": -0.78,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.48,
+          "y": -0.86,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.4,
+          "y": -0.82,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.68,
+          "y": -0.98,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -0.6,
+          "y": -0.94,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "bow_backbend",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 88.0,
+          "maxDegrees": 148.0,
+          "priority": 1,
+          "tooSmallCue": "Soften the lift slightly to keep your lower back comfortable.",
+          "tooLargeCue": "Kick gently into your hands to lift your chest and thighs.",
+          "tooSmallLabel": "Ease arch",
+          "tooLargeLabel": "Lift chest",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "bow_knee_bend",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 50.0,
+          "maxDegrees": 115.0,
+          "priority": 2,
+          "tooSmallCue": "Kick your feet gently backward into your grip.",
+          "tooLargeCue": "Keep your knees bent comfortably as you lift.",
+          "tooSmallLabel": "Kick back",
+          "tooLargeLabel": "Bend knees",
+          "arrowJoint": "RIGHT_ANKLE",
+          "segmentStart": "RIGHT_KNEE",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "bow_arm_straight",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 145.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Let your arms lengthen back as your legs kick gently.",
+          "tooLargeCue": "Keep your shoulders broad and soft.",
+          "tooSmallLabel": "Extend arms",
+          "tooLargeLabel": "Open chest",
+          "arrowJoint": "RIGHT_ELBOW",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "childs_pose",
+      "englishName": "Child's Pose",
+      "sanskritName": "Balasana",
+      "chapter": "RESTORE",
+      "defaultBreaths": 6,
+      "holdDurationLabel": "6 slow breaths",
+      "isBilateral": false,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Kneel comfortably with big toes touching and knees together or mat-width apart.",
+          "silhouettePoseKey": "childs_pose"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Exhale and settle your hips softly back toward your heels as your torso folds forward.",
+          "silhouettePoseKey": "childs_pose"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Rest your forehead onto the mat or a block and reach your arms long ahead or beside your legs.",
+          "silhouettePoseKey": "childs_pose"
+        }
+      ],
+      "alignmentTips": [
+        "Place a rolled blanket behind your knees if deep knee flexion feels tight.",
+        "Let your shoulders melt away from your ears with each slow exhale.",
+        "Return to this resting pose at any moment during your practice."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.18,
+          "y": 0.34,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.92,
+          "y": 0.28,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.98,
+          "y": 0.32,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 1.42,
+          "y": 0.38,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 1.48,
+          "y": 0.4,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 1.9,
+          "y": 0.42,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 1.94,
+          "y": 0.44,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": 0.68,
+          "y": 0.42,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.76,
+          "y": 0.44,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.14,
+          "y": 0.44,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -0.06,
+          "y": 0.46,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.1,
+          "y": 0.38,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.02,
+          "y": 0.4,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.32,
+          "y": 0.48,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -0.24,
+          "y": 0.48,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "childs_pose_hip_fold",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 5.0,
+          "maxDegrees": 55.0,
+          "priority": 2,
+          "tooSmallCue": "Breathe easily into your back body.",
+          "tooLargeCue": "Settle your hips gently back toward your heels.",
+          "tooSmallLabel": "Breathe slow",
+          "tooLargeLabel": "Settle hips",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_HIP",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "childs_pose_arms",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 140.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Walk your fingertips gently forward to lengthen your sides.",
+          "tooLargeCue": "Let your forearms rest softly on the mat.",
+          "tooSmallLabel": "Lengthen arms",
+          "tooLargeLabel": "Rest arms",
+          "arrowJoint": "RIGHT_WRIST",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "cobra",
+      "englishName": "Cobra Pose",
+      "sanskritName": "Bhujangasana",
+      "chapter": "RESTORE",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Lie on your belly with tops of feet grounded and palms resting lightly beneath your shoulders.",
+          "silhouettePoseKey": "prone_corpse"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Hug your elbows gently inward beside your ribs and draw your shoulder blades down your back.",
+          "silhouettePoseKey": "cobra"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Inhale and lift your chest gently using your upper back muscles while keeping your pelvis grounded.",
+          "silhouettePoseKey": "cobra"
+        }
+      ],
+      "alignmentTips": [
+        "Keep a gentle bend in your elbows so your lower back stays spacious.",
+        "Use light hand pressure; lift primarily with the muscles along your spine.",
+        "Keep your gaze slightly down and forward to lengthen the back of your neck."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.14,
+          "y": -0.66,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.84,
+          "y": -0.52,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.9,
+          "y": -0.48,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.54,
+          "y": -0.14,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.6,
+          "y": -0.1,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.84,
+          "y": 0.12,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.9,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.86,
+          "y": 0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.78,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.68,
+          "y": 0.1,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -1.6,
+          "y": 0.12,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.74,
+          "y": 0.04,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.66,
+          "y": 0.06,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.88,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.8,
+          "y": 0.14,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "cobra_spine_lift",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 122.0,
+          "maxDegrees": 168.0,
+          "priority": 1,
+          "tooSmallCue": "Lower your chest slightly to keep your lower back soft.",
+          "tooLargeCue": "Lift your sternum gently forward and upward.",
+          "tooSmallLabel": "Ease lift",
+          "tooLargeLabel": "Lift chest",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "cobra_elbow_soft",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 68.0,
+          "maxDegrees": 148.0,
+          "priority": 3,
+          "tooSmallCue": "Lengthen slightly through your chest as you lift.",
+          "tooLargeCue": "Keep a gentle bend in your elbows hugged close to your ribs.",
+          "tooSmallLabel": "Open chest",
+          "tooLargeLabel": "Soften elbows",
+          "arrowJoint": "RIGHT_ELBOW",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "locust",
+      "englishName": "Locust Pose",
+      "sanskritName": "Salabhasana",
+      "chapter": "RESTORE",
+      "defaultBreaths": 4,
+      "holdDurationLabel": "4 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Lie on your belly with your forehead resting down and arms stretched back alongside your hips.",
+          "silhouettePoseKey": "prone_corpse"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale, lengthen from crown to toes, and float your chest, arms, and legs lightly above the mat.",
+          "silhouettePoseKey": "locust"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Reach your fingertips back toward your heels and breathe evenly across your upper back.",
+          "silhouettePoseKey": "locust"
+        }
+      ],
+      "alignmentTips": [
+        "Think length rather than height to keep your lower back happy.",
+        "Keep your gaze resting gently on the floor just ahead of your mat.",
+        "Engage your inner thighs lightly as if zipping your legs toward midline."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.26,
+          "y": -0.44,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.92,
+          "y": -0.34,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.98,
+          "y": -0.3,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.42,
+          "y": -0.26,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.48,
+          "y": -0.22,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.08,
+          "y": -0.18,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": -0.02,
+          "y": -0.14,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.84,
+          "y": -0.14,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.76,
+          "y": -0.1,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.64,
+          "y": -0.28,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -1.56,
+          "y": -0.24,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.7,
+          "y": -0.34,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.62,
+          "y": -0.3,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.86,
+          "y": -0.32,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.78,
+          "y": -0.28,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "locust_lift_curve",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 132.0,
+          "maxDegrees": 175.0,
+          "priority": 1,
+          "tooSmallCue": "Soften the height slightly and prioritize spinal length.",
+          "tooLargeCue": "Float your chest and legs gently off the mat.",
+          "tooSmallLabel": "Ease height",
+          "tooLargeLabel": "Float longer",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "locust_arms",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 152.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Reach your arms straight back alongside your hips.",
+          "tooLargeCue": "Keep your fingertips energized toward your toes.",
+          "tooSmallLabel": "Reach back",
+          "tooLargeLabel": "Hold steady",
+          "arrowJoint": "RIGHT_WRIST",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "locust_legs",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 155.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Lengthen smoothly out through your toes.",
+          "tooLargeCue": "Keep both legs active and long.",
+          "tooSmallLabel": "Extend legs",
+          "tooLargeLabel": "Hold legs",
+          "arrowJoint": "RIGHT_ANKLE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "camel",
+      "englishName": "Camel Pose",
+      "sanskritName": "Ustrasana",
+      "chapter": "RESTORE",
+      "defaultBreaths": 5,
+      "holdDurationLabel": "5 breaths",
+      "isBilateral": false,
+      "floorLowVisibility": false,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Kneel tall with knees hip-width apart and place both palms on your lower back for support.",
+          "silhouettePoseKey": "camel"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Inhale, press your hips gently forward above your knees, and lift your sternum skyward.",
+          "silhouettePoseKey": "camel"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Keep hands on your lower back or reach gently toward your tucked heels while keeping your neck comfortable.",
+          "silhouettePoseKey": "camel"
+        }
+      ],
+      "alignmentTips": [
+        "Keep your thighs vertical over your knees rather than leaning hips backward.",
+        "Tuck your toes under to bring your heels higher and more accessible.",
+        "Lead with your chest upward when exiting, letting your head come up last."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": -0.78,
+          "y": -1.0,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": -0.56,
+          "y": -0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": -0.48,
+          "y": -0.82,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": -0.72,
+          "y": -0.14,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": -0.64,
+          "y": -0.12,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": -0.84,
+          "y": 0.56,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": -0.76,
+          "y": 0.58,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.04,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": 0.04,
+          "y": 0.86,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -0.84,
+          "y": 0.84,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -0.76,
+          "y": 0.86,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -0.88,
+          "y": 0.66,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -0.8,
+          "y": 0.68,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -0.84,
+          "y": 0.92,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -0.76,
+          "y": 0.92,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "camel_thigh_vertical",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 0.0,
+          "maxDegrees": 22.0,
+          "priority": 1,
+          "tooSmallCue": "Keep your thighs stacked cleanly above your knees.",
+          "tooLargeCue": "Press your hips gently forward above your knees.",
+          "tooSmallLabel": "Hold stack",
+          "tooLargeLabel": "Hips forward",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_KNEE",
+          "segmentEnd": "RIGHT_HIP",
+          "isSafetyCritical": true,
+          "verticalReference": true
+        },
+        {
+          "id": "camel_backbend",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 115.0,
+          "maxDegrees": 168.0,
+          "priority": 1,
+          "tooSmallCue": "Lift gently upward to avoid compressing your lower back.",
+          "tooLargeCue": "Lift your heart toward the ceiling to open your chest.",
+          "tooSmallLabel": "Ease arch",
+          "tooLargeLabel": "Open heart",
+          "arrowJoint": "RIGHT_SHOULDER",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_SHOULDER",
+          "isSafetyCritical": true,
+          "verticalReference": false
+        },
+        {
+          "id": "camel_arms",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_ELBOW",
+          "jointB": "RIGHT_WRIST",
+          "minDegrees": 145.0,
+          "maxDegrees": 180.0,
+          "priority": 3,
+          "tooSmallCue": "Support your lower back or reach long toward your heels.",
+          "tooLargeCue": "Keep your shoulders rolling softly back.",
+          "tooSmallLabel": "Support spine",
+          "tooLargeLabel": "Roll shoulders",
+          "arrowJoint": "RIGHT_WRIST",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_WRIST",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "prone_corpse",
+      "englishName": "Prone Corpse Pose",
+      "sanskritName": "Advasana",
+      "chapter": "RESTORE",
+      "defaultBreaths": 6,
+      "holdDurationLabel": "6 slow breaths",
+      "isBilateral": false,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Lie comfortably face down on your mat with legs extended and heels rolling gently outward.",
+          "silhouettePoseKey": "prone_corpse"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Stack your hands beneath your forehead or turn one cheek onto your folded forearms.",
+          "silhouettePoseKey": "prone_corpse"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Feel your belly expand softly against the floor on each inhale and release all tension on the exhale.",
+          "silhouettePoseKey": "prone_corpse"
+        }
+      ],
+      "alignmentTips": [
+        "Switch which cheek rests down halfway through to keep your neck balanced.",
+        "Let your glutes and lower back completely soften into the mat.",
+        "Use slow belly breaths to calm your nervous system."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.32,
+          "y": 0.04,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.96,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 1.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 1.36,
+          "y": -0.14,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 1.4,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 1.38,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 1.36,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.86,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.78,
+          "y": 0.06,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.68,
+          "y": 0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -1.6,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.74,
+          "y": 0.0,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.66,
+          "y": 0.02,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.88,
+          "y": 0.1,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.8,
+          "y": 0.12,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "prone_corpse_line",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 158.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Let your hips and torso melt flat into the floor.",
+          "tooLargeCue": "Rest softly and breathe deeply.",
+          "tooSmallLabel": "Soften hips",
+          "tooLargeLabel": "Rest softly",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_KNEE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "prone_corpse_legs",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 158.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Let your legs lengthen and soften heavily behind you.",
+          "tooLargeCue": "Release any effort in your legs.",
+          "tooSmallLabel": "Relax legs",
+          "tooLargeLabel": "Rest easy",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "reclined_butterfly",
+      "englishName": "Reclined Butterfly",
+      "sanskritName": "Supta Baddha Konasana",
+      "chapter": "RESTORE",
+      "defaultBreaths": 8,
+      "holdDurationLabel": "8 slow breaths",
+      "isBilateral": false,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Lie on your back, bring the soles of your feet together, and let your knees open wide.",
+          "silhouettePoseKey": "reclined_butterfly"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Tuck pillows or blocks under your outer thighs if your inner hips feel any strain.",
+          "silhouettePoseKey": "reclined_butterfly"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Rest one hand on your belly and one on your heart, or open your arms softly to your sides.",
+          "silhouettePoseKey": "reclined_butterfly"
+        }
+      ],
+      "alignmentTips": [
+        "Slide your feet slightly farther from your pelvis for a gentler hip opening.",
+        "Allow gravity to do the work rather than pushing your knees downward.",
+        "Use your hands to gently guide your knees back together when exiting."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.3,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.96,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 1.04,
+          "y": 0.04,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.56,
+          "y": -0.3,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.64,
+          "y": 0.28,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.14,
+          "y": -0.34,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.24,
+          "y": 0.34,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.06,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.56,
+          "y": -0.36,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.5,
+          "y": 0.34,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.12,
+          "y": -0.04,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -1.1,
+          "y": 0.04,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.08,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.06,
+          "y": 0.06,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.28,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.26,
+          "y": 0.02,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "reclined_butterfly_spine",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 120.0,
+          "maxDegrees": 172.0,
+          "priority": 2,
+          "tooSmallCue": "Allow your lower back and hips to settle comfortably onto the mat.",
+          "tooLargeCue": "Let your knees open gently outward.",
+          "tooSmallLabel": "Soften hips",
+          "tooLargeLabel": "Open knees",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_KNEE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "reclined_butterfly_knees",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 70.0,
+          "maxDegrees": 145.0,
+          "priority": 2,
+          "tooSmallCue": "Slide your feet slightly forward for a softer stretch.",
+          "tooLargeCue": "Bring the soles of your feet gently together.",
+          "tooSmallLabel": "Ease heels",
+          "tooLargeLabel": "Join feet",
+          "arrowJoint": "RIGHT_ANKLE",
+          "segmentStart": "RIGHT_KNEE",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    },
+    {
+      "id": "corpse",
+      "englishName": "Corpse Pose",
+      "sanskritName": "Savasana",
+      "chapter": "RESTORE",
+      "defaultBreaths": 10,
+      "holdDurationLabel": "90 seconds",
+      "isBilateral": false,
+      "floorLowVisibility": true,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Lie flat on your back and let your feet fall comfortably apart with toes rolling outward.",
+          "silhouettePoseKey": "corpse"
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Rest your arms slightly away from your torso with palms turned softly upward.",
+          "silhouettePoseKey": "corpse"
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Unclench your jaw, soften behind your eyes, and let your breath return to its natural rhythm.",
+          "silhouettePoseKey": "corpse"
+        }
+      ],
+      "alignmentTips": [
+        "Place a pillow or rolled blanket under your knees if your lower back feels sensitive.",
+        "Tuck your shoulder blades slightly underneath your chest for effortless openness.",
+        "Roll onto one side for a moment before slowly pressing up to seated."
+      ],
+      "canonicalSkeleton": {
+        "NOSE": {
+          "x": 1.32,
+          "y": -0.08,
+          "visibility": 1.0
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.96,
+          "y": -0.04,
+          "visibility": 1.0
+        },
+        "RIGHT_SHOULDER": {
+          "x": 1.04,
+          "y": 0.04,
+          "visibility": 1.0
+        },
+        "LEFT_ELBOW": {
+          "x": 0.48,
+          "y": -0.14,
+          "visibility": 1.0
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.56,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "LEFT_WRIST": {
+          "x": 0.02,
+          "y": -0.2,
+          "visibility": 1.0
+        },
+        "RIGHT_WRIST": {
+          "x": 0.1,
+          "y": 0.2,
+          "visibility": 1.0
+        },
+        "LEFT_HIP": {
+          "x": -0.04,
+          "y": -0.04,
+          "visibility": 1.0
+        },
+        "RIGHT_HIP": {
+          "x": 0.04,
+          "y": 0.04,
+          "visibility": 1.0
+        },
+        "LEFT_KNEE": {
+          "x": -0.86,
+          "y": -0.06,
+          "visibility": 1.0
+        },
+        "RIGHT_KNEE": {
+          "x": -0.78,
+          "y": 0.08,
+          "visibility": 1.0
+        },
+        "LEFT_ANKLE": {
+          "x": -1.68,
+          "y": -0.08,
+          "visibility": 1.0
+        },
+        "RIGHT_ANKLE": {
+          "x": -1.6,
+          "y": 0.1,
+          "visibility": 1.0
+        },
+        "LEFT_HEEL": {
+          "x": -1.72,
+          "y": -0.02,
+          "visibility": 1.0
+        },
+        "RIGHT_HEEL": {
+          "x": -1.64,
+          "y": 0.14,
+          "visibility": 1.0
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": -1.82,
+          "y": -0.22,
+          "visibility": 1.0
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": -1.74,
+          "y": -0.04,
+          "visibility": 1.0
+        }
+      },
+      "angleRules": [
+        {
+          "id": "corpse_spine",
+          "jointA": "RIGHT_SHOULDER",
+          "vertex": "RIGHT_HIP",
+          "jointB": "RIGHT_KNEE",
+          "minDegrees": 158.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Release your hips and torso heavily into the floor.",
+          "tooLargeCue": "Rest effortlessly in stillness.",
+          "tooSmallLabel": "Soften hips",
+          "tooLargeLabel": "Rest deeply",
+          "arrowJoint": "RIGHT_HIP",
+          "segmentStart": "RIGHT_SHOULDER",
+          "segmentEnd": "RIGHT_KNEE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        },
+        {
+          "id": "corpse_legs",
+          "jointA": "RIGHT_HIP",
+          "vertex": "RIGHT_KNEE",
+          "jointB": "RIGHT_ANKLE",
+          "minDegrees": 158.0,
+          "maxDegrees": 180.0,
+          "priority": 2,
+          "tooSmallCue": "Let both legs relax long on your mat.",
+          "tooLargeCue": "Let your feet flop gently outward.",
+          "tooSmallLabel": "Relax legs",
+          "tooLargeLabel": "Soften feet",
+          "arrowJoint": "RIGHT_KNEE",
+          "segmentStart": "RIGHT_HIP",
+          "segmentEnd": "RIGHT_ANKLE",
+          "isSafetyCritical": false,
+          "verticalReference": false
+        }
+      ]
+    }
+  ],
+  "routines": [
+    {
+      "id": "morning_sun_salutation_a",
+      "chapter": "MORNING",
+      "title": "Sun Salutation A",
+      "subtitle": "Surya Namaskar A · Energizing Flow",
+      "estimatedMinutes": 10,
+      "rounds": 5,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "poseId": "mountain",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Stand tall at the top of your mat and ground evenly through both feet.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 2,
+          "poseId": "upward_salute",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Inhale and sweep both arms overhead with shoulders soft.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 3,
+          "poseId": "forward_fold",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Exhale, hinge from your hips, and fold forward with soft knees.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 4,
+          "poseId": "halfway_lift",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Inhale, draw your chest forward, and lengthen your spine flat.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 5,
+          "poseId": "plank",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Exhale, plant both palms, and step smoothly back into Plank Pose.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 6,
+          "poseId": "low_push_up",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Exhale, hug your elbows close to your ribs, and lower halfway down.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 7,
+          "poseId": "upward_facing_dog",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Inhale, press through your palms, and open your chest into Upward-Facing Dog.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 8,
+          "poseId": "downward_facing_dog",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Exhale, roll over your toes, and press your hips up and back for five steady breaths.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 9,
+          "poseId": "halfway_lift",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Inhale, step forward to your hands, and lengthen your spine halfway.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 10,
+          "poseId": "forward_fold",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Exhale and release the crown of your head softly toward the mat.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 11,
+          "poseId": "upward_salute",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Inhale, press through your feet, and sweep both arms overhead.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 12,
+          "poseId": "mountain",
+          "breaths": 1,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Exhale, lower your arms to your sides, and settle back in Mountain Pose.",
+          "subRounds": 1
+        }
+      ]
+    },
+    {
+      "id": "afternoon_midday_pick_me_up",
+      "chapter": "AFTERNOON",
+      "title": "Midday Pick-Me-Up",
+      "subtitle": "Standing Strength & Focus Reset",
+      "estimatedMinutes": 12,
+      "rounds": 1,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "poseId": "mountain",
+          "breaths": 3,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Root into both feet and reset your breath and posture.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 2,
+          "poseId": "standing_side_bend",
+          "breaths": 4,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Reach overhead and arc smoothly to each side to awaken your ribs.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 3,
+          "poseId": "chair",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Sit back into your heels and ignite steady energy through your thighs.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 4,
+          "poseId": "warrior_2",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Step wide, bend your front knee over the ankle, and steady your gaze.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 5,
+          "poseId": "side_angle",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Lengthen from back heel to top fingertips along one clean diagonal.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 6,
+          "poseId": "wide_legged_forward_fold",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Turn feet parallel and fold softly between your legs to refresh your mind.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 7,
+          "poseId": "tree",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Find a calm focal point and ground cleanly into Tree Pose on each side.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 8,
+          "poseId": "lord_of_the_dance",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Catch your back foot, open your chest forward, and finish with poised balance.",
+          "subRounds": 1
+        }
+      ]
+    },
+    {
+      "id": "evening_unwind",
+      "chapter": "EVENING",
+      "title": "Evening Unwind",
+      "subtitle": "Slow Hips, Spine & Deep Release",
+      "estimatedMinutes": 18,
+      "rounds": 1,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "poseId": "childs_pose",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Settle your hips toward your heels and lengthen every exhale.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 2,
+          "poseId": "cat_cow",
+          "breaths": 6,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Move gently between Cat and Cow to dissolve tension along your spine.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 3,
+          "poseId": "downward_facing_dog",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Lift your hips and pedal gently through your calves.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 4,
+          "poseId": "low_lunge",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Lower your back knee and let the front of your hip soften forward.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 5,
+          "poseId": "pigeon",
+          "breaths": 8,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Settle into Pigeon Pose and breathe deeply into your outer hip.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 6,
+          "poseId": "seated_spinal_twist",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Sit tall and wring out residual stiffness with a calm seated twist.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 7,
+          "poseId": "bridge",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Roll onto your back and press through your heels to lift gently into Bridge.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 8,
+          "poseId": "eye_of_the_needle",
+          "breaths": 6,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Cross ankle over opposite thigh and hug your legs softly in.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 9,
+          "poseId": "happy_baby",
+          "breaths": 6,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Hold the outer edges of your feet and let your lower back widen into the floor.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 10,
+          "poseId": "corpse",
+          "breaths": 10,
+          "holdSecondsOverride": 90,
+          "bilateralOverride": null,
+          "transitionCue": "Stretch out flat and allow your whole body to rest effortlessly.",
+          "subRounds": 1
+        }
+      ]
+    },
+    {
+      "id": "detox_twist_flow",
+      "chapter": "DETOX",
+      "title": "Detox & Twist Flow",
+      "subtitle": "Wring Out Tension & Re-Energize",
+      "estimatedMinutes": 14,
+      "rounds": 1,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "poseId": "chair",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Draw your belly in and build clean internal warmth in Chair Pose.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 2,
+          "poseId": "revolved_chair",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Keep knees even and rotate your chest smoothly into Revolved Chair.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 3,
+          "poseId": "high_crescent_lunge",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Step long into High Crescent Lunge and lift steadily through your fingertips.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 4,
+          "poseId": "revolved_lunge",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Keep your back leg strong as you twist open toward your front knee.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 5,
+          "poseId": "three_legged_downward_dog",
+          "breaths": 4,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Press evenly through both palms and float one leg long toward the sky.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 6,
+          "poseId": "eagle",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Wrap legs and arms snugly at your midline and hold steady focus.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 7,
+          "poseId": "bow",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Kick gently back into your hands to open your chest, ribs, and shoulders.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 8,
+          "poseId": "seated_spinal_twist",
+          "breaths": 6,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Complete the flow with a grounded seated twist on each side.",
+          "subRounds": 1
+        }
+      ]
+    },
+    {
+      "id": "restore_soulful_self_care",
+      "chapter": "RESTORE",
+      "title": "Soulful Self-Care",
+      "subtitle": "Gentle Recovery & Nervous System Rest",
+      "estimatedMinutes": 15,
+      "rounds": 1,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "poseId": "childs_pose",
+          "breaths": 6,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Rest your forehead down and soften your shoulders away from your ears.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 2,
+          "poseId": "cat_cow",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Flow smoothly with slow, unhurried breaths to nourish your spine.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 3,
+          "poseId": "cobra",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Hug elbows softly beside your ribs and lift your chest gently.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 4,
+          "poseId": "locust",
+          "breaths": 4,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Float chest, arms, and legs lightly to awaken supportive back muscles.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 5,
+          "poseId": "camel",
+          "breaths": 5,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Support your lower back, press hips forward, and open through your heart.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 6,
+          "poseId": "prone_corpse",
+          "breaths": 6,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Rest face down on folded forearms and feel your belly soften into the mat.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 7,
+          "poseId": "reclined_butterfly",
+          "breaths": 8,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Roll onto your back, join the soles of your feet, and let your knees open gently.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 8,
+          "poseId": "eye_of_the_needle",
+          "breaths": 6,
+          "holdSecondsOverride": null,
+          "bilateralOverride": true,
+          "transitionCue": "Unwind outer hip tightness while keeping your head and shoulders grounded.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 9,
+          "poseId": "happy_baby",
+          "breaths": 6,
+          "holdSecondsOverride": null,
+          "bilateralOverride": null,
+          "transitionCue": "Hold your feet or shins and rock softly to soothe your lower back.",
+          "subRounds": 1
+        },
+        {
+          "stepNumber": 10,
+          "poseId": "corpse",
+          "breaths": 10,
+          "holdSecondsOverride": 90,
+          "bilateralOverride": null,
+          "transitionCue": "Close your eyes and linger in unhurried stillness for ninety seconds.",
+          "subRounds": 1
+        }
+      ]
+    }
+  ],
+  "sanskritSearchAliases": {
+    "three_legged_downward_dog": [
+      "Tri Pada Adho Mukha Svanasana"
+    ]
+  }
+}
