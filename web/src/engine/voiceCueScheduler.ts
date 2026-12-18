@@ -1,9 +1,9 @@
-export const DEFAULT_MIN_CUE_COOLDOWN_MS = 4500;
-export const DEFAULT_MIN_VIOLATION_PERSISTENCE_MS = 900;
+export const DEFAULT_MIN_CUE_COOLDOWN_MS = 9000;
+export const DEFAULT_MIN_VIOLATION_PERSISTENCE_MS = 1800;
 
 /**
- * Anti-spam spoken coaching scheduler enforcing >= 900ms continuous violation persistence,
- * >= 4500ms cooldown between correction cues, and single alignment confirmation per step.
+ * Calm anti-spam spoken coaching scheduler enforcing >= 1800ms continuous violation persistence,
+ * >= 9000ms cooldown between correction whispers, and single gentle alignment confirmation per step.
  */
 export class VoiceCueScheduler {
   private readonly minCueCooldownMs: number;

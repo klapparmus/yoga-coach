@@ -171,13 +171,35 @@ describe('PoseDiffEvaluator, Hysteresis & Anti-Spam Voice Coach', () => {
     expect(r2.alignmentScore).toBe(100);
   });
 
-  it('enforces 900ms persistence and 4500ms cooldown in VoiceCueScheduler', () => {
+  it('accepts side-profile poses where far-side limbs are occluded without getting stuck on framing', () => {
+    const evaluator = new PoseDiffEvaluator(undefined, false);
+    const warrior2 = poseById('warrior_2')!;
+    const sideProfile: LandmarkMap = {
+      RIGHT_SHOULDER: { x: 0.48, y: 0.30, visibility: 0.85 },
+      LEFT_SHOULDER: { x: 0.45, y: 0.31, visibility: 0.15 }, // occluded far shoulder
+      RIGHT_HIP: { x: 0.50, y: 0.54, visibility: 0.82 },
+      LEFT_HIP: { x: 0.48, y: 0.54, visibility: 0.12 }, // occluded far hip
+      RIGHT_KNEE: { x: 0.62, y: 0.72, visibility: 0.75 },
+      RIGHT_ANKLE: { x: 0.62, y: 0.90, visibility: 0.40 },
+      LEFT_KNEE: { x: 0.36, y: 0.72, visibility: 0.18 },
+      LEFT_ANKLE: { x: 0.28, y: 0.90, visibility: 0.10 },
+    };
+    const res = evaluator.evaluate(
+      { timestampMs: 100, landmarks: sideProfile, isMirrored: false },
+      warrior2,
+      'RIGHT',
+    );
+    expect(res.framingOk).toBe(true);
+    expect(res.framingHint).toBeNull();
+  });
+
+  it('enforces 1800ms persistence and 9000ms calm cooldown in VoiceCueScheduler', () => {
     const scheduler = new VoiceCueScheduler();
     expect(scheduler.onViolation('r1', 'Soften your knee.', 1000)).toBeNull();
-    expect(scheduler.onViolation('r1', 'Soften your knee.', 1800)).toBeNull();
-    expect(scheduler.onViolation('r1', 'Soften your knee.', 1950)).toBe('Soften your knee.');
-    expect(scheduler.onViolation('r1', 'Soften your knee.', 4000)).toBeNull(); // cooldown
-    expect(scheduler.onViolation('r1', 'Soften your knee.', 6500)).toBe('Soften your knee.');
+    expect(scheduler.onViolation('r1', 'Soften your knee.', 2500)).toBeNull();
+    expect(scheduler.onViolation('r1', 'Soften your knee.', 2850)).toBe('Soften your knee.');
+    expect(scheduler.onViolation('r1', 'Soften your knee.', 9000)).toBeNull(); // calm 9s cooldown
+    expect(scheduler.onViolation('r1', 'Soften your knee.', 11900)).toBe('Soften your knee.');
     expect(scheduler.onAligned(5)).toContain('5 breaths');
     expect(scheduler.onAligned(5)).toBeNull(); // single confirmation per step
   });

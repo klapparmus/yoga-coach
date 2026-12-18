@@ -405,6 +405,8 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
               evaluation={ui.latestEvaluation}
               showDiffOverlay={ui.showDiffOverlay}
               showFramingGuide={ui.phase === 'FRAMING_CHECK'}
+              videoWidth={videoRef.current?.videoWidth}
+              videoHeight={videoRef.current?.videoHeight}
             />
 
             {/* Top camera HUD pills */}

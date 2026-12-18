@@ -1,6 +1,6 @@
 /**
- * Calm, unhurried yoga voice coach (Web Speech API) + warm Tibetan singing bowl chimes (Web Audio API)
- * + Screen Wake Lock so the phone never sleeps on the mat.
+ * Low, soft, unhurried yoga voice coach (Web Speech API) + velvet Tibetan singing bowl chimes
+ * + Screen Wake Lock so the phone stays lit on the mat.
  */
 
 let audioCtx: AudioContext | null = null;
@@ -9,7 +9,9 @@ let preferredVoice: SpeechSynthesisVoice | null = null;
 function ensureAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   if (!audioCtx) {
-    const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const Ctor =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) return null;
     audioCtx = new Ctor();
   }
@@ -19,16 +21,16 @@ function ensureAudioContext(): AudioContext | null {
   return audioCtx;
 }
 
-function pickCalmYogaVoice(): SpeechSynthesisVoice | null {
+function pickChillYogaVoice(): SpeechSynthesisVoice | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices();
   if (!voices.length) return null;
 
-  // Prefer warm, natural, calm English voices on Android Chrome, iOS Safari, macOS, and Windows
+  // Prefer calm, soft, warm natural English voices (avoid bright/shrill robotic defaults)
   const rankedMatchers = [
-    /aria|ava|emma|serena|sonia|libby|jenny/i,
-    /samantha|karen|moira|tessa|martha|victoria/i,
-    /google us english|google uk english female/i,
+    /jenny|serena|martha|karen|moira|tessa|samantha/i,
+    /ava|aria|sonia|libby|emma/i,
+    /google uk english female|google us english/i,
     /natural|neural|enhanced|premium/i,
   ];
   const english = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
@@ -42,9 +44,9 @@ function pickCalmYogaVoice(): SpeechSynthesisVoice | null {
 export function primeYogaAudio(): void {
   ensureAudioContext();
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    preferredVoice = pickCalmYogaVoice();
+    preferredVoice = pickChillYogaVoice();
     window.speechSynthesis.onvoiceschanged = () => {
-      preferredVoice = pickCalmYogaVoice();
+      preferredVoice = pickChillYogaVoice();
     };
   }
 }
@@ -57,11 +59,11 @@ export function speakCalmCue(text: string): void {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(cleaned);
     utter.lang = 'en-US';
-    // Slow, warm, unhurried yoga studio cadence
-    utter.rate = 0.84;
-    utter.pitch = 0.92;
-    utter.volume = 0.9;
-    const voice = preferredVoice ?? pickCalmYogaVoice();
+    // Low, soft, unhurried yoga-studio whisper
+    utter.rate = 0.8;
+    utter.pitch = 0.78;
+    utter.volume = 0.56;
+    const voice = preferredVoice ?? pickChillYogaVoice();
     if (voice) {
       preferredVoice = voice;
       utter.voice = voice;
@@ -83,26 +85,27 @@ export function stopSpeech(): void {
 }
 
 /**
- * Synthesizes a warm, velvet Tibetan singing bowl chime with gentle harmonic decay.
+ * Synthesizes a soft, low, velvet Tibetan singing bowl chime.
  */
-export function playSingingBowl(rootHz = 261.63, variant: 'step' | 'aligned' | 'complete' = 'step'): void {
+export function playSingingBowl(rootHz = 220.0, variant: 'step' | 'aligned' | 'complete' = 'step'): void {
   const ctx = ensureAudioContext();
   if (!ctx) return;
 
   const now = ctx.currentTime;
-  const duration = variant === 'complete' ? 3.8 : variant === 'aligned' ? 2.4 : 1.7;
-  const gainScale = variant === 'complete' ? 0.14 : variant === 'aligned' ? 0.11 : 0.075;
-  const baseFreq = variant === 'aligned' ? rootHz * 1.5 : rootHz;
+  const duration = variant === 'complete' ? 4.0 : variant === 'aligned' ? 2.4 : 1.8;
+  const gainScale = variant === 'complete' ? 0.1 : variant === 'aligned' ? 0.08 : 0.055;
+  // Drop an octave lower for deeper, warmer studio resonance
+  const baseFreq = (variant === 'aligned' ? rootHz * 1.25 : rootHz) * 0.75;
 
   const harmonics = [
-    { mult: 1.0, amp: 0.58, decay: duration * 0.95 },
-    { mult: 2.004, amp: 0.24, decay: duration * 0.65 },
-    { mult: 2.756, amp: 0.12, decay: duration * 0.45 },
+    { mult: 1.0, amp: 0.62, decay: duration * 0.95 },
+    { mult: 2.004, amp: 0.22, decay: duration * 0.6 },
+    { mult: 2.756, amp: 0.09, decay: duration * 0.4 },
   ];
 
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, now);
-  master.gain.linearRampToValueAtTime(gainScale, now + 0.045);
+  master.gain.linearRampToValueAtTime(gainScale, now + 0.06);
   master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   master.connect(ctx.destination);
 
@@ -120,7 +123,6 @@ export function playSingingBowl(rootHz = 261.63, variant: 'step' | 'aligned' | '
   }
 }
 
-// Screen Wake Lock so phone stays lit throughout guided yoga
 let wakeLockSentinel: WakeLockSentinel | null = null;
 
 export async function acquireScreenWakeLock(): Promise<void> {
@@ -129,7 +131,7 @@ export async function acquireScreenWakeLock(): Promise<void> {
       wakeLockSentinel = await navigator.wakeLock.request('screen');
     }
   } catch {
-    // Non-fatal on unsupported browsers or low-battery mode
+    // Non-fatal
   }
 }
 

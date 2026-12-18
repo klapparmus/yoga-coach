@@ -1,7 +1,7 @@
 import type { PracticePreferences, PracticeSessionRecord } from '../engine/types';
 import { DEFAULT_PREFERENCES } from '../engine/types';
 
-const PREFS_KEY = 'yoga_coach_preferences_v1';
+const PREFS_KEY = 'yoga_coach_preferences_v2';
 const SESSIONS_KEY = 'yoga_coach_sessions_v1';
 
 export function loadPreferences(): PracticePreferences {

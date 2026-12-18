@@ -23,33 +23,19 @@ import type {
   YogaPose,
 } from './types';
 
-export const MIN_TORSO_LENGTH = 0.04;
-export const STANDING_VISIBILITY_THRESHOLD = 0.5;
-export const FLOOR_VISIBILITY_THRESHOLD = 0.35;
-export const FLOOR_LOW_VISIBILITY_CUTOFF = 0.5;
+export const MIN_TORSO_LENGTH = 0.03;
+export const STANDING_VISIBILITY_THRESHOLD = 0.3;
+export const FLOOR_VISIBILITY_THRESHOLD = 0.22;
+export const FLOOR_LOW_VISIBILITY_CUTOFF = 0.35;
 export const FLOOR_LOW_VISIBILITY_GRACE_MS = 2000;
 export const MAX_CORRECTION_ARROWS = 2;
 export const DEGREES_FOR_ZERO_RULE_SCORE = 40;
-export const FRAMING_HINT_STEP_BACK = 'Step back slightly so your full mat is visible';
+export const FRAMING_HINT_STEP_BACK = 'Move slightly into camera view';
 
-const FRAME_MIN_X = 0.03;
-const FRAME_MAX_X = 0.97;
-const FRAME_MIN_Y = 0.02;
-const FRAME_MAX_Y = 0.98;
-
-const CORE_TORSO_LANDMARKS: LandmarkType[] = [
-  'LEFT_SHOULDER',
-  'RIGHT_SHOULDER',
-  'LEFT_HIP',
-  'RIGHT_HIP',
-];
-
-const STANDING_LOWER_LANDMARKS: LandmarkType[] = [
-  'LEFT_KNEE',
-  'RIGHT_KNEE',
-  'LEFT_ANKLE',
-  'RIGHT_ANKLE',
-];
+const FRAME_MIN_X = -0.02;
+const FRAME_MAX_X = 1.02;
+const FRAME_MIN_Y = -0.02;
+const FRAME_MAX_Y = 1.02;
 
 interface RuleViolation {
   rule: JointAngleRule;
@@ -97,14 +83,33 @@ export class PoseDiffEvaluator {
     const landmarks = processedFrame.landmarks;
 
     const shouldMirrorForSide = pose.isBilateral && side === 'LEFT';
+    const minVisibility = pose.floorLowVisibility
+      ? FLOOR_VISIBILITY_THRESHOLD
+      : STANDING_VISIBILITY_THRESHOLD;
 
+    // Pick best available shoulder & hip anchors so side-profile yoga poses never get stuck!
     const leftShoulder = landmarks.LEFT_SHOULDER;
     const rightShoulder = landmarks.RIGHT_SHOULDER;
     const leftHip = landmarks.LEFT_HIP;
     const rightHip = landmarks.RIGHT_HIP;
 
-    const midShoulder = leftShoulder && rightShoulder ? midpoint(leftShoulder, rightShoulder) : null;
-    const midHip = leftHip && rightHip ? midpoint(leftHip, rightHip) : null;
+    const visibleShoulders = [leftShoulder, rightShoulder].filter(
+      (p): p is Point2D => !!p && p.visibility >= minVisibility,
+    );
+    const visibleHips = [leftHip, rightHip].filter(
+      (p): p is Point2D => !!p && p.visibility >= minVisibility,
+    );
+
+    const midShoulder =
+      visibleShoulders.length === 2
+        ? midpoint(visibleShoulders[0], visibleShoulders[1])
+        : (visibleShoulders[0] ?? (leftShoulder && rightShoulder ? midpoint(leftShoulder, rightShoulder) : leftShoulder ?? rightShoulder ?? null));
+
+    const midHip =
+      visibleHips.length === 2
+        ? midpoint(visibleHips[0], visibleHips[1])
+        : (visibleHips[0] ?? (leftHip && rightHip ? midpoint(leftHip, rightHip) : leftHip ?? rightHip ?? null));
+
     const torsoLength = midShoulder && midHip ? distance(midShoulder, midHip) : 0;
 
     const targetGhostLandmarks =
@@ -139,24 +144,16 @@ export class PoseDiffEvaluator {
       this.lowVisibilityStartMs = null;
     }
 
-    if (!midHip || !midShoulder || torsoLength < MIN_TORSO_LENGTH) {
-      return {
-        alignmentScore: 0,
-        hasSafetyViolation: false,
-        framingOk: false,
-        framingHint: FRAMING_HINT_STEP_BACK,
-        lowVisibilityFallback: false,
-        userScreenLandmarks: landmarks,
-        targetGhostLandmarks: {},
-        segmentDiffs: [],
-        correctionArrows: [],
-        topSpokenCue: null,
-        topCueRuleId: null,
-      };
-    }
+    // Side-profile friendly framing: only fail if no person/torso is actually visible on screen
+    const hasTorsoAnchor = visibleShoulders.length >= 1 && visibleHips.length >= 1;
+    const anchorsInFrame =
+      midShoulder !== null &&
+      midHip !== null &&
+      this.inFrame(midShoulder) &&
+      this.inFrame(midHip) &&
+      torsoLength >= MIN_TORSO_LENGTH;
 
-    const minVisibility = pose.floorLowVisibility ? FLOOR_VISIBILITY_THRESHOLD : STANDING_VISIBILITY_THRESHOLD;
-    if (!this.checkFraming(landmarks, pose, minVisibility)) {
+    if (!hasTorsoAnchor || !anchorsInFrame) {
       return {
         alignmentScore: 0,
         hasSafetyViolation: false,
@@ -299,30 +296,11 @@ export class PoseDiffEvaluator {
     const hipsVisible =
       (landmarks.LEFT_HIP?.visibility ?? 0) >= FLOOR_LOW_VISIBILITY_CUTOFF ||
       (landmarks.RIGHT_HIP?.visibility ?? 0) >= FLOOR_LOW_VISIBILITY_CUTOFF;
-    const avgCore =
-      CORE_TORSO_LANDMARKS.reduce((acc, k) => acc + (landmarks[k]?.visibility ?? 0), 0) /
-      CORE_TORSO_LANDMARKS.length;
-    return !shouldersVisible || !hipsVisible || avgCore < FLOOR_LOW_VISIBILITY_CUTOFF;
+    return !shouldersVisible || !hipsVisible;
   }
 
-  private checkFraming(landmarks: LandmarkMap, pose: YogaPose, minVisibility: number): boolean {
-    const inFrame = (pt: Point2D) =>
-      pt.x >= FRAME_MIN_X && pt.x <= FRAME_MAX_X && pt.y >= FRAME_MIN_Y && pt.y <= FRAME_MAX_Y;
-
-    for (const joint of CORE_TORSO_LANDMARKS) {
-      const pt = landmarks[joint];
-      if (!pt || pt.visibility < minVisibility || !inFrame(pt)) return false;
-    }
-
-    if (!pose.floorLowVisibility) {
-      const nose = landmarks.NOSE;
-      if (nose && (nose.visibility < minVisibility || !inFrame(nose))) return false;
-      for (const joint of STANDING_LOWER_LANDMARKS) {
-        const pt = landmarks[joint];
-        if (!pt || pt.visibility < minVisibility || !inFrame(pt)) return false;
-      }
-    }
-    return true;
+  private inFrame(pt: Point2D): boolean {
+    return pt.x >= FRAME_MIN_X && pt.x <= FRAME_MAX_X && pt.y >= FRAME_MIN_Y && pt.y <= FRAME_MAX_Y;
   }
 
   private measureRuleAngle(

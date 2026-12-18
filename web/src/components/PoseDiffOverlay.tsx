@@ -7,20 +7,57 @@ export interface PoseDiffOverlayProps {
   evaluation: PoseEvaluationResult | null;
   showDiffOverlay: boolean;
   showFramingGuide: boolean;
+  videoWidth?: number;
+  videoHeight?: number;
 }
 
-function toPx(pt: Point2D, w: number, h: number) {
-  return { x: pt.x * w, y: pt.y * h };
+interface CoverTransform {
+  offsetX: number;
+  offsetY: number;
+  drawW: number;
+  drawH: number;
+}
+
+/**
+ * Matches CSS `object-fit: cover` exactly so normalized MediaPipe landmarks (0..1 of raw video)
+ * project onto the user's actual joints on both portrait phones and landscape screens.
+ */
+function computeCoverTransform(
+  canvasW: number,
+  canvasH: number,
+  videoW?: number,
+  videoH?: number,
+): CoverTransform {
+  if (!videoW || !videoH || videoW <= 0 || videoH <= 0) {
+    return { offsetX: 0, offsetY: 0, drawW: canvasW, drawH: canvasH };
+  }
+  const scale = Math.max(canvasW / videoW, canvasH / videoH);
+  const drawW = videoW * scale;
+  const drawH = videoH * scale;
+  return {
+    offsetX: (canvasW - drawW) * 0.5,
+    offsetY: (canvasH - drawH) * 0.5,
+    drawW,
+    drawH,
+  };
+}
+
+function toPx(pt: Point2D, tf: CoverTransform) {
+  return {
+    x: tf.offsetX + pt.x * tf.drawW,
+    y: tf.offsetY + pt.y * tf.drawH,
+  };
 }
 
 function drawCorrectionArrow(
   ctx: CanvasRenderingContext2D,
   arrow: CorrectionArrow,
+  tf: CoverTransform,
   w: number,
   h: number,
 ): void {
-  const from = toPx(arrow.fromScreen, w, h);
-  const rawTo = toPx(arrow.toScreen, w, h);
+  const from = toPx(arrow.fromScreen, tf);
+  const rawTo = toPx(arrow.toScreen, tf);
   const dx = rawTo.x - from.x;
   const dy = rawTo.y - from.y;
   const dist = Math.hypot(dx, dy);
@@ -41,7 +78,6 @@ function drawCorrectionArrow(
     y: to.y - Math.sin(angle) * headLen * 0.72,
   };
 
-  // High-contrast dark casing behind coral shaft
   ctx.lineCap = 'round';
   ctx.strokeStyle = 'rgba(20, 30, 43, 0.75)';
   ctx.lineWidth = 7;
@@ -57,7 +93,6 @@ function drawCorrectionArrow(
   ctx.lineTo(shaftEnd.x, shaftEnd.y);
   ctx.stroke();
 
-  // Filled arrowhead
   const spread = Math.PI / 6;
   ctx.fillStyle = BRAND_COLORS.misalignedCoral;
   ctx.beginPath();
@@ -67,7 +102,6 @@ function drawCorrectionArrow(
   ctx.closePath();
   ctx.fill();
 
-  // Floating pill badge
   const label = arrow.shortLabel.trim();
   if (!label) return;
   ctx.font = '600 12px "Plus Jakarta Sans", system-ui, sans-serif';
@@ -95,6 +129,8 @@ export const PoseDiffOverlay: React.FC<PoseDiffOverlayProps> = ({
   evaluation,
   showDiffOverlay,
   showFramingGuide,
+  videoWidth,
+  videoHeight,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -115,6 +151,7 @@ export const PoseDiffOverlay: React.FC<PoseDiffOverlayProps> = ({
 
     const w = rect.width;
     const h = rect.height;
+    const tf = computeCoverTransform(w, h, videoWidth, videoHeight);
 
     ctx.save();
     ctx.scale(dpr, dpr);
@@ -124,8 +161,8 @@ export const PoseDiffOverlay: React.FC<PoseDiffOverlayProps> = ({
       const ix = w * 0.06;
       const iy = h * 0.14;
       ctx.save();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 2;
       ctx.setLineDash([16, 11]);
       ctx.beginPath();
       ctx.roundRect(ix, iy, w - ix * 2, h - iy * 2, 24);
@@ -150,8 +187,8 @@ export const PoseDiffOverlay: React.FC<PoseDiffOverlayProps> = ({
         const p1 = ghost[s];
         const p2 = ghost[e];
         if (!p1 || !p2) continue;
-        const a = toPx(p1, w, h);
-        const b = toPx(p2, w, h);
+        const a = toPx(p1, tf);
+        const b = toPx(p2, tf);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -162,7 +199,7 @@ export const PoseDiffOverlay: React.FC<PoseDiffOverlayProps> = ({
       ctx.lineWidth = 1.5;
       for (const pt of Object.values(ghost)) {
         if (!pt) continue;
-        const c = toPx(pt, w, h);
+        const c = toPx(pt, tf);
         ctx.beginPath();
         ctx.arc(c.x, c.y, 3.5, 0, Math.PI * 2);
         ctx.stroke();
@@ -180,9 +217,9 @@ export const PoseDiffOverlay: React.FC<PoseDiffOverlayProps> = ({
       for (const [s, e] of STANDARD_SKELETON_CONNECTIONS) {
         const p1 = user[s];
         const p2 = user[e];
-        if (!p1 || !p2 || p1.visibility < 0.35 || p2.visibility < 0.35) continue;
-        const a = toPx(p1, w, h);
-        const b = toPx(p2, w, h);
+        if (!p1 || !p2 || p1.visibility < 0.22 || p2.visibility < 0.22) continue;
+        const a = toPx(p1, tf);
+        const b = toPx(p2, tf);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -198,8 +235,8 @@ export const PoseDiffOverlay: React.FC<PoseDiffOverlayProps> = ({
           misalignedJoints.add(diff.start);
           misalignedJoints.add(diff.end);
         }
-        const a = toPx(p1, w, h);
-        const b = toPx(p2, w, h);
+        const a = toPx(p1, tf);
+        const b = toPx(p2, tf);
         const color = diff.isAligned ? BRAND_COLORS.alignedEmerald : BRAND_COLORS.misalignedCoral;
 
         ctx.strokeStyle = diff.isAligned ? 'rgba(34, 197, 94, 0.28)' : 'rgba(239, 68, 68, 0.28)';
@@ -218,8 +255,8 @@ export const PoseDiffOverlay: React.FC<PoseDiffOverlayProps> = ({
       }
 
       for (const [key, pt] of Object.entries(user) as Array<[LandmarkType, Point2D]>) {
-        if (!pt || pt.visibility < 0.35) continue;
-        const c = toPx(pt, w, h);
+        if (!pt || pt.visibility < 0.22) continue;
+        const c = toPx(pt, tf);
         const isMis = misalignedJoints.has(key);
         const color = isMis ? BRAND_COLORS.misalignedCoral : BRAND_COLORS.alignedEmerald;
 
@@ -242,11 +279,11 @@ export const PoseDiffOverlay: React.FC<PoseDiffOverlayProps> = ({
 
     // 3. Max 2 prioritized directional coral correction arrows with pill labels
     for (const arrow of evaluation.correctionArrows.slice(0, 2)) {
-      drawCorrectionArrow(ctx, arrow, w, h);
+      drawCorrectionArrow(ctx, arrow, tf, w, h);
     }
 
     ctx.restore();
-  }, [evaluation, showDiffOverlay, showFramingGuide]);
+  }, [evaluation, showDiffOverlay, showFramingGuide, videoWidth, videoHeight]);
 
   return <canvas ref={canvasRef} className="pose-diff-overlay" aria-hidden="true" />;
 };

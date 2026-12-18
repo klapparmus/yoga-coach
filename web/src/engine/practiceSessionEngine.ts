@@ -76,13 +76,12 @@ export interface PracticeSessionUiState {
 export const ALIGN_ENTER_THRESHOLD = 80;
 export const ALIGN_DROP_THRESHOLD = 68;
 export const ALIGN_DROP_PERSISTENCE_MS = 1200;
-export const FRAMING_OK_REQUIRED_MS = 600;
-export const FRAMING_MAX_DURATION_MS = 5000;
+export const FRAMING_OK_REQUIRED_MS = 350;
+export const FRAMING_MAX_DURATION_MS = 2200;
 export const SIDE_TRANSITION_DURATION_MS = 2200;
 export const POSE_TRANSITION_FLOW_MS = 1400;
 export const POSE_TRANSITION_HOLD_MS = 2200;
-export const SWITCH_SIDES_CUE = 'Gently switch sides... now left side.';
-const FRAMING_HINT_RULE_ID = 'framing_hint';
+export const SWITCH_SIDES_CUE = 'Gently switch sides... left side.';
 
 export function expandRoutine(routine: YogaRoutine, posesById: Map<string, YogaPose>): ExpandedStep[] {
   const totalRounds = Math.max(1, routine.rounds);
@@ -225,11 +224,7 @@ export class PracticeSessionEngine {
     this.playStepChimeEventId = 1;
 
     const firstStep = this.steps[0];
-    if (this.cameraCoachEnabled) {
-      this.emitSpeech(`Step onto your mat when you're ready for ${firstStep.pose.englishName}.`);
-    } else {
-      this.emitSpeech(this.stepStartAnnouncement(firstStep));
-    }
+    this.emitSpeech(this.stepStartAnnouncement(firstStep));
   }
 
   static forRoutine(
@@ -650,10 +645,12 @@ export class PracticeSessionEngine {
         }
         const cue = this.voiceCueScheduler.onAligned(this.computeRemainingBreaths());
         if (cue) this.emitSpeech(cue);
-      } else {
-        const ruleId = evalResult.topCueRuleId ?? (!evalResult.framingOk ? FRAMING_HINT_RULE_ID : null);
-        const text = evalResult.topSpokenCue ?? evalResult.framingHint;
-        const cue = this.voiceCueScheduler.onViolation(ruleId, text, nowMs);
+      } else if (evalResult.framingOk) {
+        const cue = this.voiceCueScheduler.onViolation(
+          evalResult.topCueRuleId,
+          evalResult.topSpokenCue,
+          nowMs,
+        );
         if (cue) this.emitSpeech(cue);
       }
     } else if (meetsDrop) {
@@ -665,10 +662,14 @@ export class PracticeSessionEngine {
         if (this.waitUntilAligned && !this.manualTimerOverride && this.phase === 'HOLDING') {
           this.phase = 'ALIGNING';
         }
-        const ruleId = evalResult.topCueRuleId ?? (!evalResult.framingOk ? FRAMING_HINT_RULE_ID : null);
-        const text = evalResult.topSpokenCue ?? evalResult.framingHint;
-        const cue = this.voiceCueScheduler.onViolation(ruleId, text, nowMs);
-        if (cue) this.emitSpeech(cue);
+        if (evalResult.framingOk) {
+          const cue = this.voiceCueScheduler.onViolation(
+            evalResult.topCueRuleId,
+            evalResult.topSpokenCue,
+            nowMs,
+          );
+          if (cue) this.emitSpeech(cue);
+        }
       }
     } else {
       this.belowDropThresholdSinceMs = null;

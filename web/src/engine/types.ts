@@ -160,7 +160,7 @@ export interface PracticePreferences {
 
 export const DEFAULT_PREFERENCES: PracticePreferences = {
   cameraCoachEnabled: true,
-  waitUntilAligned: true,
+  waitUntilAligned: false,
   secondsPerBreath: 5,
   voiceEnabled: true,
   showDiffOverlay: true,
