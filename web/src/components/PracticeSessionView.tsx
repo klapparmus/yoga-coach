@@ -1,15 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Camera,
-  CameraOff,
+  Bell,
+  BellOff,
   ChevronLeft,
   ChevronRight,
-  Eye,
-  EyeOff,
   Pause,
   Play,
-  RefreshCw,
-  SkipForward,
   Volume2,
   VolumeX,
   X,
@@ -17,15 +13,15 @@ import {
 import {
   acquireScreenWakeLock,
   playSingingBowl,
+  preloadCalmCue,
   primeYogaAudio,
   releaseScreenWakeLock,
   speakCalmCue,
   stopSpeech,
 } from '../audio/chillVoiceAndChimes';
 import { allPoses } from '../engine/catalog';
-import { PoseDiffEvaluator } from '../engine/poseDiffEvaluator';
 import { mirrorLandmarkType } from '../engine/poseGeometry';
-import { PracticeSessionEngine } from '../engine/practiceSessionEngine';
+import { FINAL_BREATH_CUE, PracticeSessionEngine } from '../engine/practiceSessionEngine';
 import type { PracticeSessionUiState } from '../engine/practiceSessionEngine';
 import type {
   LandmarkType,
@@ -34,10 +30,8 @@ import type {
   YogaPose,
   YogaRoutine,
 } from '../engine/types';
-import { BRAND_COLORS, CHAPTER_PALETTES } from '../engine/types';
-import { OnDevicePoseTracker } from '../vision/mediaPipePoseTracker';
+import { CHAPTER_PALETTES } from '../engine/types';
 import { BreathRing } from './BreathRing';
-import { PoseDiffOverlay } from './PoseDiffOverlay';
 import { SchematicCanvas } from './SchematicCanvas';
 
 export interface PracticeSessionViewProps {
@@ -67,25 +61,15 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
   }
 
   const [ui, setUi] = useState<PracticeSessionUiState>(() => engineRef.current!.getState());
-  const [facingMode, setFacingMode] = useState<'user' | 'environment'>('user');
-  const [cameraStatus, setCameraStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
-  const [cameraError, setCameraError] = useState<string | null>(null);
-  const [modelStatus, setModelStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
-  const [expandedRef, setExpandedRef] = useState(false);
-
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
-  const trackerRef = useRef<OnDevicePoseTracker | null>(null);
-  const evaluatorRef = useRef<PoseDiffEvaluator>(new PoseDiffEvaluator());
 
   const lastSpeechIdRef = useRef(0);
-  const lastAlignedChimeRef = useRef(0);
+  const lastCompleteChimeRef = useRef(0);
   const lastStepChimeRef = useRef(0);
   const completedSentRef = useRef(false);
 
   const pal = CHAPTER_PALETTES[ui.chapter];
 
-  // Prime voice/audio & keep screen awake throughout guided yoga
+  // Prime warm voice audio & keep screen awake throughout guided yoga
   useEffect(() => {
     primeYogaAudio();
     void acquireScreenWakeLock();
@@ -107,7 +91,15 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
     };
   }, []);
 
-  // Spoken cues & singing-bowl chimes triggered reactively from session engine events
+  // Preload upcoming step + mid-hold alignment whisper MP3s for instant transitions
+  useEffect(() => {
+    if (!ui.voiceEnabled) return;
+    preloadCalmCue(ui.nextStepSpokenCue);
+    preloadCalmCue(ui.currentPose.alignmentTips[0]);
+    preloadCalmCue(FINAL_BREATH_CUE);
+  }, [ui.currentStepIndex, ui.voiceEnabled, ui.nextStepSpokenCue, ui.currentPose.alignmentTips]);
+
+  // Warm studio voice cues & singing-bowl chimes triggered reactively from session engine events
   useEffect(() => {
     if (ui.lastSpeechEventId !== lastSpeechIdRef.current) {
       lastSpeechIdRef.current = ui.lastSpeechEventId;
@@ -115,10 +107,10 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
         speakCalmCue(ui.activeSpokenCue);
       }
     }
-    if (ui.playAlignedChimeEventId !== lastAlignedChimeRef.current) {
-      lastAlignedChimeRef.current = ui.playAlignedChimeEventId;
+    if (ui.playCompleteChimeEventId !== lastCompleteChimeRef.current) {
+      lastCompleteChimeRef.current = ui.playCompleteChimeEventId;
       if (preferences.soundChimesEnabled) {
-        playSingingBowl(pal.rootHz, ui.phase === 'COMPLETED' ? 'complete' : 'aligned');
+        playSingingBowl(pal.rootHz, 'complete');
       }
     }
     if (ui.playStepChimeEventId !== lastStepChimeRef.current) {
@@ -133,11 +125,10 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
     }
   }, [ui, preferences.soundChimesEnabled, pal.rootHz, onComplete]);
 
-  // 60 FPS continuous clock + camera landmark evaluation loop
+  // Buttery 60 FPS continuous clock loop
   useEffect(() => {
     let rafId = 0;
     let lastTs = performance.now();
-    let lastEvalTs = 0;
 
     const frameLoop = (now: number) => {
       const engine = engineRef.current;
@@ -146,34 +137,9 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
       const deltaMs = Math.min(120, Math.max(0, now - lastTs));
       lastTs = now;
 
-      let nextState = engine.onTick(deltaMs, Date.now());
-
-      // Run MediaPipe inference at ~20 Hz while camera coach is active so UI remains buttery 60 FPS
-      if (
-        nextState.cameraCoachEnabled &&
-        nextState.phase !== 'PAUSED' &&
-        nextState.phase !== 'COMPLETED' &&
-        videoRef.current &&
-        trackerRef.current &&
-        now - lastEvalTs >= 50
-      ) {
-        lastEvalTs = now;
-        const poseFrame = trackerRef.current.detectFrame(
-          videoRef.current,
-          now,
-          facingMode === 'user',
-        );
-        if (poseFrame) {
-          const evalRes = evaluatorRef.current.evaluate(
-            poseFrame,
-            nextState.currentPose,
-            nextState.currentSide,
-          );
-          nextState = engine.onPoseEvaluation(evalRes, Date.now());
-        }
-      }
-
+      const nextState = engine.onTick(deltaMs, Date.now());
       setUi(nextState);
+
       if (nextState.phase !== 'COMPLETED') {
         rafId = requestAnimationFrame(frameLoop);
       }
@@ -181,108 +147,12 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
 
     rafId = requestAnimationFrame(frameLoop);
     return () => cancelAnimationFrame(rafId);
-  }, [facingMode]);
-
-  // Manage live camera stream + on-device MediaPipe landmarker lifecycle
-  useEffect(() => {
-    let cancelled = false;
-
-    const stopCamera = () => {
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach((t) => t.stop());
-        streamRef.current = null;
-      }
-      if (videoRef.current) {
-        videoRef.current.srcObject = null;
-      }
-    };
-
-    if (!ui.cameraCoachEnabled) {
-      stopCamera();
-      setCameraStatus('idle');
-      setCameraError(null);
-      return;
-    }
-
-    const startCameraAndTracker = async () => {
-      setCameraStatus('loading');
-      setCameraError(null);
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setCameraStatus('error');
-        setCameraError('Camera access requires HTTPS or a supported mobile/desktop browser.');
-        return;
-      }
-
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: facingMode },
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
-          },
-          audio: false,
-        });
-        if (cancelled) {
-          stream.getTracks().forEach((t) => t.stop());
-          return;
-        }
-        streamRef.current = stream;
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          await videoRef.current.play();
-        }
-        setCameraStatus('ready');
-      } catch (err) {
-        if (cancelled) return;
-        setCameraStatus('error');
-        const msg = err instanceof Error ? err.message : 'Camera permission was not granted.';
-        setCameraError(
-          msg.toLowerCase().includes('denied') || msg.toLowerCase().includes('permission')
-            ? 'Camera permission denied — switch to Guided Schematic Mode anytime with one tap.'
-            : `Camera unavailable (${msg}). You can continue seamlessly in Guided Schematic Mode.`,
-        );
-        return;
-      }
-
-      // Initialize offline bundled MediaPipe model
-      if (!trackerRef.current) {
-        trackerRef.current = new OnDevicePoseTracker();
-      }
-      setModelStatus('loading');
-      try {
-        await trackerRef.current.init();
-        if (!cancelled) setModelStatus('ready');
-      } catch {
-        if (!cancelled) setModelStatus('error');
-      }
-    };
-
-    void startCameraAndTracker();
-    return () => {
-      cancelled = true;
-      stopCamera();
-    };
-  }, [ui.cameraCoachEnabled, facingMode]);
-
-  // Cleanup tracker on unmount
-  useEffect(() => {
-    return () => {
-      trackerRef.current?.close();
-    };
   }, []);
 
   const focusJoints = useMemo<LandmarkType[]>(() => {
     const raw = Array.from(new Set(ui.currentPose.angleRules.map((r) => r.arrowJoint))).slice(0, 2);
     return ui.currentSide === 'LEFT' ? raw.map(mirrorLandmarkType) : raw;
   }, [ui.currentPose, ui.currentSide]);
-
-  const handleToggleCamera = () => {
-    if (!engineRef.current) return;
-    const next = !ui.cameraCoachEnabled;
-    onUpdatePreferences({ cameraCoachEnabled: next });
-    setUi(engineRef.current.setCameraCoachEnabled(next));
-  };
 
   const handleToggleVoice = () => {
     if (!engineRef.current) return;
@@ -292,24 +162,16 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
     setUi(engineRef.current.toggleVoice());
   };
 
-  const handleToggleOverlay = () => {
-    if (!engineRef.current) return;
-    const next = !ui.showDiffOverlay;
-    onUpdatePreferences({ showDiffOverlay: next });
-    setUi(engineRef.current.toggleDiffOverlay());
+  const handleToggleChimes = () => {
+    const next = !preferences.soundChimesEnabled;
+    onUpdatePreferences({ soundChimesEnabled: next });
+    if (next) playSingingBowl(pal.rootHz, 'step');
   };
 
   const handleBreathPace = (pace: 4 | 5 | 6) => {
     if (!engineRef.current) return;
     onUpdatePreferences({ secondsPerBreath: pace });
     setUi(engineRef.current.setSecondsPerBreath(pace));
-  };
-
-  const handleToggleWaitAligned = () => {
-    if (!engineRef.current) return;
-    const next = !ui.waitUntilAligned;
-    onUpdatePreferences({ waitUntilAligned: next });
-    setUi(engineRef.current.setWaitUntilAligned(next));
   };
 
   const overallProgress =
@@ -326,13 +188,9 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
         ? 'Flowing into pose…'
         : ui.phase === 'SIDE_TRANSITION'
           ? 'Switching sides…'
-          : ui.phase === 'FRAMING_CHECK'
-            ? 'Step onto your mat…'
-            : ui.phase === 'ALIGNING'
-              ? 'Aligning posture…'
-              : ui.isInhaling
-                ? 'Inhale slowly…'
-                : 'Exhale gently…';
+          : ui.isInhaling
+            ? 'Inhale slowly…'
+            : 'Exhale gently…';
 
   // Smooth gliding dot position across the inhale/exhale breath pacing bar
   const breathDotPercent =
@@ -343,7 +201,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
       : 0;
 
   return (
-    <section className={`practice-shell ${ui.cameraCoachEnabled ? 'mode-camera' : 'mode-schematic'}`}>
+    <section className="practice-shell mode-schematic">
       {/* Top Practice Bar */}
       <header className="practice-topbar">
         <button id="practice-exit-btn" className="icon-pill-btn" onClick={onExit} aria-label="Exit practice">
@@ -361,20 +219,21 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
 
         <div className="practice-top-actions">
           <button
-            id="practice-camera-toggle"
-            className={`icon-pill-btn ${ui.cameraCoachEnabled ? 'active-pill' : ''}`}
-            onClick={handleToggleCamera}
-            title={ui.cameraCoachEnabled ? 'Switch to Guided Schematic Mode' : 'Enable Camera Coach'}
+            id="practice-chimes-toggle"
+            className="icon-btn"
+            onClick={handleToggleChimes}
+            aria-label={preferences.soundChimesEnabled ? 'Mute singing bowls' : 'Enable singing bowls'}
+            title={preferences.soundChimesEnabled ? 'Mute singing bowls' : 'Enable singing bowls'}
           >
-            {ui.cameraCoachEnabled ? <Camera size={17} /> : <CameraOff size={17} />}
-            <span className="hide-xs">{ui.cameraCoachEnabled ? 'Camera On' : 'Schematic'}</span>
+            {preferences.soundChimesEnabled ? <Bell size={18} /> : <BellOff size={18} />}
           </button>
 
           <button
             id="practice-voice-toggle"
             className="icon-btn"
             onClick={handleToggleVoice}
-            aria-label={ui.voiceEnabled ? 'Mute voice coach' : 'Enable voice coach'}
+            aria-label={ui.voiceEnabled ? 'Mute voice guide' : 'Enable voice guide'}
+            title={ui.voiceEnabled ? 'Mute voice guide' : 'Enable voice guide'}
           >
             {ui.voiceEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
@@ -389,144 +248,106 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
         />
       </div>
 
-      {/* MAIN STAGE: Camera Coach vs. Guided Schematic Mode */}
-      {ui.cameraCoachEnabled ? (
-        <div className="camera-stage-layout">
-          <div className="camera-viewport">
-            <video
-              ref={videoRef}
-              className={`camera-video ${facingMode === 'user' ? 'mirrored' : ''}`}
-              playsInline
-              muted
-              autoPlay
-            />
-
-            <PoseDiffOverlay
-              evaluation={ui.latestEvaluation}
-              showDiffOverlay={ui.showDiffOverlay}
-              showFramingGuide={ui.phase === 'FRAMING_CHECK'}
-              videoWidth={videoRef.current?.videoWidth}
-              videoHeight={videoRef.current?.videoHeight}
-            />
-
-            {/* Top camera HUD pills */}
-            <div className="camera-hud-top">
-              <div className="hud-pose-pill">
-                <strong>{ui.currentPose.englishName}</strong>
-                {sideBadge && <span className="hud-side-chip">{sideBadge}</span>}
-              </div>
-
-              <div className="hud-right-badges">
-                {ui.latestEvaluation && ui.latestEvaluation.framingOk && (
-                  <span
-                    className="hud-score-badge"
-                    style={{
-                      background:
-                        ui.isAligned || ui.alignmentScore >= 80
-                          ? BRAND_COLORS.alignedEmerald
-                          : 'rgba(20, 30, 43, 0.85)',
-                    }}
-                  >
-                    {ui.alignmentScore}% {ui.isAligned ? 'Aligned' : 'Aligning'}
-                  </span>
-                )}
-                {modelStatus === 'loading' && (
-                  <span className="hud-score-badge">Loading pose tracker…</span>
-                )}
-              </div>
-            </div>
-
-            {/* Floating compact reference schematic card */}
-            <button
-              type="button"
-              className={`camera-ref-card ${expandedRef ? 'expanded' : ''}`}
-              onClick={() => setExpandedRef((v) => !v)}
-              title="Tap to resize target pose schematic"
-            >
-              <span className="camera-ref-label">Target Pose</span>
-              <SchematicCanvas
-                poseId={ui.currentPose.id}
-                skeleton={ui.currentPose.canonicalSkeleton}
-                previousSkeleton={ui.previousPose.canonicalSkeleton}
-                side={ui.currentSide}
-                previousSide={ui.previousSide}
-                transitionProgress={ui.transitionProgress}
-                chapter={ui.chapter}
-                focusJoints={focusJoints}
-                breathCycleFraction={ui.breathCycleFraction}
-                showAura={false}
-                showMat={true}
-              />
-            </button>
-
-            {/* Camera secondary controls */}
-            <div className="camera-side-controls">
-              <button
-                className="hud-circle-btn"
-                onClick={() => setFacingMode((m) => (m === 'user' ? 'environment' : 'user'))}
-                aria-label="Flip camera"
-                title="Flip camera"
-              >
-                <RefreshCw size={17} />
-              </button>
-              <button
-                className="hud-circle-btn"
-                onClick={handleToggleOverlay}
-                aria-label="Toggle diff overlay"
-                title={ui.showDiffOverlay ? 'Hide visual pose diff' : 'Show visual pose diff'}
-              >
-                {ui.showDiffOverlay ? <Eye size={17} /> : <EyeOff size={17} />}
-              </button>
-            </div>
-
-            {/* Camera unavailable graceful fallback card */}
-            {cameraStatus === 'error' && (
-              <div className="camera-fallback-overlay">
-                <div className="camera-fallback-card">
-                  <h3>Camera Not Active</h3>
-                  <p>{cameraError}</p>
-                  <button
-                    id="fallback-schematic-btn"
-                    className="btn-primary"
-                    onClick={handleToggleCamera}
-                  >
-                    Continue in Guided Schematic Mode
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Live spoken cue banner */}
-            {ui.activeSpokenCue && (
-              <div className="camera-voice-banner" role="status" aria-live="polite">
-                {ui.activeSpokenCue}
-              </div>
-            )}
+      {/* Smooth 60 FPS Editorial Guided Training Stage */}
+      <div className="schematic-stage-grid">
+        <div className="stage-card schematic-visual-card">
+          <div className="stage-card-badges">
+            <span className="chip-subtle">Guided Practice</span>
+            {sideBadge && <span className="chip-accent">{sideBadge}</span>}
           </div>
 
-          {/* Bottom HUD Control Bar */}
-          <div className="practice-bottom-hud">
+          <div className="schematic-canvas-wrap">
+            <SchematicCanvas
+              poseId={ui.currentPose.id}
+              skeleton={ui.currentPose.canonicalSkeleton}
+              previousSkeleton={ui.previousPose.canonicalSkeleton}
+              side={ui.currentSide}
+              previousSide={ui.previousSide}
+              transitionProgress={ui.transitionProgress}
+              chapter={ui.chapter}
+              focusJoints={focusJoints}
+              breathCycleFraction={ui.breathCycleFraction}
+              showAura={true}
+              showMat={true}
+            />
+          </div>
+
+          {/* Smooth real-time Inhale / Exhale gliding breath wave bar */}
+          <div className="breath-wave-container">
+            <div className="breath-wave-labels">
+              <span className={ui.phase === 'HOLDING' && ui.isInhaling ? 'active' : ''}>
+                {breathPhaseLabel}
+              </span>
+              <span>
+                Breath {ui.currentBreathNumber} of {ui.totalBreaths}
+              </span>
+            </div>
+            <div className="breath-wave-track">
+              <div
+                className="breath-wave-fill"
+                style={{ width: `${breathDotPercent}%` }}
+              />
+              <div
+                className="breath-wave-dot"
+                style={{ left: `${breathDotPercent}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="stage-card schematic-guide-card">
+          <div className="pose-heading-row">
+            <span className="step-circle">{ui.currentStepIndex + 1}</span>
+            <div>
+              <h1 className="pose-title">{ui.currentPose.englishName}</h1>
+              <p className="pose-sanskrit">{ui.currentPose.sanskritName}</p>
+            </div>
+          </div>
+
+          <div className="guide-divider" />
+
+          <div className="guide-section-label">Step-by-Step Guidance</div>
+          <ol className="guide-steps-list">
+            {ui.currentPose.steps.slice(0, 3).map((st) => (
+              <li key={st.stepNumber}>
+                <span className="mini-num">{st.stepNumber}</span>
+                <span>{st.instruction}</span>
+              </li>
+            ))}
+          </ol>
+
+          {ui.currentPose.alignmentTips[0] && (
+            <div className="alignment-callout">
+              <div className="alignment-callout-title">
+                <span className="emerald-dot" /> Alignment Focus
+              </div>
+              <p>{ui.currentPose.alignmentTips[0]}</p>
+            </div>
+          )}
+
+          {ui.activeSpokenCue && (
+            <div className="voice-caption-pill" role="status" aria-live="polite">
+              “{ui.activeSpokenCue}”
+            </div>
+          )}
+
+          {/* Exact Hold Countdown + Transport */}
+          <div className="guide-footer-controls">
             <div className="hud-timer-cluster">
               <BreathRing
                 progress={ui.breathProgressFraction}
                 remainingSeconds={ui.remainingHoldSeconds}
-                accentColor={ui.isAligned ? BRAND_COLORS.alignedEmerald : pal.accent}
+                accentColor={pal.accent}
                 trackColor={pal.tab}
-                size={68}
+                size={76}
               />
               <div className="hud-timer-text">
                 <div className="hud-breath-line">
-                  Breath {ui.currentBreathNumber} of {ui.totalBreaths} · {ui.exactHoldSeconds}s hold
+                  Hold {ui.totalBreaths} {ui.totalBreaths === 1 ? 'breath' : 'breaths'} ({ui.exactHoldSeconds}s)
                 </div>
                 <div className="hud-phase-line">{breathPhaseLabel}</div>
-                {ui.canManualOverrideTimer && (
-                  <button
-                    id="manual-start-timer-btn"
-                    className="btn-inline-override"
-                    onClick={() => engineRef.current && setUi(engineRef.current.overrideStartTimer())}
-                  >
-                    <SkipForward size={13} /> Start hold timer now
-                  </button>
+                {ui.nextStepSummary && (
+                  <div className="hud-next-line">Next: {ui.nextStepSummary}</div>
                 )}
               </div>
             </div>
@@ -558,165 +379,24 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
-      ) : (
-        /* GUIDED SCHEMATIC MODE — Smooth 60 FPS Editorial Training Stage */
-        <div className="schematic-stage-grid">
-          <div className="stage-card schematic-visual-card">
-            <div className="stage-card-badges">
-              <span className="chip-subtle">Guided Schematic</span>
-              {sideBadge && <span className="chip-accent">{sideBadge}</span>}
-            </div>
 
-            <div className="schematic-canvas-wrap">
-              <SchematicCanvas
-                poseId={ui.currentPose.id}
-                skeleton={ui.currentPose.canonicalSkeleton}
-                previousSkeleton={ui.previousPose.canonicalSkeleton}
-                side={ui.currentSide}
-                previousSide={ui.previousSide}
-                transitionProgress={ui.transitionProgress}
-                chapter={ui.chapter}
-                focusJoints={focusJoints}
-                breathCycleFraction={ui.breathCycleFraction}
-                showAura={true}
-                showMat={true}
-              />
-            </div>
-
-            {/* Smooth real-time Inhale / Exhale gliding breath wave bar */}
-            <div className="breath-wave-container">
-              <div className="breath-wave-labels">
-                <span className={ui.phase === 'HOLDING' && ui.isInhaling ? 'active' : ''}>
-                  {breathPhaseLabel}
-                </span>
-                <span>
-                  Breath {ui.currentBreathNumber} of {ui.totalBreaths}
-                </span>
-              </div>
-              <div className="breath-wave-track">
-                <div
-                  className="breath-wave-fill"
-                  style={{ width: `${breathDotPercent}%` }}
-                />
-                <div
-                  className="breath-wave-dot"
-                  style={{ left: `${breathDotPercent}%` }}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="stage-card schematic-guide-card">
-            <div className="pose-heading-row">
-              <span className="step-circle">{ui.currentStepIndex + 1}</span>
-              <div>
-                <h1 className="pose-title">{ui.currentPose.englishName}</h1>
-                <p className="pose-sanskrit">{ui.currentPose.sanskritName}</p>
-              </div>
-            </div>
-
-            <div className="guide-divider" />
-
-            <div className="guide-section-label">Step-by-Step Guidance</div>
-            <ol className="guide-steps-list">
-              {ui.currentPose.steps.slice(0, 3).map((st) => (
-                <li key={st.stepNumber}>
-                  <span className="mini-num">{st.stepNumber}</span>
-                  <span>{st.instruction}</span>
-                </li>
+          {/* Live Breath Pace Strip */}
+          <div className="live-prefs-strip">
+            <div className="pace-selector" role="group" aria-label="Breath pace">
+              <span className="pref-mini-label">Breath pace</span>
+              {([4, 5, 6] as const).map((sec) => (
+                <button
+                  key={sec}
+                  className={`pace-chip ${ui.secondsPerBreath === sec ? 'active' : ''}`}
+                  onClick={() => handleBreathPace(sec)}
+                >
+                  {sec}s
+                </button>
               ))}
-            </ol>
-
-            {ui.currentPose.alignmentTips[0] && (
-              <div className="alignment-callout">
-                <div className="alignment-callout-title">
-                  <span className="emerald-dot" /> Alignment Focus
-                </div>
-                <p>{ui.currentPose.alignmentTips[0]}</p>
-              </div>
-            )}
-
-            {ui.activeSpokenCue && (
-              <div className="voice-caption-pill" role="status" aria-live="polite">
-                “{ui.activeSpokenCue}”
-              </div>
-            )}
-
-            {/* Exact Hold Countdown + Transport */}
-            <div className="guide-footer-controls">
-              <div className="hud-timer-cluster">
-                <BreathRing
-                  progress={ui.breathProgressFraction}
-                  remainingSeconds={ui.remainingHoldSeconds}
-                  accentColor={pal.accent}
-                  trackColor={pal.tab}
-                  size={76}
-                />
-                <div className="hud-timer-text">
-                  <div className="hud-breath-line">
-                    Hold {ui.totalBreaths} {ui.totalBreaths === 1 ? 'breath' : 'breaths'} ({ui.exactHoldSeconds}s)
-                  </div>
-                  <div className="hud-phase-line">{breathPhaseLabel}</div>
-                  {ui.nextStepSummary && (
-                    <div className="hud-next-line">Next: {ui.nextStepSummary}</div>
-                  )}
-                </div>
-              </div>
-
-              <div className="transport-controls">
-                <button
-                  id="practice-prev-btn"
-                  className="transport-btn"
-                  onClick={() => engineRef.current && setUi(engineRef.current.previousStep())}
-                  aria-label="Previous pose"
-                >
-                  <ChevronLeft size={20} />
-                </button>
-                <button
-                  id="practice-pause-btn"
-                  className="transport-btn transport-primary"
-                  onClick={() => engineRef.current && setUi(engineRef.current.togglePause())}
-                  aria-label={ui.phase === 'PAUSED' ? 'Resume practice' : 'Pause practice'}
-                >
-                  {ui.phase === 'PAUSED' ? <Play size={20} /> : <Pause size={20} />}
-                </button>
-                <button
-                  id="practice-next-btn"
-                  className="transport-btn"
-                  onClick={() => engineRef.current && setUi(engineRef.current.nextStep(Date.now()))}
-                  aria-label="Next pose"
-                >
-                  <ChevronRight size={20} />
-                </button>
-              </div>
-            </div>
-
-            {/* Compact Live Pace & Wait-Until-Aligned strip */}
-            <div className="live-prefs-strip">
-              <div className="pace-selector" role="group" aria-label="Breath pace">
-                <span className="pref-mini-label">Breath pace</span>
-                {([4, 5, 6] as const).map((sec) => (
-                  <button
-                    key={sec}
-                    className={`pace-chip ${ui.secondsPerBreath === sec ? 'active' : ''}`}
-                    onClick={() => handleBreathPace(sec)}
-                  >
-                    {sec}s
-                  </button>
-                ))}
-              </div>
-              <button
-                className={`pace-chip ${ui.waitUntilAligned ? 'active' : ''}`}
-                onClick={handleToggleWaitAligned}
-                title="When Camera Coach is enabled, wait until aligned before starting hold countdown"
-              >
-                Wait-Until-Aligned: {ui.waitUntilAligned ? 'On' : 'Off'}
-              </button>
             </div>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 };

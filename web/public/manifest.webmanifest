@@ -1,7 +1,7 @@
 {
   "name": "Yoga Coach — Guided Daily Practice",
   "short_name": "Yoga Coach",
-  "description": "Calm 5-chapter guided yoga practice with 60 FPS schematic animations, exact breath holds, chill voice coaching, and 100% on-device camera posture feedback.",
+  "description": "Calm 5-chapter guided yoga practice with smooth 60 FPS schematic animations, exact breath holds, warm studio voice guidance, and Tibetan singing bowls.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,21 +1,20 @@
 import type { PracticePreferences, PracticeSessionRecord } from '../engine/types';
 import { DEFAULT_PREFERENCES } from '../engine/types';
 
-const PREFS_KEY = 'yoga_coach_preferences_v2';
+const PREFS_KEY = 'yoga_coach_preferences_v3';
+const LEGACY_PREFS_KEY = 'yoga_coach_preferences_v2';
 const SESSIONS_KEY = 'yoga_coach_sessions_v1';
 
 export function loadPreferences(): PracticePreferences {
   try {
-    const raw = window.localStorage.getItem(PREFS_KEY);
+    const raw =
+      window.localStorage.getItem(PREFS_KEY) ?? window.localStorage.getItem(LEGACY_PREFS_KEY);
     if (!raw) return { ...DEFAULT_PREFERENCES };
     const parsed = JSON.parse(raw) as Partial<PracticePreferences>;
     const spb = parsed.secondsPerBreath === 4 || parsed.secondsPerBreath === 6 ? parsed.secondsPerBreath : 5;
     return {
-      cameraCoachEnabled: parsed.cameraCoachEnabled ?? DEFAULT_PREFERENCES.cameraCoachEnabled,
-      waitUntilAligned: parsed.waitUntilAligned ?? DEFAULT_PREFERENCES.waitUntilAligned,
       secondsPerBreath: spb,
       voiceEnabled: parsed.voiceEnabled ?? DEFAULT_PREFERENCES.voiceEnabled,
-      showDiffOverlay: parsed.showDiffOverlay ?? DEFAULT_PREFERENCES.showDiffOverlay,
       soundChimesEnabled: parsed.soundChimesEnabled ?? DEFAULT_PREFERENCES.soundChimesEnabled,
     };
   } catch {

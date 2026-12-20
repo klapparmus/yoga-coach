@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { BarChart3, BookOpen, Download, Home as HomeIcon } from 'lucide-react';
+import { primeYogaAudio } from './audio/chillVoiceAndChimes';
 import { HomeView } from './components/HomeView';
 import { PoseLibraryView } from './components/PoseLibraryView';
 import { PracticeSessionView } from './components/PracticeSessionView';
@@ -107,23 +108,17 @@ export function App() {
     });
   }, []);
 
-  const handleStartRoutine = useCallback(
-    (routine: YogaRoutine, cameraCoachEnabled: boolean) => {
-      handleUpdatePreferences({ cameraCoachEnabled });
-      setActiveChapter(routine.chapter);
-      setRoute({ kind: 'PRACTICE', routine });
-    },
-    [handleUpdatePreferences],
-  );
+  const handleStartRoutine = useCallback((routine: YogaRoutine) => {
+    primeYogaAudio();
+    setActiveChapter(routine.chapter);
+    setRoute({ kind: 'PRACTICE', routine });
+  }, []);
 
-  const handlePracticePose = useCallback(
-    (pose: YogaPose, cameraCoachEnabled: boolean) => {
-      handleUpdatePreferences({ cameraCoachEnabled });
-      setActiveChapter(pose.chapter);
-      setRoute({ kind: 'PRACTICE', singlePose: pose });
-    },
-    [handleUpdatePreferences],
-  );
+  const handlePracticePose = useCallback((pose: YogaPose) => {
+    primeYogaAudio();
+    setActiveChapter(pose.chapter);
+    setRoute({ kind: 'PRACTICE', singlePose: pose });
+  }, []);
 
   const handleCompleteSession = useCallback((record: PracticeSessionRecord) => {
     setSessions(appendSession(record));

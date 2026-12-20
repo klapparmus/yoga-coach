@@ -1,10 +1,20 @@
 /**
- * Low, soft, unhurried yoga voice coach (Web Speech API) + velvet Tibetan singing bowl chimes
- * + Screen Wake Lock so the phone stays lit on the mat.
+ * Warm, studio-mastered neural yoga voice player (pre-rendered en-US-AvaNeural MP3s
+ * with zero-latency preloading and gentle natural Web Speech fallback)
+ * + velvet Tibetan singing bowl chimes + Screen Wake Lock.
  */
 
+import { VOICE_CUE_MANIFEST, VOICE_PREVIEW_CUE } from './voiceManifest';
+
 let audioCtx: AudioContext | null = null;
-let preferredVoice: SpeechSynthesisVoice | null = null;
+let voicePlayer: HTMLAudioElement | null = null;
+let preferredFallbackVoice: SpeechSynthesisVoice | null = null;
+let playbackRequestId = 0;
+const preloadedUrls = new Set<string>();
+
+// Tiny silent WAV data URI used once on user gesture to unlock mobile HTMLAudioElement autoplay
+const SILENT_UNLOCK_WAV =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
 function ensureAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -21,17 +31,25 @@ function ensureAudioContext(): AudioContext | null {
   return audioCtx;
 }
 
-function pickChillYogaVoice(): SpeechSynthesisVoice | null {
+function ensureVoicePlayer(): HTMLAudioElement | null {
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') return null;
+  if (!voicePlayer) {
+    voicePlayer = new Audio();
+    voicePlayer.preload = 'auto';
+    voicePlayer.volume = 0.82;
+  }
+  return voicePlayer;
+}
+
+function pickNaturalFallbackVoice(): SpeechSynthesisVoice | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices();
   if (!voices.length) return null;
 
-  // Prefer calm, soft, warm natural English voices (avoid bright/shrill robotic defaults)
   const rankedMatchers = [
-    /jenny|serena|martha|karen|moira|tessa|samantha/i,
-    /ava|aria|sonia|libby|emma/i,
-    /google uk english female|google us english/i,
+    /ava|jenny|emma|aria|serena|samantha|moira|karen/i,
     /natural|neural|enhanced|premium/i,
+    /google us english|google uk english female/i,
   ];
   const english = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
   for (const rx of rankedMatchers) {
@@ -41,40 +59,130 @@ function pickChillYogaVoice(): SpeechSynthesisVoice | null {
   return english[0] ?? voices[0] ?? null;
 }
 
+/**
+ * Call inside a user click/tap handler (e.g., "Start Guided Flow" or "Preview Voice")
+ * so iOS Safari and Android Chrome unlock both Web Audio chimes and HTMLAudioElement voice playback.
+ */
 export function primeYogaAudio(): void {
   ensureAudioContext();
+  const player = ensureVoicePlayer();
+  if (player && !player.src) {
+    player.src = SILENT_UNLOCK_WAV;
+    player.volume = 0.01;
+    void player
+      .play()
+      .then(() => {
+        player.pause();
+        player.currentTime = 0;
+        player.volume = 0.82;
+      })
+      .catch(() => {
+        player.volume = 0.82;
+      });
+  }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    preferredVoice = pickChillYogaVoice();
+    preferredFallbackVoice = pickNaturalFallbackVoice();
     window.speechSynthesis.onvoiceschanged = () => {
-      preferredVoice = pickChillYogaVoice();
+      preferredFallbackVoice = pickNaturalFallbackVoice();
     };
   }
 }
 
-export function speakCalmCue(text: string): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+export function resolveVoiceClipUrl(text: string): string | null {
   const cleaned = text.trim();
-  if (!cleaned) return;
+  if (!cleaned) return null;
+  return VOICE_CUE_MANIFEST[cleaned] ?? null;
+}
+
+/**
+ * Preload an upcoming cue's MP3 into browser & Service Worker cache so pose transitions are instant.
+ */
+export function preloadCalmCue(text: string | null | undefined): void {
+  if (!text || typeof window === 'undefined') return;
+  const url = resolveVoiceClipUrl(text);
+  if (!url || preloadedUrls.has(url)) return;
+  preloadedUrls.add(url);
+  void fetch(url).catch(() => {
+    preloadedUrls.delete(url);
+  });
+}
+
+function speakNaturalFallback(text: string): void {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
   try {
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(cleaned);
+    const utter = new SpeechSynthesisUtterance(text.replace(/\.\.\.\s*/g, '. '));
     utter.lang = 'en-US';
-    // Low, soft, unhurried yoga-studio whisper
-    utter.rate = 0.8;
-    utter.pitch = 0.78;
-    utter.volume = 0.56;
-    const voice = preferredVoice ?? pickChillYogaVoice();
+    // Natural, warm pacing — avoid heavy downward pitch distortion
+    utter.rate = 0.9;
+    utter.pitch = 0.98;
+    utter.volume = 0.72;
+    const voice = preferredFallbackVoice ?? pickNaturalFallbackVoice();
     if (voice) {
-      preferredVoice = voice;
+      preferredFallbackVoice = voice;
       utter.voice = voice;
     }
     window.speechSynthesis.speak(utter);
   } catch {
-    // Graceful no-op if speech synthesis unavailable
+    // Graceful no-op
   }
 }
 
+export function speakCalmCue(text: string): void {
+  const cleaned = text.trim();
+  if (!cleaned) return;
+  const reqId = ++playbackRequestId;
+
+  // Cancel any in-flight fallback speech
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore
+    }
+  }
+
+  const clipUrl = resolveVoiceClipUrl(cleaned);
+  const player = ensureVoicePlayer();
+
+  if (clipUrl && player) {
+    try {
+      player.pause();
+      player.volume = 0.82;
+      player.src = clipUrl;
+      player.currentTime = 0;
+      const playPromise = player.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        void playPromise.catch(() => {
+          if (reqId === playbackRequestId) {
+            speakNaturalFallback(cleaned);
+          }
+        });
+      }
+      return;
+    } catch {
+      // Fall through to natural Web Speech fallback
+    }
+  }
+
+  speakNaturalFallback(cleaned);
+}
+
+export function playVoicePreview(): void {
+  primeYogaAudio();
+  speakCalmCue(VOICE_PREVIEW_CUE);
+}
+
 export function stopSpeech(): void {
+  playbackRequestId += 1;
+  if (voicePlayer) {
+    try {
+      voicePlayer.pause();
+      voicePlayer.currentTime = 0;
+    } catch {
+      // Ignore
+    }
+  }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
       window.speechSynthesis.cancel();
@@ -85,27 +193,26 @@ export function stopSpeech(): void {
 }
 
 /**
- * Synthesizes a soft, low, velvet Tibetan singing bowl chime.
+ * Synthesizes a soft, warm Tibetan singing bowl chime.
  */
-export function playSingingBowl(rootHz = 220.0, variant: 'step' | 'aligned' | 'complete' = 'step'): void {
+export function playSingingBowl(rootHz = 220.0, variant: 'step' | 'complete' = 'step'): void {
   const ctx = ensureAudioContext();
   if (!ctx) return;
 
   const now = ctx.currentTime;
-  const duration = variant === 'complete' ? 4.0 : variant === 'aligned' ? 2.4 : 1.8;
-  const gainScale = variant === 'complete' ? 0.1 : variant === 'aligned' ? 0.08 : 0.055;
-  // Drop an octave lower for deeper, warmer studio resonance
-  const baseFreq = (variant === 'aligned' ? rootHz * 1.25 : rootHz) * 0.75;
+  const duration = variant === 'complete' ? 4.2 : 1.9;
+  const gainScale = variant === 'complete' ? 0.085 : 0.045;
+  const baseFreq = rootHz * 0.75;
 
   const harmonics = [
-    { mult: 1.0, amp: 0.62, decay: duration * 0.95 },
-    { mult: 2.004, amp: 0.22, decay: duration * 0.6 },
-    { mult: 2.756, amp: 0.09, decay: duration * 0.4 },
+    { mult: 1.0, amp: 0.64, decay: duration * 0.95 },
+    { mult: 1.5, amp: 0.16, decay: duration * 0.7 },
+    { mult: 2.003, amp: 0.18, decay: duration * 0.55 },
   ];
 
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, now);
-  master.gain.linearRampToValueAtTime(gainScale, now + 0.06);
+  master.gain.linearRampToValueAtTime(gainScale, now + 0.08);
   master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   master.connect(ctx.destination);
 

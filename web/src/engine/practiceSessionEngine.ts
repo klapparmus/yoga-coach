@@ -1,8 +1,6 @@
-import { VoiceCueScheduler } from './voiceCueScheduler';
 import type {
   BodySide,
   Chapter,
-  PoseEvaluationResult,
   PracticePreferences,
   PracticeSessionRecord,
   YogaPose,
@@ -11,10 +9,8 @@ import type {
 import { DEFAULT_PREFERENCES } from './types';
 
 export type SessionPhase =
-  | 'FRAMING_CHECK'
   | 'TRANSITIONING'
   | 'SIDE_TRANSITION'
-  | 'ALIGNING'
   | 'HOLDING'
   | 'PAUSED'
   | 'COMPLETED';
@@ -46,6 +42,7 @@ export interface PracticeSessionUiState {
   currentSide: BodySide;
   previousSide: BodySide;
   nextStepSummary: string | null;
+  nextStepSpokenCue: string | null;
   transitionCue: string;
   transitionProgress: number; // 0..1 smooth FK pose-entry morph
   remainingBreaths: number;
@@ -57,31 +54,22 @@ export interface PracticeSessionUiState {
   exactHoldSeconds: number;
   remainingHoldSeconds: number;
   elapsedSeconds: number;
-  isAligned: boolean;
-  alignmentScore: number;
-  latestEvaluation: PoseEvaluationResult | null;
   activeSpokenCue: string | null;
   lastSpeechEventId: number;
-  playAlignedChimeEventId: number;
+  playCompleteChimeEventId: number;
   playStepChimeEventId: number;
-  cameraCoachEnabled: boolean;
-  waitUntilAligned: boolean;
-  showDiffOverlay: boolean;
   voiceEnabled: boolean;
   secondsPerBreath: 4 | 5 | 6;
-  canManualOverrideTimer: boolean;
   completedRecord: PracticeSessionRecord | null;
 }
 
-export const ALIGN_ENTER_THRESHOLD = 80;
-export const ALIGN_DROP_THRESHOLD = 68;
-export const ALIGN_DROP_PERSISTENCE_MS = 1200;
-export const FRAMING_OK_REQUIRED_MS = 350;
-export const FRAMING_MAX_DURATION_MS = 2200;
 export const SIDE_TRANSITION_DURATION_MS = 2200;
 export const POSE_TRANSITION_FLOW_MS = 1400;
 export const POSE_TRANSITION_HOLD_MS = 2200;
 export const SWITCH_SIDES_CUE = 'Gently switch sides... left side.';
+export const FINAL_BREATH_CUE = 'One last slow, deep breath here.';
+export const PRACTICE_COMPLETE_CUE =
+  'Practice complete... take a soft breath in, and carry this stillness with you.';
 
 export function expandRoutine(routine: YogaRoutine, posesById: Map<string, YogaPose>): ExpandedStep[] {
   const totalRounds = Math.max(1, routine.rounds);
@@ -151,24 +139,15 @@ export class PracticeSessionEngine {
   readonly steps: ExpandedStep[];
 
   private readonly startEpochMs: number;
-  private readonly voiceCueScheduler: VoiceCueScheduler;
 
-  private cameraCoachEnabled: boolean;
-  private waitUntilAligned: boolean;
-  private showDiffOverlay: boolean;
   private voiceEnabled: boolean;
   private secondsPerBreath: 4 | 5 | 6;
 
-  private usedCameraCoachAnyTime: boolean;
-  private framingCompletedOnce: boolean;
-
   private currentStepIndex = 0;
   private previousStepIndex = 0;
-  private phase: SessionPhase;
+  private phase: SessionPhase = 'TRANSITIONING';
   private phaseBeforePause: SessionPhase | null = null;
 
-  private framingElapsedMs = 0;
-  private framingOkSinceMs: number | null = null;
   private sideTransitionElapsedMs = 0;
   private poseTransitionElapsedMs = 0;
 
@@ -177,18 +156,9 @@ export class PracticeSessionEngine {
   private midHoldTipSpoken = false;
   private finalBreathCueSpoken = false;
 
-  private isAligned = false;
-  private alignmentScore = 0;
-  private belowDropThresholdSinceMs: number | null = null;
-  private manualTimerOverride = false;
-  private latestEvaluation: PoseEvaluationResult | null = null;
-
-  private alignmentScoreSum = 0;
-  private alignmentScoreSamples = 0;
-
   private activeSpokenCue: string | null = null;
   private lastSpeechEventId = 0;
-  private playAlignedChimeEventId = 0;
+  private playCompleteChimeEventId = 0;
   private playStepChimeEventId = 0;
   private completedRecord: PracticeSessionRecord | null = null;
 
@@ -199,7 +169,6 @@ export class PracticeSessionEngine {
     steps: ExpandedStep[];
     preferences?: PracticePreferences;
     startEpochMs?: number;
-    voiceCueScheduler?: VoiceCueScheduler;
   }) {
     if (params.steps.length === 0) throw new Error('PracticeSessionEngine requires at least one step');
     const prefs = params.preferences ?? DEFAULT_PREFERENCES;
@@ -209,18 +178,11 @@ export class PracticeSessionEngine {
     this.chapter = params.chapter;
     this.steps = params.steps;
     this.startEpochMs = params.startEpochMs ?? Date.now();
-    this.voiceCueScheduler = params.voiceCueScheduler ?? new VoiceCueScheduler();
 
-    this.cameraCoachEnabled = prefs.cameraCoachEnabled;
-    this.waitUntilAligned = prefs.waitUntilAligned;
-    this.showDiffOverlay = prefs.showDiffOverlay;
     this.voiceEnabled = prefs.voiceEnabled;
     this.secondsPerBreath = prefs.secondsPerBreath;
 
-    this.usedCameraCoachAnyTime = this.cameraCoachEnabled;
-    this.framingCompletedOnce = !this.cameraCoachEnabled;
-
-    this.phase = this.cameraCoachEnabled ? 'FRAMING_CHECK' : 'TRANSITIONING';
+    this.phase = 'TRANSITIONING';
     this.playStepChimeEventId = 1;
 
     const firstStep = this.steps[0];
@@ -313,7 +275,6 @@ export class PracticeSessionEngine {
     const remainingBreaths = this.computeRemainingBreaths();
     const breathProgressFraction = Math.min(1, Math.max(0, this.stepHoldElapsedMs / holdMs));
 
-    // Exact breath cadence within the active hold
     const singleBreathMs = holdMs / totalBreaths;
     const breathCycleFraction =
       this.phase === 'HOLDING'
@@ -334,17 +295,15 @@ export class PracticeSessionEngine {
     }
 
     let nextStepSummary: string | null = null;
+    let nextStepSpokenCue: string | null = null;
     if (this.currentStepIndex + 1 < this.steps.length) {
       const next = this.steps[this.currentStepIndex + 1];
       const nextSide = next.side === 'RIGHT' ? ' (Right)' : next.side === 'LEFT' ? ' (Left)' : '';
       nextStepSummary = `${next.pose.englishName}${nextSide}`;
+      nextStepSpokenCue = this.computeTransitionSpeech(step, next);
+    } else {
+      nextStepSpokenCue = PRACTICE_COMPLETE_CUE;
     }
-
-    const canManualOverrideTimer =
-      this.phase === 'FRAMING_CHECK' ||
-      this.phase === 'SIDE_TRANSITION' ||
-      this.phase === 'TRANSITIONING' ||
-      (this.phase === 'ALIGNING' && !this.manualTimerOverride);
 
     return {
       routineId: this.routineId,
@@ -360,6 +319,7 @@ export class PracticeSessionEngine {
       currentSide: step.side,
       previousSide: prevStep.side,
       nextStepSummary,
+      nextStepSpokenCue,
       transitionCue: step.transitionCue,
       transitionProgress,
       remainingBreaths,
@@ -371,50 +331,14 @@ export class PracticeSessionEngine {
       exactHoldSeconds: Math.round(holdMs / 1000),
       remainingHoldSeconds,
       elapsedSeconds: Math.floor(this.totalSessionElapsedMs / 1000),
-      isAligned: this.isAligned,
-      alignmentScore: this.alignmentScore,
-      latestEvaluation: this.latestEvaluation,
       activeSpokenCue: this.activeSpokenCue,
       lastSpeechEventId: this.lastSpeechEventId,
-      playAlignedChimeEventId: this.playAlignedChimeEventId,
+      playCompleteChimeEventId: this.playCompleteChimeEventId,
       playStepChimeEventId: this.playStepChimeEventId,
-      cameraCoachEnabled: this.cameraCoachEnabled,
-      waitUntilAligned: this.waitUntilAligned,
-      showDiffOverlay: this.showDiffOverlay,
       voiceEnabled: this.voiceEnabled,
       secondsPerBreath: this.secondsPerBreath,
-      canManualOverrideTimer,
       completedRecord: this.completedRecord,
     };
-  }
-
-  onPoseEvaluation(evalResult: PoseEvaluationResult, nowMs: number): PracticeSessionUiState {
-    if (!this.cameraCoachEnabled || this.phase === 'PAUSED' || this.phase === 'COMPLETED') {
-      return this.getState();
-    }
-
-    this.latestEvaluation = evalResult;
-    this.alignmentScore = evalResult.alignmentScore;
-
-    if (this.phase === 'FRAMING_CHECK') {
-      if (evalResult.framingOk) {
-        if (this.framingOkSinceMs === null || nowMs < this.framingOkSinceMs) {
-          this.framingOkSinceMs = nowMs;
-        } else if (nowMs - this.framingOkSinceMs >= FRAMING_OK_REQUIRED_MS) {
-          this.finishFramingCheck();
-        }
-      } else {
-        this.framingOkSinceMs = null;
-      }
-    } else if (this.phase === 'ALIGNING' || this.phase === 'HOLDING') {
-      if (evalResult.framingOk) {
-        this.alignmentScoreSum += evalResult.alignmentScore;
-        this.alignmentScoreSamples += 1;
-      }
-      this.applyAlignmentHysteresis(evalResult, nowMs);
-    }
-
-    return this.getState();
   }
 
   onTick(deltaMs: number, nowMs: number): PracticeSessionUiState {
@@ -425,18 +349,11 @@ export class PracticeSessionEngine {
     this.totalSessionElapsedMs += deltaMs;
 
     switch (this.phase) {
-      case 'FRAMING_CHECK': {
-        this.framingElapsedMs += deltaMs;
-        if (this.framingElapsedMs >= FRAMING_MAX_DURATION_MS) {
-          this.finishFramingCheck();
-        }
-        break;
-      }
       case 'TRANSITIONING': {
         this.poseTransitionElapsedMs += deltaMs;
         if (this.poseTransitionElapsedMs >= this.currentTransitionDurationMs()) {
           this.poseTransitionElapsedMs = this.currentTransitionDurationMs();
-          this.phase = this.defaultPostTransitionPhase();
+          this.phase = 'HOLDING';
         }
         break;
       }
@@ -444,14 +361,7 @@ export class PracticeSessionEngine {
         this.sideTransitionElapsedMs += deltaMs;
         if (this.sideTransitionElapsedMs >= SIDE_TRANSITION_DURATION_MS) {
           this.sideTransitionElapsedMs = SIDE_TRANSITION_DURATION_MS;
-          this.phase = this.defaultPostTransitionPhase();
-        }
-        break;
-      }
-      case 'ALIGNING': {
-        if (!this.cameraCoachEnabled || !this.waitUntilAligned || this.manualTimerOverride) {
           this.phase = 'HOLDING';
-          this.advanceHoldTimer(deltaMs, nowMs);
         }
         break;
       }
@@ -469,10 +379,8 @@ export class PracticeSessionEngine {
   togglePause(): PracticeSessionUiState {
     if (this.phase === 'COMPLETED') return this.getState();
     if (this.phase === 'PAUSED') {
-      this.phase = this.phaseBeforePause ?? this.defaultPostTransitionPhase();
+      this.phase = this.phaseBeforePause ?? 'HOLDING';
       this.phaseBeforePause = null;
-      this.belowDropThresholdSinceMs = null;
-      this.framingOkSinceMs = null;
     } else {
       this.phaseBeforePause = this.phase;
       this.phase = 'PAUSED';
@@ -500,7 +408,6 @@ export class PracticeSessionEngine {
     this.currentStepIndex += 1;
     const next = this.steps[this.currentStepIndex];
     this.resetStepTracking();
-    this.framingCompletedOnce = true;
     this.playStepChimeEventId += 1;
 
     const targetPhase: SessionPhase = this.isBilateralSideSwitch(prevStep, next)
@@ -512,7 +419,7 @@ export class PracticeSessionEngine {
       this.phase = targetPhase;
     }
 
-    this.emitStepTransitionSpeech(prevStep, next);
+    this.emitSpeech(this.computeTransitionSpeech(prevStep, next));
     return this.getState();
   }
 
@@ -523,7 +430,6 @@ export class PracticeSessionEngine {
       this.currentStepIndex -= 1;
     }
     this.resetStepTracking();
-    this.framingCompletedOnce = true;
     this.playStepChimeEventId += 1;
 
     const targetPhase: SessionPhase = 'TRANSITIONING';
@@ -534,26 +440,6 @@ export class PracticeSessionEngine {
     }
 
     this.emitSpeech(this.stepStartAnnouncement(this.steps[this.currentStepIndex]));
-    return this.getState();
-  }
-
-  overrideStartTimer(): PracticeSessionUiState {
-    if (this.phase === 'COMPLETED' || this.phase === 'PAUSED') return this.getState();
-    this.framingCompletedOnce = true;
-    this.framingOkSinceMs = null;
-    this.sideTransitionElapsedMs = SIDE_TRANSITION_DURATION_MS;
-    this.poseTransitionElapsedMs = this.currentTransitionDurationMs();
-    this.manualTimerOverride = true;
-    this.phase = 'HOLDING';
-
-    const remaining = this.computeRemainingBreaths();
-    const unit = remaining === 1 ? 'breath' : 'breaths';
-    this.emitSpeech(`Hold gently for ${remaining} ${unit}.`);
-    return this.getState();
-  }
-
-  toggleDiffOverlay(): PracticeSessionUiState {
-    this.showDiffOverlay = !this.showDiffOverlay;
     return this.getState();
   }
 
@@ -568,120 +454,12 @@ export class PracticeSessionEngine {
     return this.getState();
   }
 
-  setWaitUntilAligned(enabled: boolean): PracticeSessionUiState {
-    this.waitUntilAligned = enabled;
-    if (!enabled && this.phase === 'ALIGNING') {
-      this.phase = 'HOLDING';
-    }
-    return this.getState();
-  }
-
-  setCameraCoachEnabled(enabled: boolean): PracticeSessionUiState {
-    if (this.cameraCoachEnabled === enabled) return this.getState();
-    this.cameraCoachEnabled = enabled;
-
-    if (enabled) {
-      this.usedCameraCoachAnyTime = true;
-      const targetPhase: SessionPhase = !this.framingCompletedOnce
-        ? ((this.framingElapsedMs = 0), (this.framingOkSinceMs = null), 'FRAMING_CHECK')
-        : this.waitUntilAligned && !this.manualTimerOverride && !this.isAligned
-          ? 'ALIGNING'
-          : 'HOLDING';
-
-      if (this.phase === 'PAUSED') {
-        this.phaseBeforePause = targetPhase;
-      } else if (this.phase !== 'COMPLETED' && this.phase !== 'SIDE_TRANSITION') {
-        this.phase = targetPhase;
-      }
-    } else {
-      this.latestEvaluation = null;
-      this.alignmentScore = 0;
-      this.isAligned = false;
-      this.belowDropThresholdSinceMs = null;
-      this.framingOkSinceMs = null;
-
-      if (this.phase === 'PAUSED') {
-        if (this.phaseBeforePause === 'FRAMING_CHECK' || this.phaseBeforePause === 'ALIGNING') {
-          this.phase = 'HOLDING';
-          this.phaseBeforePause = null;
-        }
-      } else if (this.phase === 'FRAMING_CHECK' || this.phase === 'ALIGNING') {
-        this.phase = 'HOLDING';
-      }
-
-      if (this.phase !== 'COMPLETED') {
-        this.emitSpeech(`Guided schematic mode. Breathe softly in ${this.steps[this.currentStepIndex].pose.englishName}.`);
-      }
-    }
-    return this.getState();
-  }
-
-  private finishFramingCheck(): void {
-    this.framingCompletedOnce = true;
-    this.framingOkSinceMs = null;
-    this.phase = this.defaultPostTransitionPhase();
-    this.emitSpeech(this.stepStartAnnouncement(this.steps[this.currentStepIndex]));
-  }
-
-  private applyAlignmentHysteresis(evalResult: PoseEvaluationResult, nowMs: number): void {
-    const meetsEnter =
-      evalResult.lowVisibilityFallback ||
-      (evalResult.framingOk &&
-        evalResult.alignmentScore >= ALIGN_ENTER_THRESHOLD &&
-        !evalResult.hasSafetyViolation);
-    const meetsDrop =
-      !evalResult.lowVisibilityFallback &&
-      (!evalResult.framingOk ||
-        evalResult.alignmentScore < ALIGN_DROP_THRESHOLD ||
-        evalResult.hasSafetyViolation);
-
-    if (!this.isAligned) {
-      this.belowDropThresholdSinceMs = null;
-      if (meetsEnter) {
-        this.isAligned = true;
-        this.playAlignedChimeEventId += 1;
-        if (this.phase === 'ALIGNING') {
-          this.phase = 'HOLDING';
-        }
-        const cue = this.voiceCueScheduler.onAligned(this.computeRemainingBreaths());
-        if (cue) this.emitSpeech(cue);
-      } else if (evalResult.framingOk) {
-        const cue = this.voiceCueScheduler.onViolation(
-          evalResult.topCueRuleId,
-          evalResult.topSpokenCue,
-          nowMs,
-        );
-        if (cue) this.emitSpeech(cue);
-      }
-    } else if (meetsDrop) {
-      if (this.belowDropThresholdSinceMs === null || nowMs < this.belowDropThresholdSinceMs) {
-        this.belowDropThresholdSinceMs = nowMs;
-      } else if (nowMs - this.belowDropThresholdSinceMs >= ALIGN_DROP_PERSISTENCE_MS) {
-        this.isAligned = false;
-        this.belowDropThresholdSinceMs = null;
-        if (this.waitUntilAligned && !this.manualTimerOverride && this.phase === 'HOLDING') {
-          this.phase = 'ALIGNING';
-        }
-        if (evalResult.framingOk) {
-          const cue = this.voiceCueScheduler.onViolation(
-            evalResult.topCueRuleId,
-            evalResult.topSpokenCue,
-            nowMs,
-          );
-          if (cue) this.emitSpeech(cue);
-        }
-      }
-    } else {
-      this.belowDropThresholdSinceMs = null;
-    }
-  }
-
   private advanceHoldTimer(deltaMs: number, nowMs: number): void {
     this.stepHoldElapsedMs += deltaMs;
     const targetHoldMs = this.currentStepHoldMs();
 
-    // Calm mid-hold alignment whisper & gentle final-breath cue on longer holds (guided schematic mode)
-    if (!this.cameraCoachEnabled && targetHoldMs >= 24000) {
+    // Calm mid-hold alignment guidance & gentle final-breath cue on longer holds
+    if (targetHoldMs >= 24000) {
       const step = this.steps[this.currentStepIndex];
       if (!this.midHoldTipSpoken && this.stepHoldElapsedMs >= targetHoldMs * 0.48) {
         this.midHoldTipSpoken = true;
@@ -692,7 +470,7 @@ export class PracticeSessionEngine {
       }
       if (!this.finalBreathCueSpoken && targetHoldMs - this.stepHoldElapsedMs <= this.secondsPerBreath * 1000) {
         this.finalBreathCueSpoken = true;
-        this.emitSpeech('One last slow, deep breath here.');
+        this.emitSpeech(FINAL_BREATH_CUE);
       }
     }
 
@@ -720,7 +498,7 @@ export class PracticeSessionEngine {
     } else {
       this.phase = 'TRANSITIONING';
       this.poseTransitionElapsedMs = 0;
-      this.emitStepTransitionSpeech(prevStep, next);
+      this.emitSpeech(this.computeTransitionSpeech(prevStep, next));
     }
   }
 
@@ -728,12 +506,7 @@ export class PracticeSessionEngine {
     this.phase = 'COMPLETED';
     this.phaseBeforePause = null;
     this.stepHoldElapsedMs = this.currentStepHoldMs();
-    this.playAlignedChimeEventId += 1;
-
-    const averageAlignment =
-      this.alignmentScoreSamples > 0
-        ? Math.min(100, Math.max(0, Math.round(this.alignmentScoreSum / this.alignmentScoreSamples)))
-        : null;
+    this.playCompleteChimeEventId += 1;
 
     const completedAt =
       this.startEpochMs > 0 ? this.startEpochMs + this.totalSessionElapsedMs : nowMs;
@@ -745,11 +518,9 @@ export class PracticeSessionEngine {
       chapter: this.chapter,
       completedAtEpochMs: completedAt,
       durationSeconds: Math.floor(this.totalSessionElapsedMs / 1000),
-      averageAlignmentPercent: averageAlignment,
-      usedCameraCoach: this.usedCameraCoachAnyTime,
     };
 
-    this.emitSpeech('Practice complete... take a soft breath in, and carry this stillness with you.');
+    this.emitSpeech(PRACTICE_COMPLETE_CUE);
   }
 
   private resetStepTracking(): void {
@@ -758,14 +529,6 @@ export class PracticeSessionEngine {
     this.poseTransitionElapsedMs = 0;
     this.midHoldTipSpoken = false;
     this.finalBreathCueSpoken = false;
-    this.isAligned = false;
-    this.belowDropThresholdSinceMs = null;
-    this.manualTimerOverride = false;
-    this.voiceCueScheduler.resetForStep();
-  }
-
-  private defaultPostTransitionPhase(): SessionPhase {
-    return this.cameraCoachEnabled && this.waitUntilAligned ? 'ALIGNING' : 'HOLDING';
   }
 
   private currentTransitionDurationMs(): number {
@@ -779,19 +542,17 @@ export class PracticeSessionEngine {
     return prev.pose.id === next.pose.id && prev.side === 'RIGHT' && next.side === 'LEFT';
   }
 
-  private emitStepTransitionSpeech(prev: ExpandedStep, next: ExpandedStep): void {
-    let text: string;
+  private computeTransitionSpeech(prev: ExpandedStep, next: ExpandedStep): string {
     if (this.isBilateralSideSwitch(prev, next)) {
-      text = SWITCH_SIDES_CUE;
-    } else if (next.roundNumber > prev.roundNumber) {
-      text = `Round ${next.roundNumber} of ${next.totalRounds}... ${next.pose.englishName}${this.sideSuffix(next.side)}.`;
-    } else if (next.roundNumber > 1 && next.breaths <= 1) {
-      // Unhurried, concise breath-to-movement flow on rounds 2..5 of Sun Salutation
-      text = `${next.pose.englishName}.`;
-    } else {
-      text = this.stepStartAnnouncement(next);
+      return SWITCH_SIDES_CUE;
     }
-    this.emitSpeech(text);
+    if (next.roundNumber > prev.roundNumber) {
+      return `Round ${next.roundNumber} of ${next.totalRounds}... ${next.pose.englishName}${this.sideSuffix(next.side)}.`;
+    }
+    if (next.roundNumber > 1 && next.breaths <= 1) {
+      return `${next.pose.englishName}.`;
+    }
+    return this.stepStartAnnouncement(next);
   }
 
   private stepStartAnnouncement(step: ExpandedStep): string {

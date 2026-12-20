@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, Camera, Play } from 'lucide-react';
+import { ArrowLeft, Play } from 'lucide-react';
 import { estimateRoutineExactSeconds, formatMinutesSeconds, poseById } from '../engine/catalog';
 import type { PracticePreferences, YogaRoutine } from '../engine/types';
 import { CHAPTER_PALETTES } from '../engine/types';
@@ -9,7 +9,7 @@ export interface RoutinePreviewViewProps {
   routine: YogaRoutine;
   preferences: PracticePreferences;
   onBack: () => void;
-  onStartRoutine: (routine: YogaRoutine, cameraCoachEnabled: boolean) => void;
+  onStartRoutine: (routine: YogaRoutine) => void;
   onOpenPose: (poseId: string) => void;
 }
 
@@ -45,16 +45,9 @@ export const RoutinePreviewView: React.FC<RoutinePreviewViewProps> = ({
           <button
             id="preview-start-schematic-btn"
             className="btn-primary"
-            onClick={() => onStartRoutine(routine, false)}
+            onClick={() => onStartRoutine(routine)}
           >
             <Play size={17} /> Start Guided Flow
-          </button>
-          <button
-            id="preview-start-camera-btn"
-            className="btn-secondary"
-            onClick={() => onStartRoutine(routine, true)}
-          >
-            <Camera size={17} /> Start with Camera Coach
           </button>
         </div>
       </div>

@@ -4,8 +4,6 @@ export interface PracticeStats {
   currentStreakDays: number;
   totalSessions: number;
   totalMinutes: number;
-  averageAlignmentPercent: number | null;
-  cameraSessionsCount: number;
 }
 
 function toLocalDateKey(epochMs: number): string {
@@ -59,26 +57,14 @@ export function calculatePracticeStats(
       currentStreakDays: 0,
       totalSessions: 0,
       totalMinutes: 0,
-      averageAlignmentPercent: null,
-      cameraSessionsCount: 0,
     };
   }
 
   const totalSeconds = sessions.reduce((acc, s) => acc + Math.max(0, s.durationSeconds), 0);
-  const cameraScores = sessions
-    .filter((s) => s.usedCameraCoach && s.averageAlignmentPercent !== null)
-    .map((s) => Math.min(100, Math.max(0, s.averageAlignmentPercent as number)));
-
-  const averageAlignmentPercent =
-    cameraScores.length > 0
-      ? Math.round(cameraScores.reduce((a, b) => a + b, 0) / cameraScores.length)
-      : null;
 
   return {
     currentStreakDays: calculateStreakDays(sessions, todayKey),
     totalSessions: sessions.length,
     totalMinutes: Math.floor(totalSeconds / 60),
-    averageAlignmentPercent,
-    cameraSessionsCount: cameraScores.length,
   };
 }

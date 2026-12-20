@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Calendar, CheckCircle2, Clock, Flame, Home, Trash2 } from 'lucide-react';
+import { Calendar, CheckCircle2, Clock, Flame, Home, Trash2 } from 'lucide-react';
 import { formatMinutesSeconds, poseById } from '../engine/catalog';
 import type { PracticeStats } from '../engine/streakCalculator';
 import type { PracticeSessionRecord } from '../engine/types';
@@ -42,13 +42,6 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <div className="stat-value">{stats.totalMinutes}</div>
           <div className="stat-label">Minutes</div>
         </div>
-        <div className="stat-card">
-          <Award size={20} className="stat-icon" />
-          <div className="stat-value">
-            {stats.averageAlignmentPercent !== null ? `${stats.averageAlignmentPercent}%` : '—'}
-          </div>
-          <div className="stat-label">Avg Camera Alignment</div>
-        </div>
       </div>
 
       <section className="history-section">
@@ -90,9 +83,6 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   </div>
                   <div className="history-metrics">
                     <span>{formatMinutesSeconds(rec.durationSeconds)}</span>
-                    {rec.averageAlignmentPercent !== null && (
-                      <span className="chip-subtle">{rec.averageAlignmentPercent}% aligned</span>
-                    )}
                   </div>
                 </li>
               );
@@ -151,12 +141,6 @@ export const SessionSummaryView: React.FC<SessionSummaryViewProps> = ({
             <strong>{stats.currentStreakDays}</strong>
             <span>Day Streak</span>
           </div>
-          {record.averageAlignmentPercent !== null && (
-            <div className="summary-metric">
-              <strong>{record.averageAlignmentPercent}%</strong>
-              <span>Alignment</span>
-            </div>
-          )}
         </div>
 
         <button id="summary-home-btn" className="btn-primary" onClick={onDone}>

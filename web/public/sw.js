@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yoga-coach-pwa-v2';
+const CACHE_NAME = 'yoga-coach-pwa-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -29,7 +29,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Same-origin stale-while-revalidate / cache-first for static assets & bundled MediaPipe WASM/task model
+// Same-origin cache-first for static assets & studio neural voice MP3 clips
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -37,8 +37,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Heavy immutable model/wasm files: cache-first
-  if (url.pathname.includes('/mediapipe/') || url.pathname.includes('/assets/')) {
+  // Immutable audio cues and hashed Vite bundles: cache-first
+  if (url.pathname.includes('/audio/') || url.pathname.includes('/assets/')) {
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;

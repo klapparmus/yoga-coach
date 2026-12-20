@@ -1,5 +1,6 @@
 import React from 'react';
-import { Camera, Clock, Flame, ListChecks, Play, Sparkles } from 'lucide-react';
+import { Bell, BellOff, Clock, Flame, ListChecks, Play, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { playSingingBowl, playVoicePreview } from '../audio/chillVoiceAndChimes';
 import {
   estimateRoutineExactSeconds,
   formatMinutesSeconds,
@@ -17,7 +18,7 @@ export interface HomeViewProps {
   preferences: PracticePreferences;
   onUpdatePreferences: (patch: Partial<PracticePreferences>) => void;
   stats: PracticeStats;
-  onStartRoutine: (routine: YogaRoutine, cameraCoachEnabled: boolean) => void;
+  onStartRoutine: (routine: YogaRoutine) => void;
   onPreviewRoutine: (routine: YogaRoutine) => void;
 }
 
@@ -131,7 +132,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           ))}
         </div>
 
-        {/* Practice Pace & Coaching Controls */}
+        {/* Practice Pace & Calm Audio Controls */}
         <div className="hero-controls-row">
           <div className="pref-group">
             <span className="pref-label">Breath Pace</span>
@@ -150,14 +151,37 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           <div className="pref-group">
-            <span className="pref-label">Camera Timer</span>
-            <button
-              id="wait-aligned-toggle"
-              className={`seg-pill ${preferences.waitUntilAligned ? 'active' : ''}`}
-              onClick={() => onUpdatePreferences({ waitUntilAligned: !preferences.waitUntilAligned })}
-            >
-              Wait Until Aligned: {preferences.waitUntilAligned ? 'On' : 'Off'}
-            </button>
+            <span className="pref-label">Audio Guide</span>
+            <div className="segmented-pills">
+              <button
+                id="home-voice-toggle"
+                className={`seg-pill ${preferences.voiceEnabled ? 'active' : ''}`}
+                onClick={() => onUpdatePreferences({ voiceEnabled: !preferences.voiceEnabled })}
+              >
+                {preferences.voiceEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
+                <span>Voice {preferences.voiceEnabled ? 'On' : 'Off'}</span>
+              </button>
+              <button
+                id="home-chimes-toggle"
+                className={`seg-pill ${preferences.soundChimesEnabled ? 'active' : ''}`}
+                onClick={() => {
+                  const next = !preferences.soundChimesEnabled;
+                  onUpdatePreferences({ soundChimesEnabled: next });
+                  if (next) playSingingBowl(pal.rootHz, 'step');
+                }}
+              >
+                {preferences.soundChimesEnabled ? <Bell size={14} /> : <BellOff size={14} />}
+                <span>Chimes {preferences.soundChimesEnabled ? 'On' : 'Off'}</span>
+              </button>
+              <button
+                id="preview-voice-btn"
+                className="seg-pill"
+                onClick={() => playVoicePreview()}
+                title="Listen to a sample of the warm studio instructor voice"
+              >
+                Preview Voice
+              </button>
+            </div>
           </div>
         </div>
 
@@ -166,24 +190,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             id="start-guided-schematic-btn"
             className="btn-primary"
-            onClick={() => onStartRoutine(routine, false)}
+            onClick={() => onStartRoutine(routine)}
           >
             <Play size={18} />
-            <span>Start Guided Flow (60 FPS Schematic)</span>
-          </button>
-
-          <button
-            id="start-camera-coach-btn"
-            className="btn-secondary"
-            onClick={() => onStartRoutine(routine, true)}
-          >
-            <Camera size={18} />
-            <span>Start with Live Camera Coach</span>
+            <span>Start Guided Flow</span>
           </button>
 
           <button
             id="preview-routine-btn"
-            className="btn-ghost"
+            className="btn-secondary"
             onClick={() => onPreviewRoutine(routine)}
           >
             View Sequence
@@ -207,7 +222,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <span>minutes practiced</span>
         </div>
         <div className="quiet-stat privacy-note">
-          <span>100% on-device camera · Zero uploads · Works offline</span>
+          <span>Warm studio voice · Smooth 60 FPS schematic · Works offline</span>
         </div>
       </div>
     </div>

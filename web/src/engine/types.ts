@@ -52,12 +52,6 @@ export interface Point2D {
 export type LandmarkMap = Partial<Record<LandmarkType, Point2D>>;
 export type CompleteSkeleton = Record<LandmarkType, Point2D>;
 
-export interface PoseFrame {
-  timestampMs: number;
-  landmarks: LandmarkMap;
-  isMirrored: boolean;
-}
-
 export interface JointAngleRule {
   id: string;
   jointA: LandmarkType;
@@ -118,52 +112,15 @@ export interface YogaRoutine {
   steps: RoutineStep[];
 }
 
-export interface SegmentDiff {
-  start: LandmarkType;
-  end: LandmarkType;
-  isAligned: boolean;
-}
-
-export interface CorrectionArrow {
-  ruleId: string;
-  joint: LandmarkType;
-  fromScreen: Point2D;
-  toScreen: Point2D;
-  shortLabel: string;
-  spokenCue: string;
-  priority: number;
-  severity: number;
-}
-
-export interface PoseEvaluationResult {
-  alignmentScore: number;
-  hasSafetyViolation: boolean;
-  framingOk: boolean;
-  framingHint: string | null;
-  lowVisibilityFallback: boolean;
-  userScreenLandmarks: LandmarkMap;
-  targetGhostLandmarks: LandmarkMap;
-  segmentDiffs: SegmentDiff[];
-  correctionArrows: CorrectionArrow[];
-  topSpokenCue: string | null;
-  topCueRuleId: string | null;
-}
-
 export interface PracticePreferences {
-  cameraCoachEnabled: boolean;
-  waitUntilAligned: boolean;
   secondsPerBreath: 4 | 5 | 6;
   voiceEnabled: boolean;
-  showDiffOverlay: boolean;
   soundChimesEnabled: boolean;
 }
 
 export const DEFAULT_PREFERENCES: PracticePreferences = {
-  cameraCoachEnabled: true,
-  waitUntilAligned: false,
   secondsPerBreath: 5,
   voiceEnabled: true,
-  showDiffOverlay: true,
   soundChimesEnabled: true,
 };
 
@@ -174,8 +131,6 @@ export interface PracticeSessionRecord {
   chapter: Chapter;
   completedAtEpochMs: number;
   durationSeconds: number;
-  averageAlignmentPercent: number | null;
-  usedCameraCoach: boolean;
 }
 
 export interface ChapterPalette {

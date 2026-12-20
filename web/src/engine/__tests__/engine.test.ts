@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { resolveVoiceClipUrl } from '../../audio/chillVoiceAndChimes';
+import { VOICE_CUE_MANIFEST, VOICE_PREVIEW_CUE } from '../../audio/voiceManifest';
 import {
   allPoses,
   allRoutines,
@@ -7,45 +9,27 @@ import {
   routineForChapter,
   searchPoses,
 } from '../catalog';
-import { PoseDiffEvaluator } from '../poseDiffEvaluator';
+import { applyBreathingMotion, interpolateSkeletonFK } from '../poseGeometry';
 import {
-  applyBreathingMotion,
-  interpolateSkeletonFK,
-  mirrorCanonicalSkeleton,
-} from '../poseGeometry';
-import {
-  ALIGN_DROP_PERSISTENCE_MS,
+  FINAL_BREATH_CUE,
   POSE_TRANSITION_FLOW_MS,
   POSE_TRANSITION_HOLD_MS,
+  PRACTICE_COMPLETE_CUE,
   PracticeSessionEngine,
+  SIDE_TRANSITION_DURATION_MS,
+  SWITCH_SIDES_CUE,
   expandRoutine,
 } from '../practiceSessionEngine';
 import { calculatePracticeStats, calculateStreakDays } from '../streakCalculator';
-import type { LandmarkMap, LandmarkType, PoseFrame, PracticePreferences } from '../types';
+import type { PracticePreferences } from '../types';
 import { DEFAULT_PREFERENCES } from '../types';
-import { VoiceCueScheduler } from '../voiceCueScheduler';
-
-function projectCanonicalToScreen(poseId: string, mirrorLeft = false): LandmarkMap {
-  const pose = poseById(poseId)!;
-  const skel = mirrorLeft ? mirrorCanonicalSkeleton(pose.canonicalSkeleton) : pose.canonicalSkeleton;
-  const out: LandmarkMap = {};
-  for (const k of Object.keys(skel) as LandmarkType[]) {
-    out[k] = {
-      x: 0.5 + skel[k].x * 0.22,
-      y: 0.5 + skel[k].y * 0.22,
-      visibility: 0.99,
-    };
-  }
-  return out;
-}
 
 describe('Yoga Coach Catalog & Exact Guided Durations', () => {
-  it('loads all 35 poses and 5 routines with complete 17-landmark skeletons and angle rules', () => {
+  it('loads all 35 poses and 5 routines with complete 17-landmark skeletons', () => {
     expect(allPoses).toHaveLength(35);
     expect(allRoutines).toHaveLength(5);
     for (const pose of allPoses) {
       expect(Object.keys(pose.canonicalSkeleton)).toHaveLength(17);
-      expect(pose.angleRules.length).toBeGreaterThanOrEqual(2);
     }
     expect(searchPoses('Tri Pada Adho Mukha')).toHaveLength(1);
   });
@@ -63,7 +47,6 @@ describe('Yoga Coach Catalog & Exact Guided Durations', () => {
     expect(pigeonRight?.breaths).toBe(8);
     expect(corpse?.holdSecondsOverride).toBe(90);
 
-    // Exact duration at 5s/breath includes 8*5=40s Pigeon per side + 90s Corpse Pose
     const exactEvening = estimateRoutineExactSeconds(evening, 5);
     expect(exactEvening).toBeGreaterThanOrEqual(460);
   });
@@ -73,12 +56,11 @@ describe('Yoga Coach Catalog & Exact Guided Durations', () => {
     const afternoon = routineForChapter('AFTERNOON');
     const prefs: PracticePreferences = {
       ...DEFAULT_PREFERENCES,
-      cameraCoachEnabled: false,
       secondsPerBreath: 5,
     };
     const engine = PracticeSessionEngine.forRoutine(afternoon, posesMap, prefs, 1000);
 
-    // Step 1 is Mountain Pose (3 breaths = 15s exact hold)
+    // Starts immediately in smooth TRANSITIONING phase (zero camera framing delay!)
     expect(engine.getState().phase).toBe('TRANSITIONING');
     expect(engine.getState().exactHoldSeconds).toBe(15);
 
@@ -105,222 +87,74 @@ describe('Yoga Coach Catalog & Exact Guided Durations', () => {
     const engine = PracticeSessionEngine.forRoutine(
       morning,
       posesMap,
-      { ...DEFAULT_PREFERENCES, cameraCoachEnabled: false, secondsPerBreath: 5 },
+      { ...DEFAULT_PREFERENCES, secondsPerBreath: 5 },
       0,
     );
     engine.onTick(POSE_TRANSITION_FLOW_MS, POSE_TRANSITION_FLOW_MS);
     expect(engine.getState().phase).toBe('HOLDING');
     expect(engine.getState().exactHoldSeconds).toBe(5);
   });
-});
 
-describe('PoseDiffEvaluator, Hysteresis & Anti-Spam Voice Coach', () => {
-  it('scores canonical Warrior II >= 80% on both Right and mirrored Left sides', () => {
-    const evaluator = new PoseDiffEvaluator(undefined, false);
-    const warrior2 = poseById('warrior_2')!;
-
-    const rightFrame: PoseFrame = {
-      timestampMs: 100,
-      landmarks: projectCanonicalToScreen('warrior_2', false),
-      isMirrored: false,
-    };
-    const rightRes = evaluator.evaluate(rightFrame, warrior2, 'RIGHT');
-    expect(rightRes.framingOk).toBe(true);
-    expect(rightRes.alignmentScore).toBeGreaterThanOrEqual(80);
-    expect(rightRes.correctionArrows).toHaveLength(0);
-
-    const leftFrame: PoseFrame = {
-      timestampMs: 200,
-      landmarks: projectCanonicalToScreen('warrior_2', true),
-      isMirrored: false,
-    };
-    const leftRes = evaluator.evaluate(leftFrame, warrior2, 'LEFT');
-    expect(leftRes.framingOk).toBe(true);
-    expect(leftRes.alignmentScore).toBeGreaterThanOrEqual(80);
-  });
-
-  it('produces <= 2 coral correction arrows on misaligned Warrior II knee', () => {
-    const evaluator = new PoseDiffEvaluator(undefined, false);
-    const warrior2 = poseById('warrior_2')!;
-    const landmarks = projectCanonicalToScreen('warrior_2', false);
-    // Straighten front knee severely
-    landmarks.RIGHT_KNEE = {
-      x: (landmarks.RIGHT_HIP!.x + landmarks.RIGHT_ANKLE!.x) * 0.5,
-      y: (landmarks.RIGHT_HIP!.y + landmarks.RIGHT_ANKLE!.y) * 0.5,
-      visibility: 0.99,
-    };
-    const res = evaluator.evaluate({ timestampMs: 100, landmarks, isMirrored: false }, warrior2, 'RIGHT');
-    expect(res.alignmentScore).toBeLessThan(85);
-    expect(res.correctionArrows.length).toBeGreaterThan(0);
-    expect(res.correctionArrows.length).toBeLessThanOrEqual(2);
-  });
-
-  it('triggers graceful floor low-visibility fallback after 2000ms continuous low visibility', () => {
-    const evaluator = new PoseDiffEvaluator(undefined, false);
-    const corpse = poseById('corpse')!;
-    const occluded: LandmarkMap = {
-      LEFT_SHOULDER: { x: 0.3, y: 0.5, visibility: 0.2 },
-      RIGHT_SHOULDER: { x: 0.35, y: 0.5, visibility: 0.2 },
-      LEFT_HIP: { x: 0.55, y: 0.5, visibility: 0.2 },
-      RIGHT_HIP: { x: 0.6, y: 0.5, visibility: 0.2 },
-    };
-    const r1 = evaluator.evaluate({ timestampMs: 1000, landmarks: occluded, isMirrored: false }, corpse);
-    expect(r1.lowVisibilityFallback).toBe(false);
-    const r2 = evaluator.evaluate({ timestampMs: 3100, landmarks: occluded, isMirrored: false }, corpse);
-    expect(r2.lowVisibilityFallback).toBe(true);
-    expect(r2.alignmentScore).toBe(100);
-  });
-
-  it('accepts side-profile poses where far-side limbs are occluded without getting stuck on framing', () => {
-    const evaluator = new PoseDiffEvaluator(undefined, false);
-    const warrior2 = poseById('warrior_2')!;
-    const sideProfile: LandmarkMap = {
-      RIGHT_SHOULDER: { x: 0.48, y: 0.30, visibility: 0.85 },
-      LEFT_SHOULDER: { x: 0.45, y: 0.31, visibility: 0.15 }, // occluded far shoulder
-      RIGHT_HIP: { x: 0.50, y: 0.54, visibility: 0.82 },
-      LEFT_HIP: { x: 0.48, y: 0.54, visibility: 0.12 }, // occluded far hip
-      RIGHT_KNEE: { x: 0.62, y: 0.72, visibility: 0.75 },
-      RIGHT_ANKLE: { x: 0.62, y: 0.90, visibility: 0.40 },
-      LEFT_KNEE: { x: 0.36, y: 0.72, visibility: 0.18 },
-      LEFT_ANKLE: { x: 0.28, y: 0.90, visibility: 0.10 },
-    };
-    const res = evaluator.evaluate(
-      { timestampMs: 100, landmarks: sideProfile, isMirrored: false },
-      warrior2,
-      'RIGHT',
-    );
-    expect(res.framingOk).toBe(true);
-    expect(res.framingHint).toBeNull();
-  });
-
-  it('enforces 1800ms persistence and 9000ms calm cooldown in VoiceCueScheduler', () => {
-    const scheduler = new VoiceCueScheduler();
-    expect(scheduler.onViolation('r1', 'Soften your knee.', 1000)).toBeNull();
-    expect(scheduler.onViolation('r1', 'Soften your knee.', 2500)).toBeNull();
-    expect(scheduler.onViolation('r1', 'Soften your knee.', 2850)).toBe('Soften your knee.');
-    expect(scheduler.onViolation('r1', 'Soften your knee.', 9000)).toBeNull(); // calm 9s cooldown
-    expect(scheduler.onViolation('r1', 'Soften your knee.', 11900)).toBe('Soften your knee.');
-    expect(scheduler.onAligned(5)).toContain('5 breaths');
-    expect(scheduler.onAligned(5)).toBeNull(); // single confirmation per step
-  });
-
-  it('applies 80%/68% alignment hysteresis and 1200ms drop persistence', () => {
-    const engine = PracticeSessionEngine.forSinglePose(
-      poseById('mountain')!,
-      { ...DEFAULT_PREFERENCES, cameraCoachEnabled: true, waitUntilAligned: true },
-      3,
-      0,
-    );
-    // Pass framing check
-    engine.onPoseEvaluation(
-      {
-        alignmentScore: 85,
-        hasSafetyViolation: false,
-        framingOk: true,
-        framingHint: null,
-        lowVisibilityFallback: false,
-        userScreenLandmarks: {},
-        targetGhostLandmarks: {},
-        segmentDiffs: [],
-        correctionArrows: [],
-        topSpokenCue: null,
-        topCueRuleId: null,
-      },
-      100,
-    );
-    engine.onPoseEvaluation(
-      {
-        alignmentScore: 85,
-        hasSafetyViolation: false,
-        framingOk: true,
-        framingHint: null,
-        lowVisibilityFallback: false,
-        userScreenLandmarks: {},
-        targetGhostLandmarks: {},
-        segmentDiffs: [],
-        correctionArrows: [],
-        topSpokenCue: null,
-        topCueRuleId: null,
-      },
-      800,
-    );
-    expect(engine.getState().phase).toBe('ALIGNING');
-
-    // Enter aligned at 82%
-    engine.onPoseEvaluation(
-      {
-        alignmentScore: 82,
-        hasSafetyViolation: false,
-        framingOk: true,
-        framingHint: null,
-        lowVisibilityFallback: false,
-        userScreenLandmarks: {},
-        targetGhostLandmarks: {},
-        segmentDiffs: [],
-        correctionArrows: [],
-        topSpokenCue: null,
-        topCueRuleId: null,
-      },
-      1000,
-    );
-    expect(engine.getState().isAligned).toBe(true);
+  it('transitions smoothly between right and left sides on bilateral poses and completes cleanly', () => {
+    const pose = poseById('warrior_2')!;
+    const engine = PracticeSessionEngine.forSinglePose(pose, { ...DEFAULT_PREFERENCES, secondsPerBreath: 4 }, 2, 0);
+    expect(engine.getState().currentSide).toBe('RIGHT');
+    engine.onTick(POSE_TRANSITION_HOLD_MS, POSE_TRANSITION_HOLD_MS);
     expect(engine.getState().phase).toBe('HOLDING');
 
-    // Dip to 72% (between 68 and 80) stays aligned!
-    engine.onPoseEvaluation(
-      {
-        alignmentScore: 72,
-        hasSafetyViolation: false,
-        framingOk: true,
-        framingHint: null,
-        lowVisibilityFallback: false,
-        userScreenLandmarks: {},
-        targetGhostLandmarks: {},
-        segmentDiffs: [],
-        correctionArrows: [],
-        topSpokenCue: null,
-        topCueRuleId: null,
-      },
-      3000,
-    );
-    expect(engine.getState().isAligned).toBe(true);
+    // Finish right side (2 breaths * 4s = 8000ms)
+    engine.onTick(8000, POSE_TRANSITION_HOLD_MS + 8000);
+    expect(engine.getState().phase).toBe('SIDE_TRANSITION');
+    expect(engine.getState().currentSide).toBe('LEFT');
+    expect(engine.getState().activeSpokenCue).toBe(SWITCH_SIDES_CUE);
 
-    // Dip below 68% requires 1200ms continuous persistence before dropping
-    engine.onPoseEvaluation(
-      {
-        alignmentScore: 60,
-        hasSafetyViolation: false,
-        framingOk: true,
-        framingHint: null,
-        lowVisibilityFallback: false,
-        userScreenLandmarks: {},
-        targetGhostLandmarks: {},
-        segmentDiffs: [],
-        correctionArrows: [],
-        topSpokenCue: 'Stack your shoulders.',
-        topCueRuleId: 'torso',
-      },
-      4000,
-    );
-    expect(engine.getState().isAligned).toBe(true);
-    engine.onPoseEvaluation(
-      {
-        alignmentScore: 60,
-        hasSafetyViolation: false,
-        framingOk: true,
-        framingHint: null,
-        lowVisibilityFallback: false,
-        userScreenLandmarks: {},
-        targetGhostLandmarks: {},
-        segmentDiffs: [],
-        correctionArrows: [],
-        topSpokenCue: 'Stack your shoulders.',
-        topCueRuleId: 'torso',
-      },
-      4000 + ALIGN_DROP_PERSISTENCE_MS + 50,
-    );
-    expect(engine.getState().isAligned).toBe(false);
-    expect(engine.getState().phase).toBe('ALIGNING');
+    // Finish side switch + left side hold
+    engine.onTick(SIDE_TRANSITION_DURATION_MS, POSE_TRANSITION_HOLD_MS + 8000 + SIDE_TRANSITION_DURATION_MS);
+    expect(engine.getState().phase).toBe('HOLDING');
+    engine.onTick(8000, POSE_TRANSITION_HOLD_MS + 16000 + SIDE_TRANSITION_DURATION_MS);
+    expect(engine.getState().phase).toBe('COMPLETED');
+    expect(engine.getState().activeSpokenCue).toBe(PRACTICE_COMPLETE_CUE);
+    expect(engine.getState().completedRecord).not.toBeNull();
+  });
+});
+
+describe('Studio Neural Voice Audio Coverage', () => {
+  it('resolves bundled warm neural MP3 clips for every routine step, alignment tip, preview, and system cue', () => {
+    const posesMap = new Map(allPoses.map((p) => [p.id, p]));
+
+    const mustResolve = (cue: string | null) => {
+      expect(cue).toBeTruthy();
+      const relUrl = resolveVoiceClipUrl(cue!);
+      expect(relUrl, `Missing studio MP3 clip in voiceManifest for cue: "${cue}"`).toMatch(
+        /^\.\/audio\/cues\/[a-f0-9]{12}\.mp3$/,
+      );
+    };
+
+    mustResolve(VOICE_PREVIEW_CUE);
+    mustResolve(SWITCH_SIDES_CUE);
+    mustResolve(FINAL_BREATH_CUE);
+    mustResolve(PRACTICE_COMPLETE_CUE);
+
+    // Verify 100% of cues emitted across all 5 routines have bundled neural MP3s
+    for (const routine of allRoutines) {
+      const engine = PracticeSessionEngine.forRoutine(routine, posesMap, DEFAULT_PREFERENCES, 0);
+      mustResolve(engine.getState().activeSpokenCue);
+      for (let i = 0; i < engine.steps.length; i++) {
+        const st = engine.getState();
+        if (st.currentPose.alignmentTips[0]) mustResolve(st.currentPose.alignmentTips[0]);
+        if (st.nextStepSpokenCue) mustResolve(st.nextStepSpokenCue);
+        engine.nextStep(i * 1000);
+        mustResolve(engine.getState().activeSpokenCue);
+      }
+    }
+
+    // Verify 100% of single-pose launches have bundled neural MP3s
+    for (const pose of allPoses) {
+      const engine = PracticeSessionEngine.forSinglePose(pose, DEFAULT_PREFERENCES, pose.defaultBreaths, 0);
+      mustResolve(engine.getState().activeSpokenCue);
+    }
+
+    expect(Object.keys(VOICE_CUE_MANIFEST).length).toBeGreaterThanOrEqual(150);
   });
 });
 
@@ -329,7 +163,6 @@ describe('FK Animation & Streak Calculator', () => {
     const mountain = poseById('mountain')!.canonicalSkeleton;
     const upward = poseById('upward_salute')!.canonicalSkeleton;
     const mid = interpolateSkeletonFK(mountain, upward, 0.5);
-    // Outward sweep means wrists widen beyond body midline instead of collapsing to x=0
     expect(Math.abs(mid.RIGHT_WRIST.x - mid.LEFT_WRIST.x)).toBeGreaterThan(0.8);
 
     const catCow = poseById('cat_cow')!.canonicalSkeleton;
@@ -339,21 +172,18 @@ describe('FK Animation & Streak Calculator', () => {
   });
 
   it('calculates daily practice streaks cleanly', () => {
-    const mk = (iso: string, align: number | null) => ({
+    const mk = (iso: string) => ({
       id: iso,
       routineId: 'morning_sun_salutation_a',
       routineTitle: 'Sun Salutation A',
       chapter: 'MORNING' as const,
       completedAtEpochMs: new Date(`${iso}T10:00:00`).getTime(),
       durationSeconds: 480,
-      averageAlignmentPercent: align,
-      usedCameraCoach: align !== null,
     });
-    const sessions = [mk('2026-12-17', 88), mk('2026-12-16', 84), mk('2026-12-15', null)];
+    const sessions = [mk('2026-12-17'), mk('2026-12-16'), mk('2026-12-15')];
     expect(calculateStreakDays(sessions, '2026-12-17')).toBe(3);
     const stats = calculatePracticeStats(sessions, '2026-12-17');
     expect(stats.totalSessions).toBe(3);
     expect(stats.totalMinutes).toBe(24);
-    expect(stats.averageAlignmentPercent).toBe(86);
   });
 });

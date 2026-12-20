@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, Camera, Play, Search } from 'lucide-react';
+import { ArrowLeft, Play, Search } from 'lucide-react';
 import { searchPoses } from '../engine/catalog';
 import type { Chapter, LandmarkType, PracticePreferences, YogaPose } from '../engine/types';
 import { CHAPTER_ORDER, CHAPTER_PALETTES } from '../engine/types';
@@ -9,7 +9,7 @@ export interface PoseLibraryViewProps {
   selectedPose: YogaPose | null;
   preferences: PracticePreferences;
   onSelectPose: (pose: YogaPose | null) => void;
-  onPracticePose: (pose: YogaPose, cameraCoachEnabled: boolean) => void;
+  onPracticePose: (pose: YogaPose) => void;
 }
 
 export const PoseLibraryView: React.FC<PoseLibraryViewProps> = ({
@@ -95,16 +95,9 @@ export const PoseLibraryView: React.FC<PoseLibraryViewProps> = ({
               <button
                 id="practice-pose-schematic-btn"
                 className="btn-primary"
-                onClick={() => onPracticePose(selectedPose, false)}
+                onClick={() => onPracticePose(selectedPose)}
               >
                 <Play size={17} /> Practice Guided ({holdSec}s)
-              </button>
-              <button
-                id="practice-pose-camera-btn"
-                className="btn-secondary"
-                onClick={() => onPracticePose(selectedPose, true)}
-              >
-                <Camera size={17} /> Practice with Camera
               </button>
             </div>
           </div>
